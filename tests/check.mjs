@@ -15,7 +15,7 @@ const history={
 const context = {console,Math,Date,JSON,Map,Set,setTimeout,clearTimeout,document:{querySelector:s=>s==='#main'?main:s==='#wrongCount'?wrongCount:null,addEventListener(type,fn){if(type==='click')clickHandlers.push(fn)}},localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)},location:{hash:''},history,requestAnimationFrame:fn=>fn()};
 context.window=context;context.addEventListener=()=>{};context.scrollY=0;context.scrollTo=(x,y)=>{context.scrollY=typeof x==='object'?x.top:y};
 vm.createContext(context);
-for(const file of ['data.js','idiom-data.js','bank.js','vocab-data.js','vocab.js','english-data.js','english.js','math-data.js','math.js','extra-data.js','note-data.js','practice.js','text-answer.js','quiz.js','idioms.js','notebook.js','after-papers.js','after-exam.js','final-review.js','app.js']) vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),context,{filename:file});
+for(const file of ['data.js','idiom-data.js','bank.js','vocab-data.js','vocab.js','english-data.js','english.js','math-data.js','math.js','extra-data.js','note-data.js','practice.js','text-answer.js','quiz.js','idioms.js','notebook.js','after-papers.js','after-exam.js','final-review.js','workshop-bank.js','workshop.js','app.js']) vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),context,{filename:file});
 const run=code=>vm.runInContext(code,context);
 const {QUESTION_BANK:bank,PAPERS:papers,LESSONS:lessons,DRILL:drill}=context;
 assert.equal(bank.length,1446);
@@ -399,11 +399,17 @@ assert.equal(run('islandReadBest().math'),10);
 assert.equal(run('data.finalXp'),190);
 assert.ok(!main.innerHTML.includes('grade6-tablet.apk'));
 const standalone=fs.readFileSync(new URL('../downloads/grade6-final-offline.html',import.meta.url),'utf8');
-assert.equal((standalone.match(/<script data-bundled-from=/g)||[]).length,20,'standalone bundles every app script');
+assert.equal((standalone.match(/<script data-bundled-from=/g)||[]).length,22,'standalone bundles every app script');
 assert.equal((standalone.match(/<style data-bundled-from=/g)||[]).length,3,'standalone bundles every stylesheet');
 assert.ok(!/<script src=|rel="stylesheet" href=/.test(standalone),'standalone has no external runtime assets');
 assert.ok(standalone.includes("location.hostname!=='grade6review.appassets.example'"),'standalone suppresses the app download link');
 assert.ok(!standalone.slice(0,standalone.indexOf('<main')).includes('data-app-download'),'standalone has no static app download link');
+for(const [id,expected] of Object.entries({chi:84,english:50,math:50,social:50,science:50})){
+  const bank=run('workshopBank.'+id);
+  assert.equal(bank.length,expected);
+  assert.equal(new Set(bank.map(q=>q.id)).size,expected);
+  for (const q of bank){assert.ok(q.prompt && q.answer && q.why && q.group);if(q.kind==='choice')assert.ok(q.options.includes(q.answer));if(q.kind==='multi')assert.ok(q.indices.length>1 && q.indices.every(i=>q.options[i]));}
+}
 const swContext={self:{addEventListener(){}}};
 vm.createContext(swContext);
 vm.runInContext(fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8'),swContext);

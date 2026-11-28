@@ -17,6 +17,8 @@ public class IslandActivity extends Activity {
     private static final int CREATE=11, RESTORE=12;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
+    private AppUpdate updater;
+    void refreshCourse(){game.setVisibility(View.VISIBLE);cloud.setText("雲端存檔");status.setText("正在更新課程與題庫…");game.loadUrl(COURSE);}
     private WebView game;
     private TextView status;
     private Button cloud;
@@ -35,6 +37,7 @@ public class IslandActivity extends Activity {
         status=new TextView(this);status.setTextColor(Color.WHITE);status.setTextSize(15);
         bar.addView(status,new LinearLayout.LayoutParams(0,-2,1));
         cloud=new Button(this);cloud.setText("雲端存檔");cloud.setOnClickListener(v->menu());bar.addView(cloud);
+        Button update=new Button(this);update.setText("更新");bar.addView(update);updater=new AppUpdate(this,update);update.setOnClickListener(v->updater.check());
         layout.addView(bar);game=new WebView(this);layout.addView(game,new LinearLayout.LayoutParams(-1,0,1));setContentView(layout);
         WebSettings s=game.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setCacheMode(WebSettings.LOAD_NO_CACHE);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         game.setWebViewClient(new WebViewClient(){
@@ -79,7 +82,7 @@ public class IslandActivity extends Activity {
         startActivityForResult(i,code);
     }
     protected void onActivityResult(int code,int result,Intent intent){
-        super.onActivityResult(code,result,intent);if((code!=CREATE && code!=RESTORE)||result!=RESULT_OK||intent==null)return;
+        super.onActivityResult(code,result,intent);if(code==71){updater.afterPermission();return;}if((code!=CREATE && code!=RESTORE)||result!=RESULT_OK||intent==null)return;
         Uri uri=intent.getData();
         if(uri==null||!"com.google.android.apps.docs.storage".equals(uri.getAuthority())){status.setText("請在檔案選擇器左上選 Google 雲端硬碟");return;}
         try{

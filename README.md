@@ -97,3 +97,9 @@ Windows 版的下載檔是 `grade6-final-app.zip`。解壓縮後雙擊 `Grade6Re
 執行 `node tests/check.mjs`：檢查 511 題唯一 ID、選項、答案、來源關聯、逐選項英文解析；重複打亂選項驗證正解；驗證未做優先、舊紀錄載入、回前題、跳題、漏答、練習不重複計分、模擬考修改與交卷只計一次、錯題錯因保存、範圍篩選與競賽移除。瀏覽器另檢查翻卡、句型工坊、題號導航、作答與解析呈現。
 
 `bank.js` 先將舊資料轉成帶 ID 的題目，再補回各科考卷。修改題目時保留既有 ID，避免讓孩子的已作答紀錄失去對應。發佈時更新 `index.html` 的資源版本字串。
+
+## 小米平板分類練習與更新（2026-11-29）
+
+Android 1.1 的右上角提供「更新」。程式版本依 `tablet-release.json` 檢查，安裝前核對 APK 的 SHA-256、套件名稱、版本和簽章。題庫更新會重新載入 GitHub Pages。製作新的 APK 時須遞增 manifest 的 `versionCode`，沿用發佈金鑰執行 `tools/build-android.ps1`，一起提交 APK 和自動產生的版本檔。已安裝 1.0 的平板可下載 1.1 覆蓋安裝。
+
+「分類練習」收錄國語 84 題，其餘四科各 50 題，題數包含各科原有的 10 題綜合複習。國語 74 字按教育部教育百科的南一六上 115 學年度「生字」欄核對。[第七課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150107)、[第八課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150108)、[第九課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150109)、[第十課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150110)。手寫採對照自評，數值、單選和複選自動核對。錯題與筆跡存在裝置上。魔王成績接續原有雲端等級。

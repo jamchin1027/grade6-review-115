@@ -1,15 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-tablet1';
+const CACHE_NAME = 'review-island-offline-20261129-practice2';
 const ASSETS = [
+  './workshop-bank.js?v=20261129-practice2', './workshop.js?v=20261129-practice2',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-tablet1', './after-exam.css?v=20261129-tablet1', './final-game.css?v=20261129-tablet1', './offline.js?v=20261129-tablet1',
-  './data.js?v=20261129-tablet1', './bank.js?v=20261129-tablet1',
-  './vocab-data.js?v=20261129-tablet1', './vocab.js?v=20261129-tablet1',
-  './english-data.js?v=20261129-tablet1', './english.js?v=20261129-tablet1',
-  './math-data.js?v=20261129-tablet1', './math.js?v=20261129-tablet1',
-  './extra-data.js?v=20261129-tablet1', './after-papers.js?v=20261129-tablet1', './after-exam.js?v=20261129-tablet1', './after-exam.css?v=20261129-tablet1', './final-review.js?v=20261129-tablet1',
-  './note-data.js?v=20261129-tablet1', './notebook.js?v=20261129-tablet1',
-  './practice.js?v=20261129-tablet1', './quiz.js?v=20261129-tablet1',
-  './text-answer.js?v=20261129-tablet1', './app.js?v=20261129-tablet1', './idiom-data.js?v=20261129-tablet1', './idioms.js?v=20261129-tablet1'
+  './style.css?v=20261129-practice2', './after-exam.css?v=20261129-practice2', './final-game.css?v=20261129-practice2', './offline.js?v=20261129-practice2',
+  './data.js?v=20261129-practice2', './bank.js?v=20261129-practice2',
+  './vocab-data.js?v=20261129-practice2', './vocab.js?v=20261129-practice2',
+  './english-data.js?v=20261129-practice2', './english.js?v=20261129-practice2',
+  './math-data.js?v=20261129-practice2', './math.js?v=20261129-practice2',
+  './extra-data.js?v=20261129-practice2', './after-papers.js?v=20261129-practice2', './after-exam.js?v=20261129-practice2', './after-exam.css?v=20261129-practice2', './final-review.js?v=20261129-practice2',
+  './note-data.js?v=20261129-practice2', './notebook.js?v=20261129-practice2',
+  './practice.js?v=20261129-practice2', './quiz.js?v=20261129-practice2',
+  './text-answer.js?v=20261129-practice2', './app.js?v=20261129-practice2', './idiom-data.js?v=20261129-practice2', './idioms.js?v=20261129-practice2'
 ];
 
 self.addEventListener('install', event => {
