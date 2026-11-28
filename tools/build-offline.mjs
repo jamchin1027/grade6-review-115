@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const release = path.join(root, 'downloads');
-const version = '20261128-final3';
+const version = '20261129-tablet1';
 const htmlPath = path.join(release, 'grade6-final-offline.html');
 const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scriptFiles = [...source.matchAll(/<script src="([^"]+\.js)\?v=[^"]+" defer><\/script>/g)]
@@ -28,7 +28,7 @@ const scripts = scriptFiles.map(file => {
 }).join('\n');
 html = html.replace('</body>', `${scripts}\n</body>`);
 html = html.replace('<small id="offlineStatus">準備離線版…</small>', '<small id="offlineStatus">單機版 · 離線可玩</small>');
-html = html.replace('<a href="grade6-final-app.zip" download>下載 APP</a>', '');
+html = html.replace('<a data-app-download href="grade6-tablet.apk" download>下載平板 APP</a>', '');
 fs.mkdirSync(release, { recursive: true });
 fs.writeFileSync(htmlPath, html, 'utf8');
 console.log(`Built ${htmlPath} (${fs.statSync(htmlPath).size} bytes)`);

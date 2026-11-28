@@ -1,15 +1,15 @@
-const CACHE_NAME = 'review-island-offline-20261128-final3';
+const CACHE_NAME = 'review-island-offline-20261129-tablet1';
 const ASSETS = [
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261128-final3', './after-exam.css?v=20261128-final3', './final-game.css?v=20261128-final3', './offline.js?v=20261128-final3',
-  './data.js?v=20261128-final3', './bank.js?v=20261128-final3',
-  './vocab-data.js?v=20261128-final3', './vocab.js?v=20261128-final3',
-  './english-data.js?v=20261128-final3', './english.js?v=20261128-final3',
-  './math-data.js?v=20261128-final3', './math.js?v=20261128-final3',
-  './extra-data.js?v=20261128-final3', './after-papers.js?v=20261128-final3', './after-exam.js?v=20261128-final3', './after-exam.css?v=20261128-final3', './final-review.js?v=20261128-final3',
-  './note-data.js?v=20261128-final3', './notebook.js?v=20261128-final3',
-  './practice.js?v=20261128-final3', './quiz.js?v=20261128-final3',
-  './text-answer.js?v=20261128-final3', './app.js?v=20261128-final3', './idiom-data.js?v=20261128-final3', './idioms.js?v=20261128-final3'
+  './style.css?v=20261129-tablet1', './after-exam.css?v=20261129-tablet1', './final-game.css?v=20261129-tablet1', './offline.js?v=20261129-tablet1',
+  './data.js?v=20261129-tablet1', './bank.js?v=20261129-tablet1',
+  './vocab-data.js?v=20261129-tablet1', './vocab.js?v=20261129-tablet1',
+  './english-data.js?v=20261129-tablet1', './english.js?v=20261129-tablet1',
+  './math-data.js?v=20261129-tablet1', './math.js?v=20261129-tablet1',
+  './extra-data.js?v=20261129-tablet1', './after-papers.js?v=20261129-tablet1', './after-exam.js?v=20261129-tablet1', './after-exam.css?v=20261129-tablet1', './final-review.js?v=20261129-tablet1',
+  './note-data.js?v=20261129-tablet1', './notebook.js?v=20261129-tablet1',
+  './practice.js?v=20261129-tablet1', './quiz.js?v=20261129-tablet1',
+  './text-answer.js?v=20261129-tablet1', './app.js?v=20261129-tablet1', './idiom-data.js?v=20261129-tablet1', './idioms.js?v=20261129-tablet1'
 ];
 
 self.addEventListener('install', event => {

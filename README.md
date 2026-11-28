@@ -34,7 +34,9 @@ Repository → Settings → Pages → Build and deployment → Deploy from a bra
 
 首頁是 `index.html`，無 build step、框架或第三方 runtime dependency。樣式及字型設有系統字型 fallback。
 
-網站右上角「下載 APP」會下載 `grade6-final-app.zip`。解壓縮後雙擊 `Grade6Review.exe`，以獨立 Windows 桌面視窗離線使用，不會開啟一般瀏覽器。需要 Microsoft Edge WebView2 Runtime；Windows 11 通常已包含。遊戲進度儲存在目前 Windows 使用者的本機 APP 資料夾，不會上傳。更新題庫後執行 `powershell -ExecutionPolicy Bypass -File tools/build-windows-app.ps1` 重新打包。
+網站右上角「下載平板 APP」提供 `grade6-tablet.apk`。在小米平板 5 安裝後，從主畫面開啟複習小島即可連線學習。第一次點「雲端存檔」→「建立存檔」，在 Android 檔案選擇器選擇已登入的 Google 雲端硬碟。APP 會自動合併五科最佳成績並儲存等級、XP。個別答案保存在裝置上。換機前請等待 Drive 完成上傳，再在新機選「開啟既有存檔」。
+
+Windows 版的下載檔是 `grade6-final-app.zip`。解壓縮後雙擊 `Grade6Review.exe`，以獨立 Windows 桌面視窗離線使用，不會開啟一般瀏覽器。需要 Microsoft Edge WebView2 Runtime；Windows 11 通常已包含。遊戲進度儲存在目前 Windows 使用者的本機 APP 資料夾，不會上傳。更新題庫後執行 `powershell -ExecutionPolicy Bypass -File tools/build-windows-app.ps1` 重新打包。
 
 ## 六上期末升級打怪（2026-11-28）
 
