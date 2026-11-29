@@ -67,7 +67,7 @@ public class IslandActivity extends Activity {
         if(busy)return;
         AlertDialog.Builder d=new AlertDialog.Builder(this).setTitle("雲端等級存檔");
         if(file==null){
-            d.setMessage("第一次玩，請在 Google 雲端硬碟建立存檔。換平板時，用同一個 Google 帳號選取原本的檔案。每次刷新關卡最佳成績，都會自動寫入。")
+            d.setMessage("第一次玩，請在 Google 雲端硬碟建立存檔。換平板時，用同一個 Google 帳號選取原本的檔案。每完成一題都會累積經驗值，連線後自動同步。")
              .setPositiveButton("建立存檔",(a,b)->pick(CREATE)).setNeutralButton("開啟既有存檔",(a,b)->pick(RESTORE));
         }else{
             d.setMessage("五科最佳成績、每日練習紀錄、等級和 XP 會交給 Google 雲端硬碟同步。換機前請等雲端硬碟完成上傳。")
@@ -103,7 +103,7 @@ public class IslandActivity extends Activity {
             worker.execute(()->{
                 try {
                     JSONObject merged=LevelFile.sync(getContentResolver(),dest,new JSONObject(text),create);
-                    JSONObject journey=new JSONObject().put("best",merged.getJSONObject("best")).put("days",merged.getJSONObject("days"));int level=merged.getInt("level"),xp=merged.getInt("xp");
+                    JSONObject journey=new JSONObject().put("best",merged.getJSONObject("best")).put("days",merged.getJSONObject("days"));long level=merged.getLong("level"),xp=merged.getLong("xp");
                     runOnUiThread(()->{
                         busy=false;if(isDestroyed()||!dest.equals(file))return;
                         last=journey.toString();nextRead=SystemClock.elapsedRealtime()+60000;newFile=false;getPreferences(0).edit().putBoolean("new",false).apply();

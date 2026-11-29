@@ -12,7 +12,7 @@ const history={
   back(){if(entryIndex>0){entryIndex--;context.location.hash=entries[entryIndex].hash}},
   forward(){if(entryIndex<entries.length-1){entryIndex++;context.location.hash=entries[entryIndex].hash}}
 };
-const context = {console,Math,Date,JSON,Map,Set,setTimeout,clearTimeout,document:{querySelector:s=>s==='#main'?main:s==='#wrongCount'?wrongCount:null,addEventListener(type,fn){if(type==='click')clickHandlers.push(fn)}},localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)},location:{hash:''},history,requestAnimationFrame:fn=>fn()};
+const context = {crypto:{getRandomValues:bytes=>bytes.fill(1)},console,Math,Date,JSON,Map,Set,setTimeout,clearTimeout,document:{querySelector:s=>s==='#main'?main:s==='#wrongCount'?wrongCount:null,addEventListener(type,fn){if(type==='click')clickHandlers.push(fn)}},localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)},location:{hash:''},history,requestAnimationFrame:fn=>fn()};
 context.window=context;context.addEventListener=()=>{};context.scrollY=0;context.scrollTo=(x,y)=>{context.scrollY=typeof x==='object'?x.top:y};
 vm.createContext(context);
 for(const file of ['data.js','idiom-data.js','bank.js','vocab-data.js','vocab.js','english-data.js','english.js','math-data.js','math.js','extra-data.js','note-data.js','practice.js','text-answer.js','quiz.js','idioms.js','notebook.js','after-papers.js','after-exam.js','final-review.js','workshop-bank.js','lesson-atlas.js','workshop.js','app.js']) vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),context,{filename:file});
@@ -427,16 +427,15 @@ for(const q of unitSix){
   }
 }
 // Practice points extend beyond the finite boss bank. Cross-device union is idempotent.
-run("data.studyDays={};earnPracticeXp('chi-1','2026-11-29')");
-assert.equal(run("earnPracticeXp('chi-1','2026-11-29')"),0);
-run("islandMergeJourney({best:{},days:{'2026-11-29':['chi-1','chi-2']}})");
-assert.equal(run('totalPracticeXp()'),8);
+run("data.studyDays={'2026-11-29':['chi-1']};for(let i=0;i<25;i++)earnPracticeXp('chi-1','2026-11-29')");
+assert.equal(run('totalPracticeXp()'),104,'repeats and sixth question count, preserving old XP');
+run("islandMergeJourney({best:{},days:{'2026-11-29':['chi-1','attempt-'+ '02'.repeat(16)+'-8','attempt-'+ '01'.repeat(16)+'-12']}})");
+assert.equal(run('totalPracticeXp()'),136,'combine devices, retain newest count per device');
 run("islandMergeJourney(islandReadJourney())");
-assert.equal(run('totalPracticeXp()'),8);
+assert.equal(run('totalPracticeXp()'),136);
 run("data.studyDays={};for(let d=0;d<364;d++){if(d%7>=5)continue;const day=islandDay(new Date(2026,10,29+d));for(let i=1;i<=6;i++)earnPracticeXp('chi-'+i,day)}");
-assert.equal(run('Object.keys(data.studyDays).length'),260);
-assert.equal(run('totalPracticeXp()'),5200);
-assert.equal(run('Math.floor(totalPracticeXp()/100)+1'),53);
+assert.equal(run('totalPracticeXp()'),6240);
+assert.equal(run('Math.floor(totalPracticeXp()/100)+1'),63);
 const swContext={self:{addEventListener(){}}};
 vm.createContext(swContext);
 vm.runInContext(fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8'),swContext);

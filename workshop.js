@@ -133,17 +133,22 @@ function startWorkshop(subjectId, mode='practice'){
       if(q.kind==='ink')diff='把自己的寫法和下面的參考答案逐字對照，再練一次。';
       const complete=index===set.length-1 && set.every(item=>records[item.id]);
       const banner=complete?'<div class="practice-complete"><strong>✓ 本組練習完成</strong></div>':'';
-      feedback.innerHTML=`${banner}<p class="result-heading"><strong>${r.ok?'✓ 答對了':'✕ 答錯了，再試一次'}</strong></p>${r.ok?'':`<p class="answer-error">${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${r.earned?'<p>本題獲得 4 XP</p>':''}`;
+      feedback.innerHTML=`${banner}<p class="result-heading"><strong>${r.ok?'✓ 答對了':'✕ 答錯了，再試一次'}</strong></p>${r.ok?'':`<p class="answer-error">${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${r.leveled?`<div class="practice-level-up"><strong>🌟 升到 Lv.${r.level} 了！</strong><p>${esc(practiceEncouragement(r.level))}</p></div>`:''}${r.earned?`<p>本題 +${r.earned} XP${r.remaining?` · 距離 Lv.${r.level+1} 還差 ${r.remaining} XP`:''}</p>`:''}`;
     }
     function finish(ok,picks){
       if(records[q.id])return;
+      const previousLevel=Math.floor((data.finalXp||0)/100)+1;
       const earned=earnPracticeXp(q.id);
       const result={ok,picks,earned};records[q.id]=result;
       const prev=book[q.id]||{attempts:0};book[q.id]={attempts:prev.attempts+1,firstCorrect:prev.attempts?prev.firstCorrect:ok,review:!ok};
       if(boss && index===set.length-1){
         const p=data.finalProgress[subjectId];p.score=set.filter(item=>records[item.id]?.ok).length;p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);
       }
-      renderFinalReview();saveData();show(result);
+      renderFinalReview();
+      result.level=Math.floor(data.finalXp/100)+1;
+      result.remaining=100-data.finalXp%100;
+      result.leveled=result.level>previousLevel;
+      saveData();show(result);
       feedback.scrollIntoView({block:'nearest'});
     }
     confirm.onclick=()=>{

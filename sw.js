@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-math-shapes';
+const CACHE_NAME = 'review-island-offline-20261129-unlimited-xp';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-math-shapes', './lesson-atlas.js?v=20261129-math-shapes', './workshop.js?v=20261129-math-shapes',
+  './workshop-bank.js?v=20261129-unlimited-xp', './lesson-atlas.js?v=20261129-unlimited-xp', './workshop.js?v=20261129-unlimited-xp',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-math-shapes', './after-exam.css?v=20261129-math-shapes', './final-game.css?v=20261129-math-shapes', './offline.js?v=20261129-math-shapes',
-  './data.js?v=20261129-math-shapes', './bank.js?v=20261129-math-shapes',
-  './vocab-data.js?v=20261129-math-shapes', './vocab.js?v=20261129-math-shapes',
-  './english-data.js?v=20261129-math-shapes', './english.js?v=20261129-math-shapes',
-  './math-data.js?v=20261129-math-shapes', './math.js?v=20261129-math-shapes',
-  './extra-data.js?v=20261129-math-shapes', './after-papers.js?v=20261129-math-shapes', './after-exam.js?v=20261129-math-shapes', './after-exam.css?v=20261129-math-shapes', './final-review.js?v=20261129-math-shapes',
-  './note-data.js?v=20261129-math-shapes', './notebook.js?v=20261129-math-shapes',
-  './practice.js?v=20261129-math-shapes', './quiz.js?v=20261129-math-shapes',
-  './text-answer.js?v=20261129-math-shapes', './app.js?v=20261129-math-shapes', './idiom-data.js?v=20261129-math-shapes', './idioms.js?v=20261129-math-shapes'
+  './style.css?v=20261129-unlimited-xp', './after-exam.css?v=20261129-unlimited-xp', './final-game.css?v=20261129-unlimited-xp', './offline.js?v=20261129-unlimited-xp',
+  './data.js?v=20261129-unlimited-xp', './bank.js?v=20261129-unlimited-xp',
+  './vocab-data.js?v=20261129-unlimited-xp', './vocab.js?v=20261129-unlimited-xp',
+  './english-data.js?v=20261129-unlimited-xp', './english.js?v=20261129-unlimited-xp',
+  './math-data.js?v=20261129-unlimited-xp', './math.js?v=20261129-unlimited-xp',
+  './extra-data.js?v=20261129-unlimited-xp', './after-papers.js?v=20261129-unlimited-xp', './after-exam.js?v=20261129-unlimited-xp', './after-exam.css?v=20261129-unlimited-xp', './final-review.js?v=20261129-unlimited-xp',
+  './note-data.js?v=20261129-unlimited-xp', './notebook.js?v=20261129-unlimited-xp',
+  './practice.js?v=20261129-unlimited-xp', './quiz.js?v=20261129-unlimited-xp',
+  './text-answer.js?v=20261129-unlimited-xp', './app.js?v=20261129-unlimited-xp', './idiom-data.js?v=20261129-unlimited-xp', './idioms.js?v=20261129-unlimited-xp'
 ];
 
 self.addEventListener('install', event => {
