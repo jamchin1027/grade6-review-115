@@ -1,22 +1,45 @@
 // Independent writing sheets keep pen strokes in the tablet browser's own storage.
 function mountPaper(host, key, style) {
-  host.innerHTML=`<div class="paper-label">${style==='grid'?'計算格':style==='han'?'生字田字格':'英文書寫線'}</div><canvas class="pen-paper ${style}" width="900" height="420" aria-label="${style==='grid'?'手寫算式與草稿':'用手指或觸控筆作答'}"></canvas><div class="pen-tools"><button type="button" data-undo>復原一筆</button><button type="button" data-clear>清空重寫</button></div>`;
+  const isGrid=style==='grid';
+  const rowHeight=22, initialRows=22, maxRows=62;
+  let rows=initialRows;
+  host.innerHTML=`<div class="paper-label">${style==='grid'?'計算格':style==='han'?'生字田字格':'英文書寫線'}</div><canvas class="pen-paper ${style}" width="900" height="420" aria-label="${style==='grid'?'手寫算式與草稿':'用手指或觸控筆作答'}"></canvas><div class="pen-tools">${isGrid?'<button type="button" data-extend>向下加 10 行</button>':''}<button type="button" data-undo>復原一筆</button><button type="button" data-clear>清空重寫</button></div>`;
   const canvas=host.querySelector('canvas'),ctx=canvas.getContext('2d');
   const storage='review-island-ink-v1/'+key;
   let strokes=[],pointer=null;
-  try{strokes=JSON.parse(localStorage.getItem(storage)||'[]');}catch{}
-  function persist(){try{if(strokes.length)localStorage.setItem(storage,JSON.stringify(strokes));else localStorage.removeItem(storage);}catch{notify('手寫暫存在畫面中，裝置儲存空間不足。');}}
+  try {
+    const saved=JSON.parse(localStorage.getItem(storage)||'[]');
+    if(isGrid && saved.format==='grid-rows-v2') {
+      strokes=saved.strokes;
+      rows=saved.rows;
+    } else if(isGrid) {
+      // Legacy notes stored vertical positions as fractions of the original canvas.
+      const oldHeight=window.matchMedia('(max-width:600px)').matches?165:235;
+      strokes=saved.map(line=>line.map(([x,y])=>[x,y*oldHeight]));
+    } else strokes=saved;
+  } catch {}
+  const extend=host.querySelector('[data-extend]');
+  function sizeGrid(){
+    canvas.style.height=(rows*rowHeight+2)+'px';
+    extend.disabled=rows>=maxRows;
+  }
+  if(isGrid){
+    sizeGrid();
+    extend.onclick=()=>{rows=Math.min(maxRows,rows+10);sizeGrid();persist();draw();};
+  }
+  function persist(){try{if(isGrid && (strokes.length || rows>initialRows))localStorage.setItem(storage,JSON.stringify({format:'grid-rows-v2',rows,strokes}));else if(strokes.length)localStorage.setItem(storage,JSON.stringify(strokes));else localStorage.removeItem(storage);}catch{notify('手寫暫存在畫面中，裝置儲存空間不足。');}}
   function draw(){
     const rect=canvas.getBoundingClientRect();if(!rect.width)return;
     const scale=Math.min(2,window.devicePixelRatio||1);
     canvas.width=Math.round(rect.width*scale);canvas.height=Math.round(rect.height*scale);
     ctx.setTransform(scale,0,0,scale,0,0);ctx.strokeStyle='#153c48';ctx.fillStyle='#153c48';ctx.lineWidth=2.7;ctx.lineCap='round';ctx.lineJoin='round';
+    const yScale=isGrid?1:rect.height;
     for(const stroke of strokes){if(!stroke.length)continue;ctx.beginPath();
-      stroke.forEach(([x,y],i)=>i?ctx.lineTo(x*rect.width,y*rect.height):ctx.moveTo(x*rect.width,y*rect.height));ctx.stroke();
-      if(stroke.length===1){ctx.beginPath();ctx.arc(stroke[0][0]*rect.width,stroke[0][1]*rect.height,1.4,0,Math.PI*2);ctx.fill();}
+      stroke.forEach(([x,y],i)=>i?ctx.lineTo(x*rect.width,y*yScale):ctx.moveTo(x*rect.width,y*yScale));ctx.stroke();
+      if(stroke.length===1){ctx.beginPath();ctx.arc(stroke[0][0]*rect.width,stroke[0][1]*yScale,1.4,0,Math.PI*2);ctx.fill();}
     }
   }
-  function mark(e){const r=canvas.getBoundingClientRect();strokes[strokes.length-1].push([+(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))).toFixed(3),+(Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))).toFixed(3)]);}
+  function mark(e){const r=canvas.getBoundingClientRect();strokes[strokes.length-1].push([+(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))).toFixed(3),+(Math.max(0,Math.min(r.height,e.clientY-r.top))/(isGrid?1:r.height)).toFixed(3)]);}
   let frame=0;function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()});}
   canvas.onpointerdown=e=>{if(pointer!==null||e.button!==0)return;e.preventDefault();pointer=e.pointerId;canvas.setPointerCapture(pointer);strokes.push([]);mark(e);schedule();};
   canvas.onpointermove=e=>{if(e.pointerId===pointer){mark(e);schedule();}};
