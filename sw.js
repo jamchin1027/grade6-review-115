@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-long-grid';
+const CACHE_NAME = 'review-island-offline-20261129-learn-one';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-long-grid', './workshop.js?v=20261129-long-grid',
+  './workshop-bank.js?v=20261129-learn-one', './workshop.js?v=20261129-learn-one',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-long-grid', './after-exam.css?v=20261129-long-grid', './final-game.css?v=20261129-long-grid', './offline.js?v=20261129-long-grid',
-  './data.js?v=20261129-long-grid', './bank.js?v=20261129-long-grid',
-  './vocab-data.js?v=20261129-long-grid', './vocab.js?v=20261129-long-grid',
-  './english-data.js?v=20261129-long-grid', './english.js?v=20261129-long-grid',
-  './math-data.js?v=20261129-long-grid', './math.js?v=20261129-long-grid',
-  './extra-data.js?v=20261129-long-grid', './after-papers.js?v=20261129-long-grid', './after-exam.js?v=20261129-long-grid', './after-exam.css?v=20261129-long-grid', './final-review.js?v=20261129-long-grid',
-  './note-data.js?v=20261129-long-grid', './notebook.js?v=20261129-long-grid',
-  './practice.js?v=20261129-long-grid', './quiz.js?v=20261129-long-grid',
-  './text-answer.js?v=20261129-long-grid', './app.js?v=20261129-long-grid', './idiom-data.js?v=20261129-long-grid', './idioms.js?v=20261129-long-grid'
+  './style.css?v=20261129-learn-one', './after-exam.css?v=20261129-learn-one', './final-game.css?v=20261129-learn-one', './offline.js?v=20261129-learn-one',
+  './data.js?v=20261129-learn-one', './bank.js?v=20261129-learn-one',
+  './vocab-data.js?v=20261129-learn-one', './vocab.js?v=20261129-learn-one',
+  './english-data.js?v=20261129-learn-one', './english.js?v=20261129-learn-one',
+  './math-data.js?v=20261129-learn-one', './math.js?v=20261129-learn-one',
+  './extra-data.js?v=20261129-learn-one', './after-papers.js?v=20261129-learn-one', './after-exam.js?v=20261129-learn-one', './after-exam.css?v=20261129-learn-one', './final-review.js?v=20261129-learn-one',
+  './note-data.js?v=20261129-learn-one', './notebook.js?v=20261129-learn-one',
+  './practice.js?v=20261129-learn-one', './quiz.js?v=20261129-learn-one',
+  './text-answer.js?v=20261129-learn-one', './app.js?v=20261129-learn-one', './idiom-data.js?v=20261129-learn-one', './idioms.js?v=20261129-learn-one'
 ];
 
 self.addEventListener('install', event => {
