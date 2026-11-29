@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-atlas';
+const CACHE_NAME = 'review-island-offline-20261129-practiced';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-atlas', './lesson-atlas.js?v=20261129-atlas', './workshop.js?v=20261129-atlas',
+  './workshop-bank.js?v=20261129-practiced', './lesson-atlas.js?v=20261129-practiced', './workshop.js?v=20261129-practiced',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-atlas', './after-exam.css?v=20261129-atlas', './final-game.css?v=20261129-atlas', './offline.js?v=20261129-atlas',
-  './data.js?v=20261129-atlas', './bank.js?v=20261129-atlas',
-  './vocab-data.js?v=20261129-atlas', './vocab.js?v=20261129-atlas',
-  './english-data.js?v=20261129-atlas', './english.js?v=20261129-atlas',
-  './math-data.js?v=20261129-atlas', './math.js?v=20261129-atlas',
-  './extra-data.js?v=20261129-atlas', './after-papers.js?v=20261129-atlas', './after-exam.js?v=20261129-atlas', './after-exam.css?v=20261129-atlas', './final-review.js?v=20261129-atlas',
-  './note-data.js?v=20261129-atlas', './notebook.js?v=20261129-atlas',
-  './practice.js?v=20261129-atlas', './quiz.js?v=20261129-atlas',
-  './text-answer.js?v=20261129-atlas', './app.js?v=20261129-atlas', './idiom-data.js?v=20261129-atlas', './idioms.js?v=20261129-atlas'
+  './style.css?v=20261129-practiced', './after-exam.css?v=20261129-practiced', './final-game.css?v=20261129-practiced', './offline.js?v=20261129-practiced',
+  './data.js?v=20261129-practiced', './bank.js?v=20261129-practiced',
+  './vocab-data.js?v=20261129-practiced', './vocab.js?v=20261129-practiced',
+  './english-data.js?v=20261129-practiced', './english.js?v=20261129-practiced',
+  './math-data.js?v=20261129-practiced', './math.js?v=20261129-practiced',
+  './extra-data.js?v=20261129-practiced', './after-papers.js?v=20261129-practiced', './after-exam.js?v=20261129-practiced', './after-exam.css?v=20261129-practiced', './final-review.js?v=20261129-practiced',
+  './note-data.js?v=20261129-practiced', './notebook.js?v=20261129-practiced',
+  './practice.js?v=20261129-practiced', './quiz.js?v=20261129-practiced',
+  './text-answer.js?v=20261129-practiced', './app.js?v=20261129-practiced', './idiom-data.js?v=20261129-practiced', './idioms.js?v=20261129-practiced'
 ];
 
 self.addEventListener('install', event => {

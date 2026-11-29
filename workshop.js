@@ -49,6 +49,17 @@ function mountPaper(host, key, style) {
   const resize=()=>draw();window.addEventListener('resize',resize);draw();
   return {hasInk:()=>strokes.length>0,close:()=>{window.removeEventListener('resize',resize);cancelAnimationFrame(frame);if(pointer!==null)persist();}};
 }
+function hasPracticed(q, book=data.practiceBook || {}) {
+  return (book[q.id]?.attempts || 0) > 0;
+}
+function practiceTally(questions, book=data.practiceBook || {}) {
+  const done = questions.filter(q => hasPracticed(q, book)).length;
+  return `已練習 ${done} 題 · 未練習 ${questions.length-done} 題`;
+}
+function practiceBadge(q, book) {
+  const done = hasPracticed(q, book);
+  return `<span class="practice-badge" data-practiced="${done}">${done?'已練習':'未練習'}</span>`;
+}
 let openWorkshop=null;
 function startWorkshop(subjectId, mode='practice'){
   openWorkshop?.();
@@ -77,9 +88,20 @@ function startWorkshop(subjectId, mode='practice'){
   }
   function menu(){
     const groups=[...new Set(bank.map(q=>q.group))], mistakes=bank.filter(q=>book[q.id]?.review);
-    screen(`<h2>選擇練習分類</h2><button data-teach>先看${subject.name}教學</button><div class="work-groups">${groups.map((g,i)=>`<button data-group="${i}"><strong>${esc(g)}</strong><small>${bank.filter(q=>q.group===g).length} 題</small></button>`).join('')}${mistakes.length?`<button data-review>再練上次卡住的題（${mistakes.length} 題）</button>`:''}</div>`);
+    const batches=groups.map(g=>bank.filter(q=>q.group===g));
+    const cards=batches.map((batch,i)=>{
+      const remaining=batch.filter(q=>!hasPracticed(q,book)).length;
+      const action=remaining===0?'本組已完成 · 再練一次':remaining===batch.length?'開始練習':'接著練未練習的題目';
+      const rows=batch.map(q=>`<li><span>${esc(q.prompt)}</span>${practiceBadge(q,book)}</li>`).join('');
+      return `<div class="practice-group"><button data-group="${i}"><strong>${esc(groups[i])}</strong><small>${practiceTally(batch,book)}</small><span>${action}</span></button><details><summary>查看每題進度</summary><ol>${rows}</ol></details></div>`;
+    });
+    screen(`<h2>選擇練習分類</h2><button data-teach>先看${subject.name}教學</button><div class="work-groups">${cards.join('')}${mistakes.length?`<button data-review>再練上次卡住的題（${mistakes.length} 題）</button>`:''}</div>`);
     dlg.querySelector('[data-teach]').onclick=lessons;
-    dlg.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{const g=groups[Number(b.dataset.group)];begin(g,bank.filter(q=>q.group===g));});
+    dlg.querySelectorAll('[data-group]').forEach(button=>button.onclick=()=>{
+      const i=Number(button.dataset.group),batch=batches[i];
+      const remaining=batch.filter(q=>!hasPracticed(q,book));
+      begin(groups[i],remaining.length?remaining:batch);
+    });
     const review=dlg.querySelector('[data-review]');if(review)review.onclick=()=>begin('再練一次',mistakes);
   }
   function question(){
@@ -89,19 +111,22 @@ function startWorkshop(subjectId, mode='practice'){
     let controls='';
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}　${index+1} / ${set.length}</p><h2>${esc(q.prompt)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'完成練習'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
     if(pad)paper=mountPaper(pad,boss?'boss-math-'+index:q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
     const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]');
     function show(r){
+      dlg.querySelector('.practice-prompt .practice-badge').outerHTML=practiceBadge(q,book);
       inputs.forEach(input=>{const v=options[Number(input.value)];input.checked=r.picks.includes(v);input.disabled=true;});
       if(number){number.value=r.picks[0];number.disabled=true;}
       confirm.disabled=true;next.disabled=false;
       const wrong=r.picks.filter(v=>!q.indices?.some(i=>q.options[i]===v));
       let diff=q.kind==='multi'?`多選了：${wrong.join('、')||'無'}。漏選了：${q.indices.map(i=>q.options[i]).filter(v=>!r.picks.includes(v)).join('、')||'無'}。`:`你的答案是「${r.picks.join('、')}${q.unit||''}」。`;
       if(q.kind==='ink')diff='把自己的寫法和下面的參考答案逐字對照，再練一次。';
-      feedback.innerHTML=`<p><strong>${r.ok?'答對了':'這題再練一次'}</strong></p>${r.ok?'':`<p>${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${r.earned?'<p>本題獲得 4 XP</p>':''}`;
+      const complete=index===set.length-1 && set.every(item=>records[item.id]);
+      const banner=complete?'<div class="practice-complete"><strong>✓ 本組練習完成</strong></div>':'';
+      feedback.innerHTML=`${banner}<p><strong>${r.ok?'答對了':'這題再練一次'}</strong></p>${r.ok?'':`<p>${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${r.earned?'<p>本題獲得 4 XP</p>':''}`;
     }
     function finish(ok,picks){
       if(records[q.id])return;
@@ -136,7 +161,13 @@ function startWorkshop(subjectId, mode='practice'){
     dlg.querySelector('[data-prev]').onclick=()=>navigate(index-1);
     next.onclick=()=>{
       if(index+1<set.length){navigate(index+1);return;}
-      if(!boss){menu();return;}
+      if(!boss){
+        const retry=set.filter(q=>book[q.id]?.review);
+        screen(`<h2 class="practice-complete">✓ 本組練習完成</h2><p>${esc(group)} · 這次完成 ${set.length} 題</p><p>${retry.length?'還有 '+retry.length+' 題可以再練一次。':'這次的題目都已核對完成。'}</p>${retry.length?'<button data-again>再練這次卡住的題</button>':''} <button data-return>回練習分類</button>`);
+        dlg.querySelector('[data-return]').onclick=menu;
+        const again=dlg.querySelector('[data-again]');if(again)again.onclick=()=>begin('再練一次',retry);
+        return;
+      }
       const p=data.finalProgress[subjectId];screen(`<h2>${subject.name}魔王戰績</h2><p>本次 ${p.score} / ${set.length} 題答對，歷來最佳 ${p.bestScore} / ${set.length}。</p><button data-done>回冒險地圖</button>`);dlg.querySelector('[data-done]').onclick=close;
     };
     const back=dlg.querySelector('[data-menu]');if(back)back.onclick=menu;
