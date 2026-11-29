@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-learn-one';
+const CACHE_NAME = 'review-island-offline-20261129-year';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-learn-one', './workshop.js?v=20261129-learn-one',
+  './workshop-bank.js?v=20261129-year', './workshop.js?v=20261129-year',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-learn-one', './after-exam.css?v=20261129-learn-one', './final-game.css?v=20261129-learn-one', './offline.js?v=20261129-learn-one',
-  './data.js?v=20261129-learn-one', './bank.js?v=20261129-learn-one',
-  './vocab-data.js?v=20261129-learn-one', './vocab.js?v=20261129-learn-one',
-  './english-data.js?v=20261129-learn-one', './english.js?v=20261129-learn-one',
-  './math-data.js?v=20261129-learn-one', './math.js?v=20261129-learn-one',
-  './extra-data.js?v=20261129-learn-one', './after-papers.js?v=20261129-learn-one', './after-exam.js?v=20261129-learn-one', './after-exam.css?v=20261129-learn-one', './final-review.js?v=20261129-learn-one',
-  './note-data.js?v=20261129-learn-one', './notebook.js?v=20261129-learn-one',
-  './practice.js?v=20261129-learn-one', './quiz.js?v=20261129-learn-one',
-  './text-answer.js?v=20261129-learn-one', './app.js?v=20261129-learn-one', './idiom-data.js?v=20261129-learn-one', './idioms.js?v=20261129-learn-one'
+  './style.css?v=20261129-year', './after-exam.css?v=20261129-year', './final-game.css?v=20261129-year', './offline.js?v=20261129-year',
+  './data.js?v=20261129-year', './bank.js?v=20261129-year',
+  './vocab-data.js?v=20261129-year', './vocab.js?v=20261129-year',
+  './english-data.js?v=20261129-year', './english.js?v=20261129-year',
+  './math-data.js?v=20261129-year', './math.js?v=20261129-year',
+  './extra-data.js?v=20261129-year', './after-papers.js?v=20261129-year', './after-exam.js?v=20261129-year', './after-exam.css?v=20261129-year', './final-review.js?v=20261129-year',
+  './note-data.js?v=20261129-year', './notebook.js?v=20261129-year',
+  './practice.js?v=20261129-year', './quiz.js?v=20261129-year',
+  './text-answer.js?v=20261129-year', './app.js?v=20261129-year', './idiom-data.js?v=20261129-year', './idioms.js?v=20261129-year'
 ];
 
 self.addEventListener('install', event => {

@@ -129,16 +129,17 @@ function startWorkshop(subjectId, mode='practice'){
       const wrong=r.picks.filter(v=>!q.indices?.some(i=>q.options[i]===v));
       let diff=q.kind==='multi'?`多選了：${wrong.join('、')||'無'}。漏選了：${q.indices.map(i=>q.options[i]).filter(v=>!r.picks.includes(v)).join('、')||'無'}。`:`你的答案是「${r.picks.join('、')}${q.unit||''}」。`;
       if(q.kind==='ink')diff='把自己的寫法和下面的參考答案逐字對照，再練一次。';
-      feedback.innerHTML=`<p><strong>${r.ok?'答對了':'這題再練一次'}</strong></p>${r.ok?'':`<p>${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>`;
+      feedback.innerHTML=`<p><strong>${r.ok?'答對了':'這題再練一次'}</strong></p>${r.ok?'':`<p>${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${r.earned?'<p>本題獲得 4 XP</p>':''}`;
     }
     function finish(ok,picks){
       if(records[q.id])return;
-      const result={ok,picks};records[q.id]=result;
+      const earned=earnPracticeXp(q.id);
+      const result={ok,picks,earned};records[q.id]=result;
       const prev=book[q.id]||{attempts:0};book[q.id]={attempts:prev.attempts+1,firstCorrect:prev.attempts?prev.firstCorrect:ok,review:!ok};
       if(boss && index===set.length-1){
-        const p=data.finalProgress[subjectId];p.score=set.filter(item=>records[item.id]?.ok).length;p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);renderFinalReview();
+        const p=data.finalProgress[subjectId];p.score=set.filter(item=>records[item.id]?.ok).length;p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);
       }
-      saveData();show(result);
+      renderFinalReview();saveData();show(result);
       feedback.scrollIntoView({block:'nearest'});
     }
     confirm.onclick=()=>{

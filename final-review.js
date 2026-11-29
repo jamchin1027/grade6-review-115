@@ -25,17 +25,17 @@ function renderFinalReview(){
     const progress=data.finalProgress[subject.id];
     if(progress?.submitted)progress.bestScore=Math.max(progress.bestScore||0,progress.score||0);
   }
-  const xp=FINAL_SUBJECTS.reduce((total,subject)=>{
+  const xp=totalPracticeXp()+FINAL_SUBJECTS.reduce((total,subject)=>{
     const best=data.finalProgress[subject.id]?.bestScore||0;
     return total+best*8+(best===subject.qs.length?15:0);
   },0);
   if(data.finalXp!==xp){data.finalXp=xp;saveData()}
   const level=Math.floor(xp/100)+1;
   const levelXp=xp%100;
-  const rank=level>=6?'知識守護者':level>=4?'冒險隊長':level>=2?'見習勇者':'新手探險家';
+  const rank=level>=53?'年度探險大師':level>=40?'知識領航員':level>=27?'群島探索家':level>=14?'遠航隊長':level>=6?'知識守護者':level>=4?'冒險隊長':level>=2?'見習勇者':'新手探險家';
   const completed=FINAL_SUBJECTS.filter(s=>(data.finalProgress[s.id]?.bestScore||0)===s.qs.length).length;
   main.innerHTML=`<section class="final-review game-review">
-    <header class="game-hero"><div class="game-hero-copy"><span class="eyebrow">115 學年度 · 六上期末冒險</span><h1>知識勇者集結！</h1><p>先學會每區的招式，再去挑戰守關怪物。每答對一題獲得 8 XP，首度全對再加 15 XP；重玩只刷新最佳紀錄。</p><div class="final-scope">國語 7–10 課　·　數學 5–6 單元　·　英文 Unit 3　·　社會第三單元　·　自然第三單元</div></div><div class="player-panel"><div class="player-avatar" aria-hidden="true">🧙🏻‍♂️</div><div class="player-info"><span>LV.${level} ${rank}</span><strong>探險經驗值</strong><div class="xp-track" role="progressbar" aria-label="升級經驗值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelXp}"><i style="width:${levelXp}%"></i></div><small>${levelXp} / 100 XP · 累積 ${xp} XP</small></div></div></header>
+    <header class="game-hero"><div class="game-hero-copy"><span class="eyebrow">115 學年度 · 六上期末冒險</span><h1>知識勇者集結！</h1><p>每天完成 5 道不同的題目可得 20 XP，累積 100 XP 升一級。魔王戰刷新最佳成績另有獎勵。</p><div class="final-scope">國語 7–10 課　·　數學 5–6 單元　·　英文 Unit 3　·　社會第三單元　·　自然第三單元</div></div><div class="player-panel"><div class="player-avatar" aria-hidden="true">🧙🏻‍♂️</div><div class="player-info"><span>LV.${level} ${rank}</span><strong>探險經驗值</strong><div class="xp-track" role="progressbar" aria-label="升級經驗值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelXp}"><i style="width:${levelXp}%"></i></div><small>${levelXp} / 100 XP · 累積 ${xp} XP</small><small>今日練習 ${data.studyDays?.[islandDay()]?.length||0} / 5 題 · 累積 ${Object.keys(data.studyDays||{}).length} 個學習日</small></div></div></header>
     <section class="teach-first"><h2>看教學</h2><div>${FINAL_SUBJECTS.map(s=>`<button class="button" data-lessons="${s.id}">${s.name}教學</button>`).join('')}</div></section><div class="game-progress-line"><strong>冒險進度</strong><span>${completed} / 5 區魔王已擊敗</span><div class="world-track"><i style="width:${completed*20}%"></i></div></div>
     <div class="final-subjects game-regions">${FINAL_SUBJECTS.map(subject=>{
       const config=FINAL_GAME_CONFIG[subject.id],p=data.finalProgress[subject.id]||{},best=p.bestScore||0;
@@ -60,5 +60,31 @@ function islandMergeBest(best){
     const progress=data.finalProgress[subject.id]||={};
     if(score>(progress.bestScore||0)){progress.bestScore=score;changed=true;}
   }
+  if(changed){saveData();if(location.hash!=='#settings')renderFinalReview();}
+}
+// A practice day contains up to five distinct confirmed questions, shared across devices.
+function islandDay(date=new Date()) {
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+}
+function earnPracticeXp(id,day=islandDay()) {
+  data.studyDays||={};
+  const questions=data.studyDays[day]||=[];
+  if(questions.length>=5 || questions.includes(id))return 0;
+  questions.push(id);
+  questions.sort();
+  return 4;
+}
+function totalPracticeXp(){return Object.values(data.studyDays||{}).reduce((sum,ids)=>sum+4*ids.length,0);}
+function islandReadJourney(){return {best:islandReadBest(),days:data.studyDays||{}};}
+function islandMergeJourney(remote){
+  data.studyDays||={};
+  let changed=false;
+  for(const [day,ids] of Object.entries(remote.days||{})){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Array.isArray(ids))continue;
+    const before=data.studyDays[day]||[];
+    const merged=[...new Set([...before,...ids.filter(id=>typeof id==='string'&&/^[a-z][a-z0-9-]{0,63}$/.test(id))])].sort().slice(0,5);
+    if(merged.join()!==before.join()){data.studyDays[day]=merged;changed=true;}
+  }
+  islandMergeBest(remote.best);
   if(changed){saveData();if(location.hash!=='#settings')renderFinalReview();}
 }

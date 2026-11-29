@@ -50,7 +50,7 @@ public class IslandActivity extends Activity {
             public void onReceivedHttpError(WebView v,WebResourceRequest r,WebResourceResponse e){if(r.isForMainFrame())failed();}
             public void onPageFinished(WebView v,String url){
                 if(pageError||!course(Uri.parse(url)))return;
-                game.evaluateJavascript("typeof islandReadBest==='function'",value->{
+                game.evaluateJavascript("typeof islandReadJourney==='function'",value->{
                     if(!"true".equals(value)){failed();return;}ready=true;last="";nextRead=0;
                     status.setText(file==null?"先連結 Google 雲端硬碟來保存等級":"正在讀取雲端等級…");
                     if(file==null && !getPreferences(0).getBoolean("prompted",false)){getPreferences(0).edit().putBoolean("prompted",true).apply();menu();}else tick();
@@ -70,7 +70,7 @@ public class IslandActivity extends Activity {
             d.setMessage("第一次玩，請在 Google 雲端硬碟建立存檔。換平板時，用同一個 Google 帳號選取原本的檔案。每次刷新關卡最佳成績，都會自動寫入。")
              .setPositiveButton("建立存檔",(a,b)->pick(CREATE)).setNeutralButton("開啟既有存檔",(a,b)->pick(RESTORE));
         }else{
-            d.setMessage("五科最佳成績、等級和 XP 會交給 Google 雲端硬碟同步。換機前請等雲端硬碟完成上傳。")
+            d.setMessage("五科最佳成績、每日練習紀錄、等級和 XP 會交給 Google 雲端硬碟同步。換機前請等雲端硬碟完成上傳。")
              .setPositiveButton("立即同步",(a,b)->{last="";nextRead=0;tick();}).setNeutralButton("重新選取存檔",(a,b)->pick(RESTORE));
         }
         d.setNegativeButton("關閉",null).show();
@@ -96,18 +96,18 @@ public class IslandActivity extends Activity {
         if(!ready||busy||file==null||!running)return;
         if(!online()){status.setText("等待網路，連線後會再同步");nextRead=0;return;}
         busy=true;
-        game.evaluateJavascript("islandReadBest()",text->{
+        game.evaluateJavascript("islandReadJourney()",text->{
             if(!ready||isFinishing()||isDestroyed()){busy=false;return;}
             if(text.equals(last)&&SystemClock.elapsedRealtime()<nextRead){busy=false;return;}
             Uri dest=file;boolean create=newFile;status.setText("正在核對雲端存檔…");
             worker.execute(()->{
                 try {
-                    JSONObject merged=LevelFile.sync(getContentResolver(),dest,LevelFile.scores(new JSONObject(text)),create);
-                    JSONObject best=merged.getJSONObject("best");int level=merged.getInt("level"),xp=merged.getInt("xp");
+                    JSONObject merged=LevelFile.sync(getContentResolver(),dest,new JSONObject(text),create);
+                    JSONObject journey=new JSONObject().put("best",merged.getJSONObject("best")).put("days",merged.getJSONObject("days"));int level=merged.getInt("level"),xp=merged.getInt("xp");
                     runOnUiThread(()->{
                         busy=false;if(isDestroyed()||!dest.equals(file))return;
-                        last=best.toString();nextRead=SystemClock.elapsedRealtime()+60000;newFile=false;getPreferences(0).edit().putBoolean("new",false).apply();
-                        if(ready){game.evaluateJavascript("islandMergeBest("+best+")",null);status.setText("雲端硬碟存檔　Lv."+level+" · "+xp+" XP");}
+                        last=journey.toString();nextRead=SystemClock.elapsedRealtime()+60000;newFile=false;getPreferences(0).edit().putBoolean("new",false).apply();
+                        if(ready){game.evaluateJavascript("islandMergeJourney("+journey+")",null);status.setText("雲端硬碟存檔　Lv."+level+" · "+xp+" XP");}
                     });
                 }catch(Exception error){runOnUiThread(()->{busy=false;if(isDestroyed())return; last=text;nextRead=SystemClock.elapsedRealtime()+15000;status.setText("存檔未同步。請檢查網路和選取的雲端檔案");});}
             });

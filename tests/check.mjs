@@ -410,6 +410,17 @@ for(const [id,expected] of Object.entries({chi:84,english:50,math:50,social:50,s
   assert.equal(new Set(bank.map(q=>q.id)).size,expected);
   for (const q of bank){assert.ok(q.prompt && q.answer && q.why && q.group);if(q.kind==='choice')assert.ok(q.options.includes(q.answer));if(q.kind==='multi')assert.ok(q.indices.length>1 && q.indices.every(i=>q.options[i]));}
 }
+// Practice points extend beyond the finite boss bank. Cross-device union is idempotent.
+run("data.studyDays={};earnPracticeXp('chi-1','2026-11-29')");
+assert.equal(run("earnPracticeXp('chi-1','2026-11-29')"),0);
+run("islandMergeJourney({best:{},days:{'2026-11-29':['chi-1','chi-2']}})");
+assert.equal(run('totalPracticeXp()'),8);
+run("islandMergeJourney(islandReadJourney())");
+assert.equal(run('totalPracticeXp()'),8);
+run("data.studyDays={};for(let d=0;d<364;d++){if(d%7>=5)continue;const day=islandDay(new Date(2026,10,29+d));for(let i=1;i<=6;i++)earnPracticeXp('chi-'+i,day)}");
+assert.equal(run('Object.keys(data.studyDays).length'),260);
+assert.equal(run('totalPracticeXp()'),5200);
+assert.equal(run('Math.floor(totalPracticeXp()/100)+1'),53);
 const swContext={self:{addEventListener(){}}};
 vm.createContext(swContext);
 vm.runInContext(fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8'),swContext);
