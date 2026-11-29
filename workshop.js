@@ -107,7 +107,8 @@ function startWorkshop(subjectId, mode='practice'){
   function question(){
     const q=set[index], options=q.options?[...q.options]:[];
     if(options.length===2 && (Number(q.id.split('-')[1])*7%11)<6)options.reverse();
-    const table=q.table?`<table><caption>${esc(q.story)}</caption>${q.table.map((row,i)=>`<tr>${row.map(v=>i?`<td>${esc(v)}</td>`:`<th scope="col">${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`:q.story?`<blockquote>${esc(q.story)}</blockquote>`:'';
+    const story=subjectId==='social' && q.story ? `自編練習｜${q.story}` : q.story;
+    const table=q.table?`<table><caption>${esc(story)}</caption>${q.table.map((row,i)=>`<tr>${row.map(v=>i?`<td>${esc(v)}</td>`:`<th scope="col">${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`:q.story?`<blockquote>${esc(story)}</blockquote>`:'';
     let controls='';
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;

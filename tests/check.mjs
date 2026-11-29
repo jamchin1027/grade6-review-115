@@ -404,12 +404,17 @@ assert.equal((standalone.match(/<style data-bundled-from=/g)||[]).length,3,'stan
 assert.ok(!/<script src=|rel="stylesheet" href=/.test(standalone),'standalone has no external runtime assets');
 assert.ok(standalone.includes("location.hostname!=='grade6review.appassets.example'"),'standalone suppresses the app download link');
 assert.ok(!standalone.slice(0,standalone.indexOf('<main')).includes('data-app-download'),'standalone has no static app download link');
-for(const [id,expected] of Object.entries({chi:84,english:50,math:50,social:62,science:50})){
+for(const [id,expected] of Object.entries({chi:84,english:50,math:50,social:73,science:50})){
   const bank=run('workshopBank.'+id);
   assert.equal(bank.length,expected);
   assert.equal(new Set(bank.map(q=>q.id)).size,expected);
   for (const q of bank){assert.ok(q.prompt && q.answer && q.why && q.group);if(q.kind==='choice')assert.ok(q.options.includes(q.answer));if(q.kind==='multi')assert.ok(q.indices.length>1 && q.indices.every(i=>q.options[i]));}
 }
+// Every social question must open a lesson in the current unit, including boss questions.
+assert.ok(run("workshopBank.social.every(q=>lessonAtlas.social[pickScene('social',q)])"));
+assert.equal(run("workshopBank.social.filter(q=>pickScene('social',q)==='plastics').length"),5);
+assert.equal(run("Object.keys(lessonAtlas.social).slice(0,2).join(',')"),'economy,towns');
+assert.ok(!run("JSON.stringify([lessonAtlas.social,workshopBank.social]).includes('茶葉')"));
 // Practice points extend beyond the finite boss bank. Cross-device union is idempotent.
 run("data.studyDays={};earnPracticeXp('chi-1','2026-11-29')");
 assert.equal(run("earnPracticeXp('chi-1','2026-11-29')"),0);
