@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-year';
+const CACHE_NAME = 'review-island-offline-20261129-atlas';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-year', './workshop.js?v=20261129-year',
+  './workshop-bank.js?v=20261129-atlas', './lesson-atlas.js?v=20261129-atlas', './workshop.js?v=20261129-atlas',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-year', './after-exam.css?v=20261129-year', './final-game.css?v=20261129-year', './offline.js?v=20261129-year',
-  './data.js?v=20261129-year', './bank.js?v=20261129-year',
-  './vocab-data.js?v=20261129-year', './vocab.js?v=20261129-year',
-  './english-data.js?v=20261129-year', './english.js?v=20261129-year',
-  './math-data.js?v=20261129-year', './math.js?v=20261129-year',
-  './extra-data.js?v=20261129-year', './after-papers.js?v=20261129-year', './after-exam.js?v=20261129-year', './after-exam.css?v=20261129-year', './final-review.js?v=20261129-year',
-  './note-data.js?v=20261129-year', './notebook.js?v=20261129-year',
-  './practice.js?v=20261129-year', './quiz.js?v=20261129-year',
-  './text-answer.js?v=20261129-year', './app.js?v=20261129-year', './idiom-data.js?v=20261129-year', './idioms.js?v=20261129-year'
+  './style.css?v=20261129-atlas', './after-exam.css?v=20261129-atlas', './final-game.css?v=20261129-atlas', './offline.js?v=20261129-atlas',
+  './data.js?v=20261129-atlas', './bank.js?v=20261129-atlas',
+  './vocab-data.js?v=20261129-atlas', './vocab.js?v=20261129-atlas',
+  './english-data.js?v=20261129-atlas', './english.js?v=20261129-atlas',
+  './math-data.js?v=20261129-atlas', './math.js?v=20261129-atlas',
+  './extra-data.js?v=20261129-atlas', './after-papers.js?v=20261129-atlas', './after-exam.js?v=20261129-atlas', './after-exam.css?v=20261129-atlas', './final-review.js?v=20261129-atlas',
+  './note-data.js?v=20261129-atlas', './notebook.js?v=20261129-atlas',
+  './practice.js?v=20261129-atlas', './quiz.js?v=20261129-atlas',
+  './text-answer.js?v=20261129-atlas', './app.js?v=20261129-atlas', './idiom-data.js?v=20261129-atlas', './idioms.js?v=20261129-atlas'
 ];
 
 self.addEventListener('install', event => {

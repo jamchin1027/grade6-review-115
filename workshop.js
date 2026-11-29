@@ -49,38 +49,6 @@ function mountPaper(host, key, style) {
   const resize=()=>draw();window.addEventListener('resize',resize);draw();
   return {hasInk:()=>strokes.length>0,close:()=>{window.removeEventListener('resize',resize);cancelAnimationFrame(frame);if(pointer!==null)persist();}};
 }
-const workedLessons = {
-  chi: [
-    ['看部件寫生字','先讀整個詞，從詞義決定要寫的字，再看部件占哪一格。','「抉擇」是做出選擇。「抉」左邊是提手旁，右邊是「夬」。先寫窄的左半，再寫右半。','遮住字形，念一次詞語再寫，最後對照部件。'],
-    ['回到文章找證據','先圈題目問的是原因、結果，還是作者的想法。','「他試了三次，終於解開繩結。」如果問怎麼知道他有耐心，可以引用「試了三次」。','回答時指出哪句話支持你的想法。']
-  ],
-  english: [
-    ['點餐時怎麼問和答','問想吃什麼，用 What would you like to eat? 回答用 I’d like 加食物。','店員問 What would you like to eat? 客人答 I’d like some rice, please. 如果改問飲料，把 eat 換成 drink。','先找 eat 或 drink，再選食物或飲料。'],
-    ['數量、拼字和完整句','把量詞和食物當成一組來寫。先寫數字，再選量詞，接 of 和食物。','一碗麵寫 a bowl of noodles。兩碗要把 bowl 改成 bowls，寫 two bowls of noodles。','拼完逐字讀，再檢查量詞的單複數。']
-  ],
-  math: [
-    ['比與分配','先把兩個量依題意排好，統一單位，再算一份是多少。','紅球和藍球的比是 2：3，共 20 顆。總共 5 份，20 ÷ 5＝4。紅球占 2 份，所以有 8 顆。','藍球有 12 顆。8＋12＝20，8：12 也能化成 2：3。'],
-    ['扇形的弧長、周長和面積','先求整個圓，再乘上圓心角占 360° 的比例。','半徑 10 公分、圓心角 180°，弧長是 2 × 3.14 × 10 ÷ 2＝31.4 公分。若求面積，算 3.14 × 10 × 10 ÷ 2＝157 平方公分。','若題目問扇形周長，還要把兩條半徑加到弧長上。']
-  ],
-  social: [
-    ['讀懂就業比例','找出統計的地點、對象、年份，再看百分比的分母。','某鎮有 800 名就業者，其中 25% 從事農業。800 × 0.25＝200，所以有 200 名就業者從事農業。','如果題目改問全鎮居民，你還需要全鎮人口的資料。'],
-    ['用事件解釋城鄉變化','把事情排成先後，再說出中間發生了什麼。','村裡新設加工廠，增加工作機會，鄰村居民開始搭車來上班。這段訪談能說明通勤需求增加。','若要推論居民搬家，另找遷入或住址變更的紀錄。']
-  ],
-  science: [
-    ['從觀察走到推論','把看得到、量得到的現象寫在第一句，再寫可能的解釋。','影片中鴨的腳向後划，身體向前移，這是觀察。腳划水可能幫助前進，這是依觀察提出的解釋。','換一段影片，檢查腳划動時身體是否也向前移。'],
-    ['比較構造和功能','先找要比較的構造，再讓食物、時間等其他條件一致。','模擬鳥喙時，用筷子和湯匙各取米粒 20 秒，記錄每次取到幾粒。比較數據前，先確認兩次用的是同一種米粒。','結論要寫出條件，例如「在這種食物和時間下」。']
-  ]
-};
-function workedExample(subject, question) {
-  const group=question?.group||'';
-  const topic=group+' '+(question?.prompt||'');
-  const secondary={chi:!question?.answer||question.kind!=='ink',english:/量詞|拼字|碗|杯|piece|bowl|glass/i.test(topic),math:/扇形|弧長|半圓|圓周|半徑|直徑/.test(topic),social:/因果|排序|產業分工|城鄉|工業轉變/.test(topic),science:/實驗|模型|構造|對照/.test(topic)};
-  return workedLessons[subject][secondary[subject]?1:0];
-}
-function lessonMarkup(lesson){
-  return `<article class="worked-example"><h3>${esc(lesson[0])}</h3><p>${esc(lesson[1])}</p><h4>跟著做一次</h4><p>${esc(lesson[2])}</p><h4>自己檢查</h4><p>${esc(lesson[3])}</p></article>`;
-}
-
 let openWorkshop=null;
 function startWorkshop(subjectId, mode='practice'){
   openWorkshop?.();
@@ -100,7 +68,11 @@ function startWorkshop(subjectId, mode='practice'){
   function begin(g,qs){group=g;set=qs;records={};index=0;question();}
   function lessons(){
     const wordGroups=subjectId==='chi'?writingLessons.map(([name,entries,chars])=>`<details><summary>${esc(name)}生字</summary><p class="lesson-words">${entries.split(' ').map((entry,i)=>{const [word,sound]=entry.split('/');return `<span><b>${chars[i]}</b> ${esc(sound)}・${esc(word)}</span>`}).join('')}</p></details>`).join(''):'';
-    screen(`<h2>${subject.name}教學</h2><p>${esc(subject.scope)}</p>${workedLessons[subjectId].map(lessonMarkup).join('')}${wordGroups}<details><summary>本單元其他重點</summary>${subject.teach.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join('')}</details><button class="button" data-to-practice>學完了，選分類練習</button>`);
+    screen(`<h2>${subject.name}教學</h2><p>${esc(subject.scope)}</p><div class="atlas-menu" aria-label="選擇教學主題">${Object.entries(lessonAtlas[subjectId]).map(([key,lesson],i)=>`<button type="button" data-topic-pick="${key}" aria-pressed="${i===0}">${esc(lesson[0])}</button>`).join('')}</div><div data-topic-view>${atlasMarkup(subjectId,Object.keys(lessonAtlas[subjectId])[0])}</div>${wordGroups}<details><summary>本單元其他重點</summary>${subject.teach.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join('')}</details><button class="button" data-to-practice>學完了，選分類練習</button>`);
+    dlg.querySelectorAll('[data-topic-pick]').forEach(button=>button.onclick=()=>{
+      dlg.querySelectorAll('[data-topic-pick]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+      dlg.querySelector('[data-topic-view]').innerHTML=atlasMarkup(subjectId,button.dataset.topicPick);
+    });
     dlg.querySelector('[data-to-practice]').onclick=menu;
   }
   function menu(){
@@ -117,7 +89,7 @@ function startWorkshop(subjectId, mode='practice'){
     let controls='';
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}　${index+1} / ${set.length}</p><h2>${esc(q.prompt)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${lessonMarkup(workedExample(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'完成練習'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}　${index+1} / ${set.length}</p><h2>${esc(q.prompt)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'完成練習'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
     if(pad)paper=mountPaper(pad,boss?'boss-math-'+index:q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
