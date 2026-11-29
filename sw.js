@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-unlimited-xp';
+const CACHE_NAME = 'review-island-offline-20261129-level-badges';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-unlimited-xp', './lesson-atlas.js?v=20261129-unlimited-xp', './workshop.js?v=20261129-unlimited-xp',
+  './workshop-bank.js?v=20261129-level-badges', './lesson-atlas.js?v=20261129-level-badges', './workshop.js?v=20261129-level-badges',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-unlimited-xp', './after-exam.css?v=20261129-unlimited-xp', './final-game.css?v=20261129-unlimited-xp', './offline.js?v=20261129-unlimited-xp',
-  './data.js?v=20261129-unlimited-xp', './bank.js?v=20261129-unlimited-xp',
-  './vocab-data.js?v=20261129-unlimited-xp', './vocab.js?v=20261129-unlimited-xp',
-  './english-data.js?v=20261129-unlimited-xp', './english.js?v=20261129-unlimited-xp',
-  './math-data.js?v=20261129-unlimited-xp', './math.js?v=20261129-unlimited-xp',
-  './extra-data.js?v=20261129-unlimited-xp', './after-papers.js?v=20261129-unlimited-xp', './after-exam.js?v=20261129-unlimited-xp', './after-exam.css?v=20261129-unlimited-xp', './final-review.js?v=20261129-unlimited-xp',
-  './note-data.js?v=20261129-unlimited-xp', './notebook.js?v=20261129-unlimited-xp',
-  './practice.js?v=20261129-unlimited-xp', './quiz.js?v=20261129-unlimited-xp',
-  './text-answer.js?v=20261129-unlimited-xp', './app.js?v=20261129-unlimited-xp', './idiom-data.js?v=20261129-unlimited-xp', './idioms.js?v=20261129-unlimited-xp'
+  './style.css?v=20261129-level-badges', './after-exam.css?v=20261129-level-badges', './final-game.css?v=20261129-level-badges', './offline.js?v=20261129-level-badges',
+  './data.js?v=20261129-level-badges', './bank.js?v=20261129-level-badges',
+  './vocab-data.js?v=20261129-level-badges', './vocab.js?v=20261129-level-badges',
+  './english-data.js?v=20261129-level-badges', './english.js?v=20261129-level-badges',
+  './math-data.js?v=20261129-level-badges', './math.js?v=20261129-level-badges',
+  './extra-data.js?v=20261129-level-badges', './after-papers.js?v=20261129-level-badges', './after-exam.js?v=20261129-level-badges', './after-exam.css?v=20261129-level-badges', './final-review.js?v=20261129-level-badges',
+  './note-data.js?v=20261129-level-badges', './notebook.js?v=20261129-level-badges',
+  './practice.js?v=20261129-level-badges', './quiz.js?v=20261129-level-badges',
+  './text-answer.js?v=20261129-level-badges', './app.js?v=20261129-level-badges', './idiom-data.js?v=20261129-level-badges', './idioms.js?v=20261129-level-badges'
 ];
 
 self.addEventListener('install', event => {

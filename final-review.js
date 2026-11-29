@@ -19,8 +19,20 @@ const FINAL_GAME_CONFIG={
   social:{emoji:'🏙️',region:'時光城鎮',boss:'迷霧魔王',bossEmoji:'👾'},
   science:{emoji:'🔬',region:'動物星球',boss:'觀察怪獸',bossEmoji:'🦖'}
 };
-function practiceRank(level){
-  return level>=53?'年度探險大師':level>=40?'知識領航員':level>=27?'群島探索家':level>=14?'遠航隊長':level>=6?'知識守護者':level>=4?'冒險隊長':level>=2?'見習勇者':'新手探險家';
+const adventureBadges=[
+  [1,'🌱','新手探險家'],[2,'🛡️','見習勇者'],[4,'⚔️','冒險隊長'],[6,'🔰','知識守護者'],
+  [14,'⚓','遠航隊長'],[27,'🧭','群島探索家'],[40,'🔭','知識領航員'],[53,'👑','年度探險大師']
+];
+function adventureBadge(level){
+  return [...adventureBadges].reverse().find(([required])=>level>=required)||adventureBadges[0];
+}
+function practiceRank(level){return adventureBadge(level)[2];}
+function badgeCollection(level){
+  const earned=adventureBadges.filter(([required])=>required<=level);
+  const next=adventureBadges[earned.length];
+  const target=next?`下一枚 ${next[1]} ${next[2]} · Lv.${next[0]}`:'全套徽章已收齊';
+  const items=adventureBadges.map(([required,icon,name])=>`<li class="${required<=level?'owned':'locked'}"><b aria-hidden="true">${icon}</b><span>${name}</span><small>Lv.${required} · ${required<=level?'已取得':'待解鎖'}</small></li>`).join('');
+  return `<details class="badge-collection"><summary><strong>我的冒險徽章　${earned.length} / ${adventureBadges.length}</strong><span>${target}</span></summary><ul>${items}</ul></details>`;
 }
 function renderFinalReview(){
   data.finalProgress||={};
@@ -39,6 +51,7 @@ function renderFinalReview(){
   const completed=FINAL_SUBJECTS.filter(s=>(data.finalProgress[s.id]?.bestScore||0)===s.qs.length).length;
   main.innerHTML=`<section class="final-review game-review">
     <header class="game-hero"><div class="game-hero-copy"><span class="eyebrow">115 學年度 · 六上期末冒險</span><h1>知識勇者集結！</h1><p>每完成一題獲得 4 XP，重練也算。每累積 100 XP 升一級。魔王戰刷新最佳成績另有獎勵。</p><div class="final-scope">國語 7–10 課　·　數學 5–6 單元　·　英文 Unit 3　·　社會第三單元　·　自然第三單元</div></div><div class="player-panel"><div class="player-avatar" aria-hidden="true">🧙🏻‍♂️</div><div class="player-info"><span>LV.${level} ${rank}</span><strong>探險經驗值</strong><div class="xp-track" role="progressbar" aria-label="升級經驗值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelXp}"><i style="width:${levelXp}%"></i></div><small>${levelXp} / 100 XP · 累積 ${xp} XP</small><small>今日練習 ${practiceCount(data.studyDays?.[islandDay()])} 題 · 累積 ${Object.keys(data.studyDays||{}).length} 個學習日</small></div></div></header>
+    ${badgeCollection(level)}
     <section class="teach-first"><h2>看教學</h2><div>${FINAL_SUBJECTS.map(s=>`<button class="button" data-lessons="${s.id}">${s.name}教學</button>`).join('')}</div></section><div class="game-progress-line"><strong>冒險進度</strong><span>${completed} / 5 區魔王已擊敗</span><div class="world-track"><i style="width:${completed*20}%"></i></div></div>
     <div class="final-subjects game-regions">${FINAL_SUBJECTS.map(subject=>{
       const config=FINAL_GAME_CONFIG[subject.id],p=data.finalProgress[subject.id]||{},best=p.bestScore||0;

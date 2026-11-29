@@ -61,6 +61,21 @@ function practiceBadge(q, book) {
   return `<span class="practice-badge" data-practiced="${done}">${done?'已練習':'未練習'}</span>`;
 }
 let openWorkshop=null;
+function practiceReward(result,fresh){
+  if(!result.earned)return '';
+  if(!result.level)return `<p>本題 +${result.earned} XP</p>`;
+  const {level,remaining,leveled}=result;
+  const end=100-remaining;
+  const start=result.beforeProgress??Math.max(0,end-result.earned);
+  const [threshold,icon,title]=adventureBadge(level);
+  let celebration='';
+  if(leveled){
+    const badge=threshold>(result.previousLevel??level-1)?`獲得徽章 · ${title}`:title;
+    celebration=`<div class="rank-reveal"><span class="rank-medal" aria-hidden="true">${icon}</span><div><small>${badge}</small><strong>升到 Lv.${level} 了！</strong><p>${esc(practiceEncouragement(level))}</p></div></div>`;
+  }
+  const bonus=result.bonus?` · 魔王戰 +${result.bonus} XP`:'';
+  return `<div class="quest-reward ${leveled?'promotion':''} ${fresh?'fresh':''}" style="--start:${start}%;--end:${end}%">${celebration}<div class="reward-numbers"><b>本題 +${result.earned} XP${bonus}</b><span>Lv.${level}</span></div><div class="reward-track" role="progressbar" aria-label="本級經驗值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${end}"><i></i></div><small>距離 Lv.${level+1} 還差 ${remaining} XP</small></div>`;
+}
 function startWorkshop(subjectId, mode='practice'){
   openWorkshop?.();
   const subject=FINAL_SUBJECTS.find(s=>s.id===subjectId), bank=workshopBank[subjectId];
@@ -117,7 +132,7 @@ function startWorkshop(subjectId, mode='practice'){
     if(pad)paper=mountPaper(pad,boss?'boss-math-'+index:q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
     const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]');
-    function show(r){
+    function show(r,fresh=false){
       dlg.querySelector('.practice-prompt .practice-badge').outerHTML=practiceBadge(q,book);
       inputs.forEach(input=>{const v=options[Number(input.value)];input.checked=r.picks.includes(v);input.disabled=true;});
       if(number){number.value=r.picks[0];number.disabled=true;}
@@ -133,11 +148,12 @@ function startWorkshop(subjectId, mode='practice'){
       if(q.kind==='ink')diff='把自己的寫法和下面的參考答案逐字對照，再練一次。';
       const complete=index===set.length-1 && set.every(item=>records[item.id]);
       const banner=complete?'<div class="practice-complete"><strong>✓ 本組練習完成</strong></div>':'';
-      feedback.innerHTML=`${banner}<p class="result-heading"><strong>${r.ok?'✓ 答對了':'✕ 答錯了，再試一次'}</strong></p>${r.ok?'':`<p class="answer-error">${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${r.leveled?`<div class="practice-level-up"><strong>🌟 升到 Lv.${r.level} 了！</strong><p>${esc(practiceEncouragement(r.level))}</p></div>`:''}${r.earned?`<p>本題 +${r.earned} XP${r.remaining?` · 距離 Lv.${r.level+1} 還差 ${r.remaining} XP`:''}</p>`:''}`;
+      feedback.innerHTML=`${banner}<p class="result-heading"><strong>${r.ok?'✓ 答對了':'✕ 答錯了，再試一次'}</strong></p>${r.ok?'':`<p class="answer-error">${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${practiceReward(r,fresh)}`;
     }
     function finish(ok,picks){
       if(records[q.id])return;
-      const previousLevel=Math.floor((data.finalXp||0)/100)+1;
+      const before=data.finalXp||0;
+      const previousLevel=Math.floor(before/100)+1;
       const earned=earnPracticeXp(q.id);
       const result={ok,picks,earned};records[q.id]=result;
       const prev=book[q.id]||{attempts:0};book[q.id]={attempts:prev.attempts+1,firstCorrect:prev.attempts?prev.firstCorrect:ok,review:!ok};
@@ -148,7 +164,10 @@ function startWorkshop(subjectId, mode='practice'){
       result.level=Math.floor(data.finalXp/100)+1;
       result.remaining=100-data.finalXp%100;
       result.leveled=result.level>previousLevel;
-      saveData();show(result);
+      result.previousLevel=previousLevel;
+      result.beforeProgress=before%100;
+      result.bonus=Math.max(0,data.finalXp-before-earned);
+      saveData();show(result,true);
       feedback.scrollIntoView({block:'nearest'});
     }
     confirm.onclick=()=>{
