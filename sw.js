@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-practiced';
+const CACHE_NAME = 'review-island-offline-20261129-social-history';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-practiced', './lesson-atlas.js?v=20261129-practiced', './workshop.js?v=20261129-practiced',
+  './workshop-bank.js?v=20261129-social-history', './lesson-atlas.js?v=20261129-social-history', './workshop.js?v=20261129-social-history',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-practiced', './after-exam.css?v=20261129-practiced', './final-game.css?v=20261129-practiced', './offline.js?v=20261129-practiced',
-  './data.js?v=20261129-practiced', './bank.js?v=20261129-practiced',
-  './vocab-data.js?v=20261129-practiced', './vocab.js?v=20261129-practiced',
-  './english-data.js?v=20261129-practiced', './english.js?v=20261129-practiced',
-  './math-data.js?v=20261129-practiced', './math.js?v=20261129-practiced',
-  './extra-data.js?v=20261129-practiced', './after-papers.js?v=20261129-practiced', './after-exam.js?v=20261129-practiced', './after-exam.css?v=20261129-practiced', './final-review.js?v=20261129-practiced',
-  './note-data.js?v=20261129-practiced', './notebook.js?v=20261129-practiced',
-  './practice.js?v=20261129-practiced', './quiz.js?v=20261129-practiced',
-  './text-answer.js?v=20261129-practiced', './app.js?v=20261129-practiced', './idiom-data.js?v=20261129-practiced', './idioms.js?v=20261129-practiced'
+  './style.css?v=20261129-social-history', './after-exam.css?v=20261129-social-history', './final-game.css?v=20261129-social-history', './offline.js?v=20261129-social-history',
+  './data.js?v=20261129-social-history', './bank.js?v=20261129-social-history',
+  './vocab-data.js?v=20261129-social-history', './vocab.js?v=20261129-social-history',
+  './english-data.js?v=20261129-social-history', './english.js?v=20261129-social-history',
+  './math-data.js?v=20261129-social-history', './math.js?v=20261129-social-history',
+  './extra-data.js?v=20261129-social-history', './after-papers.js?v=20261129-social-history', './after-exam.js?v=20261129-social-history', './after-exam.css?v=20261129-social-history', './final-review.js?v=20261129-social-history',
+  './note-data.js?v=20261129-social-history', './notebook.js?v=20261129-social-history',
+  './practice.js?v=20261129-social-history', './quiz.js?v=20261129-social-history',
+  './text-answer.js?v=20261129-social-history', './app.js?v=20261129-social-history', './idiom-data.js?v=20261129-social-history', './idioms.js?v=20261129-social-history'
 ];
 
 self.addEventListener('install', event => {

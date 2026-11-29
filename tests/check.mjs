@@ -404,7 +404,7 @@ assert.equal((standalone.match(/<style data-bundled-from=/g)||[]).length,3,'stan
 assert.ok(!/<script src=|rel="stylesheet" href=/.test(standalone),'standalone has no external runtime assets');
 assert.ok(standalone.includes("location.hostname!=='grade6review.appassets.example'"),'standalone suppresses the app download link');
 assert.ok(!standalone.slice(0,standalone.indexOf('<main')).includes('data-app-download'),'standalone has no static app download link');
-for(const [id,expected] of Object.entries({chi:84,english:50,math:50,social:50,science:50})){
+for(const [id,expected] of Object.entries({chi:84,english:50,math:50,social:62,science:50})){
   const bank=run('workshopBank.'+id);
   assert.equal(bank.length,expected);
   assert.equal(new Set(bank.map(q=>q.id)).size,expected);
