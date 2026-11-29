@@ -115,6 +115,40 @@ function sceneArt(kind,step){
   default:return '';
  }
 }
+// Render from the same measurements as the question, including when reopened for review.
+function geometryLesson(q){
+ const {measure,angle,radius,fromAngle,fromArea}=q.geometry;
+ const diameter=2*radius;
+ const round=value=>Number(value.toFixed(3));
+ function diagram(degrees,label){
+  const shape=degrees===180?'half':degrees===90?'quarter':'slice';
+  return `<figure class="problem-figure"><div class="problem-shape ${shape}" style="--angle:${degrees}deg" aria-hidden="true"></div><figcaption>${esc(label)}</figcaption></figure>`;
+ }
+ let figures,focus,working;
+ if(measure==='compare'){
+  figures=diagram(fromAngle,`${fromAngle}° · ${fromArea} 平方公分`)+diagram(angle,`${angle}° · 面積待求`);
+  focus='兩塊扇形來自同一個圓，半徑相同。圓心角變成幾倍，面積就變成幾倍。';
+  working=`先算 ${angle} ÷ ${fromAngle}＝${angle/fromAngle}，再算 ${fromArea} × ${angle/fromAngle}＝${round(fromArea*angle/fromAngle)} 平方公分。`;
+ }else if(measure==='concept'){
+  figures=diagram(angle,'示意圖');focus='從圓心順著一條半徑走到圓邊，走完弧線，再沿另一條半徑回到圓心。';working=q.why;
+ }else if(measure==='perimeter'){
+  figures=diagram(angle,`底邊是直徑 ${diameter} 公分（180° 半圓）`);
+  focus='手指從底邊左端出發，沿彎邊走到右端，再沿直徑走回起點。';
+  const arc=round(diameter*3.14/2);
+  working=`彎邊長 ${diameter} × 3.14 ÷ 2＝${arc} 公分。加上直邊，周長是 ${arc}＋${diameter}＝${round(arc+diameter)} 公分。`;
+ }else{
+  figures=diagram(angle,`半徑 ${radius} 公分 · ${angle}°`);
+  if(measure==='arc'){
+   focus='用手指描過彎邊。先求整個圓的周長，再取圓心角占整圈的那一部分。';
+   working=`2 × ${radius} × 3.14 × ${angle}/360＝${round(2*radius*3.14*angle/360)} 公分。`;
+  }else{
+   focus='看著塗色的部分。先求整個圓的面積，再取塗色扇形占整圓的那一部分。';
+   working=`3.14 × ${radius} × ${radius} × ${angle}/360＝${round(3.14*radius*radius*angle/360)} 平方公分。`;
+  }
+ }
+ const title={perimeter:'沿著半圓紙片走一圈',area:'找出扇形面積',arc:'沿著彎邊找弧長',compare:'比較兩塊扇形',concept:'沿著扇形走一圈'}[measure];
+ return `<article class="atlas-card" data-measure="${measure}"><h3>${title}</h3><div class="problem-figures">${figures}</div><p class="atlas-note">${esc(focus)}</p><details><summary>看解題步驟</summary><p>${esc(working)}</p></details></article>`;
+}
 function atlasMarkup(subject,key,step=0){
  const [title,focus,kind,steps]=lessonAtlas[subject][key];
  const buttons=steps.map(([label,value],i)=>`<button type="button" data-step="${i}" aria-pressed="${i===step}"><small>${esc(label)}</small><strong>${esc(value)}</strong></button>`).join('');

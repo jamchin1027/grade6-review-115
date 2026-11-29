@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-social-unit3';
+const CACHE_NAME = 'review-island-offline-20261129-math-shapes';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-social-unit3', './lesson-atlas.js?v=20261129-social-unit3', './workshop.js?v=20261129-social-unit3',
+  './workshop-bank.js?v=20261129-math-shapes', './lesson-atlas.js?v=20261129-math-shapes', './workshop.js?v=20261129-math-shapes',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-social-unit3', './after-exam.css?v=20261129-social-unit3', './final-game.css?v=20261129-social-unit3', './offline.js?v=20261129-social-unit3',
-  './data.js?v=20261129-social-unit3', './bank.js?v=20261129-social-unit3',
-  './vocab-data.js?v=20261129-social-unit3', './vocab.js?v=20261129-social-unit3',
-  './english-data.js?v=20261129-social-unit3', './english.js?v=20261129-social-unit3',
-  './math-data.js?v=20261129-social-unit3', './math.js?v=20261129-social-unit3',
-  './extra-data.js?v=20261129-social-unit3', './after-papers.js?v=20261129-social-unit3', './after-exam.js?v=20261129-social-unit3', './after-exam.css?v=20261129-social-unit3', './final-review.js?v=20261129-social-unit3',
-  './note-data.js?v=20261129-social-unit3', './notebook.js?v=20261129-social-unit3',
-  './practice.js?v=20261129-social-unit3', './quiz.js?v=20261129-social-unit3',
-  './text-answer.js?v=20261129-social-unit3', './app.js?v=20261129-social-unit3', './idiom-data.js?v=20261129-social-unit3', './idioms.js?v=20261129-social-unit3'
+  './style.css?v=20261129-math-shapes', './after-exam.css?v=20261129-math-shapes', './final-game.css?v=20261129-math-shapes', './offline.js?v=20261129-math-shapes',
+  './data.js?v=20261129-math-shapes', './bank.js?v=20261129-math-shapes',
+  './vocab-data.js?v=20261129-math-shapes', './vocab.js?v=20261129-math-shapes',
+  './english-data.js?v=20261129-math-shapes', './english.js?v=20261129-math-shapes',
+  './math-data.js?v=20261129-math-shapes', './math.js?v=20261129-math-shapes',
+  './extra-data.js?v=20261129-math-shapes', './after-papers.js?v=20261129-math-shapes', './after-exam.js?v=20261129-math-shapes', './after-exam.css?v=20261129-math-shapes', './final-review.js?v=20261129-math-shapes',
+  './note-data.js?v=20261129-math-shapes', './notebook.js?v=20261129-math-shapes',
+  './practice.js?v=20261129-math-shapes', './quiz.js?v=20261129-math-shapes',
+  './text-answer.js?v=20261129-math-shapes', './app.js?v=20261129-math-shapes', './idiom-data.js?v=20261129-math-shapes', './idioms.js?v=20261129-math-shapes'
 ];
 
 self.addEventListener('install', event => {

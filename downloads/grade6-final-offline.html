@@ -247,6 +247,12 @@ select:focus-visible{outline:3px solid #729b74;outline-offset:2px}
 .atlas-card[data-topic="glyph"][data-frame="2"] [data-step="0"] strong,.atlas-card[data-topic="glyph"][data-frame="2"] [data-step="1"] strong,.atlas-card[data-topic="spelling"][data-frame="1"] [data-step="0"] strong,.atlas-card[data-topic="spelling"][data-frame="1"] [data-step="2"] strong{visibility:hidden}
 .work-groups .practice-group{min-width:0;border:1px solid #d4e0d4;border-radius:9px;padding:7px}.work-groups .practice-group>button{width:100%;display:grid;gap:5px;justify-content:start}.practice-group>button span{font-size:.85em}.practice-group summary{font-size:.9em}.practice-group ol{padding:0;list-style:none}.practice-group li{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;border-top:1px solid #d4e0d4;padding:8px 0;font-size:.9em}.practice-badge{display:inline-block;vertical-align:middle;white-space:nowrap;font-size:.8rem;font-weight:700;background:#f2eee3;color:#705b39;padding:3px 8px;border-radius:5px}.practice-badge[data-practiced="true"]{background:#dcf0df;color:#225638}.practice-complete{background:#e2f4df;color:#245634;border-left:4px solid #4c865e;padding:12px}
 
+.problem-figures{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:1.25rem}.problem-figure{margin:.5rem;text-align:center}.problem-figure figcaption{margin-top:.45rem;font-weight:700}.problem-shape{margin:auto;box-sizing:border-box;background:#e0efe5}.problem-shape.half{width:160px;height:80px;border-radius:85px 85px 0 0;border:4px solid #ac5413;border-bottom-color:#17634e}.problem-shape.quarter{width:82px;height:82px;border-radius:0 100% 0 0;border:4px solid #ac5413;border-left-color:#17634e;border-bottom-color:#17634e}.atlas-card[data-measure="arc"] .quarter{border-left:1px dashed #62736b;border-bottom:1px dashed #62736b}.problem-shape.slice{width:106px;height:106px;border-radius:50%;background:conic-gradient(#488569 0deg var(--angle),#edf2ec var(--angle) 360deg);outline:1px dashed #91a696}
+
+.workshop [data-feedback][data-result="wrong"]{background:#fff4f1;border-left:4px solid #a42424}
+.workshop [data-result="wrong"] .result-heading,.workshop .answer-error{color:#a42424;font-weight:700}
+.workshop input.answer-error:disabled{color:#a42424;-webkit-text-fill-color:#a42424;opacity:1;border-color:#a42424;background:#fff4f1}
+
 </style>
 </head>
 <body>
@@ -3612,7 +3618,7 @@ FINAL_SUBJECTS.find(s=>s.id==='math').title='比與比值 × 扇形弧長與面�
 FINAL_SUBJECTS.find(s=>s.id==='math').teach=[['比先排順序','先標註每個數代表誰，統一單位，再列比；不能顛倒前項、後項。'],['比值與等值比','比值是前項除以後項；等值比兩項同乘或同除相同非零數，最後化為最簡整數比。'],['用比解題','依題意排成同一順序求未知量，完成後代回原題驗算。'],['扇形弧長與面積','圓心角占360°的幾分之幾，弧長和面積就各占整圓周長與面積的同一比例。'],['單位檢查','弧長用長度單位，面積用平方單位；答案應小於整圓對應值。']];
 FINAL_SUBJECTS.find(s=>s.id==='social').teach=[['整理時序','依第三單元課本整理戰後不同時期的產業與生活變化，分清年代、政策、產業和結果。'],['說清因果','把產業、工作機會、人口移動與生活變化連起來，說出中間原因。'],['讀圖表四步','先看標題年份，再讀單位圖例，接著比較數值，最後檢查結論範圍；比例不等於人數。'],['期中弱點調整','期中政府分工題失分集中，也有把局部資料說成全部的風險。本單元加強證據步驟，但不放入期中單元題目。']];
 FINAL_SUBJECTS.find(s=>s.id==='science').teach=[['構造與運動','比較動物構造、動作和環境，以觀察支持功能解釋，避免從單一構造推定全部生活方式。'],['呼吸構造','依第三單元課本整理呼吸構造與氣體交換，分清器官、環境和呼吸作用。'],['觀察與推論','先記錄看得到、量得到的現象，再寫可能解釋；比較時控制食物、時間和環境等條件。'],['期中弱點調整','期中自然在相近概念、實驗圖表和證據範圍較不穩，因此加強觀察、讀表與不同問法驗收。']];
-const FINAL_EXTRA_QUESTIONS={chi:[['比較第7–10課，哪種筆記最有助看出異同？',['每課抄滿一頁','按主題、證據、寫法做對照表','只記作者姓名','只抄課文標題'],1,'用相同面向並列，才能比較文章。'],['「雖然……但是……」提示什麼關係？',['轉折或讓步','時間先後','列舉同類','數量相加'],0,'這組關聯詞提示前後意思轉折。'],['題目問作者如何描寫場景，應優先找？',['感官細節和動作','生字筆畫數','頁碼','無關背景知識'],0,'感官細節和動作常用來建立場景。'],['摘要一段應優先保留？',['核心觀點及代表性證據','每個形容詞','所有對話','旁枝細節'],0,'摘要保留核心訊息，省略不必要細節。'],['一位受訪者表達喜歡某地，能確定什麼？',['所有居民都喜歡','這位受訪者喜歡','地方沒有問題','人人感受相同'],1,'結論範圍應與證據對應。']],math:[['4公尺：300公分化成最簡整數比？',['4：300','4：3','3：4','4：30'],1,'4公尺等於400公分，400：300化簡為4：3。'],['甲：乙＝2：3，共25個，乙有幾個？',['10','15','20','5'],1,'共5份，每份5個；乙有3份。'],['半徑6公分、90°扇形弧長？π=3.14',['9.42公分','18.84公分','28.26公分','37.68公分'],0,'整圓周長37.68，四分之一是9.42。'],['半徑4公分、180°扇形面積？π=3.14',['25.12平方公分','50.24平方公分','12.56平方公分','100.48平方公分'],0,'整圓面積50.24，半圓是25.12平方公分。'],['扇形周長包含？',['弧長和兩條半徑','只有弧長','只有兩條半徑','整圓面積'],0,'扇形周長是弧長加兩條半徑。']],english:[['「一碗飯」哪個片語正確？',['a bowl of rice','a piece of rice','a rice of bowl','a bowl rice of'],0,'a bowl of + 食物表示一碗。'],['What would you like to drink? 哪個回答合適？',['We’d like two glasses of juice.','I went juice yesterday.','Yes, I did.','At the park.'],0,'問想喝什麼，回答飲料並使用正確量詞。'],['有禮貌地婉拒 “Would you like some soup?”',['No, thank you.','No, I didn’t.','I am soup.','Where soup?'],0,'No, thank you. 是婉拒邀請的自然說法。'],['Unit 3 的 kn- 字首，k 通常如何發音？',['不發音','發/k/音','發/n/音','發/g/音'],0,'本單元 phonics 的 kn- 字首中，k 不發音。'],['“I’d like a piece of cake.” 中 I’d 表示？',['I would','I did','I had','I am'],0,'I’d 在這個句型中是 I would 的縮寫。']],social:[['產業占比由20%升到35%，增加幾個百分點？',['15','15%的人','55','75'],0,'35減20是15個百分點。'],['比較兩地產業比例前先核對？',['年份、分類定義和統計方式','圖表顏色','標題字體','紙張方向'],0,'資料口徑一致才能公平比較。'],['農業就業比例下降代表？',['比例降低，不代表農業消失','農業從此不存在','農民全搬走','不再需要農產品'],0,'比例下降不等於產業消失。'],['工業區增加工作機會，較合理推論？',['可能吸引部分人口移入，還要查資料','每人收入必定增加','全縣人口都移入','農村人口歸零'],0,'說明可能機制，並用資料驗證。'],['表格只列某城市資料，不能直接說？',['該市表列趨勢','全臺城市都完全相同','該市年度差異','表內數值變化'],1,'單一城市資料不能代表全臺。']],science:[['哪句是觀察而非猜測？',['牠一定害怕','一分鐘抓取食物四次','牠想討好同伴','牠覺得舒服'],1,'動作和次數可直接觀察，心情是推測。'],['比較鳥喙模型取食能力，哪種安排公平？',['食物和時間相同，只換模型','各用不同食物和時間','只記最好一次','先決定答案'],0,'一次只改變研究因素，控制其他條件。'],['動物有蹼，較妥當的推論？',['可能有助划水，還需觀察驗證','都住同一水域','一定只吃魚','不會遇到天敵'],0,'由構造提出假設，須以觀察驗證。'],['研究動物呼吸，哪項資料最相關？',['呼吸構造與氣體交換','身體顏色','跑步速度','喜歡的天氣'],0,'呼吸研究要看相關構造和氣體交換。'],['觀察三隻動物都用前肢抓食物，能確定？',['這三隻都有抓取行為','所有動物都用前肢','永遠只用前肢','都住同一環境'],0,'結論範圍應與觀察樣本一致。']]};
+const FINAL_EXTRA_QUESTIONS={chi:[['比較第7–10課，哪種筆記最有助看出異同？',['每課抄滿一頁','按主題、證據、寫法做對照表','只記作者姓名','只抄課文標題'],1,'用相同面向並列，才能比較文章。'],['「雖然……但是……」提示什麼關係？',['轉折或讓步','時間先後','列舉同類','數量相加'],0,'這組關聯詞提示前後意思轉折。'],['題目問作者如何描寫場景，應優先找？',['感官細節和動作','生字筆畫數','頁碼','無關背景知識'],0,'感官細節和動作常用來建立場景。'],['摘要一段應優先保留？',['核心觀點及代表性證據','每個形容詞','所有對話','旁枝細節'],0,'摘要保留核心訊息，省略不必要細節。'],['一位受訪者表達喜歡某地，能確定什麼？',['所有居民都喜歡','這位受訪者喜歡','地方沒有問題','人人感受相同'],1,'結論範圍應與證據對應。']],math:[['4公尺：300公分化成最簡整數比？',['4：300','4：3','3：4','4：30'],1,'4公尺等於400公分，400：300化簡為4：3。'],['甲：乙＝2：3，共25個，乙有幾個？',['10','15','20','5'],1,'共5份，每份5個；乙有3份。'],['半徑6公分、90°扇形弧長？π=3.14',['9.42公分','18.84公分','28.26公分','37.68公分'],0,'整圓周長37.68，四分之一是9.42。',{measure:'arc',angle:90,radius:6}],['半徑4公分、180°扇形面積？π=3.14',['25.12平方公分','50.24平方公分','12.56平方公分','100.48平方公分'],0,'整圓面積50.24，半圓是25.12平方公分。',{measure:'area',angle:180,radius:4}],['扇形周長包含？',['弧長和兩條半徑','只有弧長','只有兩條半徑','整圓面積'],0,'扇形周長是弧長加兩條半徑。',{measure:'concept',angle:90}]],english:[['「一碗飯」哪個片語正確？',['a bowl of rice','a piece of rice','a rice of bowl','a bowl rice of'],0,'a bowl of + 食物表示一碗。'],['What would you like to drink? 哪個回答合適？',['We’d like two glasses of juice.','I went juice yesterday.','Yes, I did.','At the park.'],0,'問想喝什麼，回答飲料並使用正確量詞。'],['有禮貌地婉拒 “Would you like some soup?”',['No, thank you.','No, I didn’t.','I am soup.','Where soup?'],0,'No, thank you. 是婉拒邀請的自然說法。'],['Unit 3 的 kn- 字首，k 通常如何發音？',['不發音','發/k/音','發/n/音','發/g/音'],0,'本單元 phonics 的 kn- 字首中，k 不發音。'],['“I’d like a piece of cake.” 中 I’d 表示？',['I would','I did','I had','I am'],0,'I’d 在這個句型中是 I would 的縮寫。']],social:[['產業占比由20%升到35%，增加幾個百分點？',['15','15%的人','55','75'],0,'35減20是15個百分點。'],['比較兩地產業比例前先核對？',['年份、分類定義和統計方式','圖表顏色','標題字體','紙張方向'],0,'資料口徑一致才能公平比較。'],['農業就業比例下降代表？',['比例降低，不代表農業消失','農業從此不存在','農民全搬走','不再需要農產品'],0,'比例下降不等於產業消失。'],['工業區增加工作機會，較合理推論？',['可能吸引部分人口移入，還要查資料','每人收入必定增加','全縣人口都移入','農村人口歸零'],0,'說明可能機制，並用資料驗證。'],['表格只列某城市資料，不能直接說？',['該市表列趨勢','全臺城市都完全相同','該市年度差異','表內數值變化'],1,'單一城市資料不能代表全臺。']],science:[['哪句是觀察而非猜測？',['牠一定害怕','一分鐘抓取食物四次','牠想討好同伴','牠覺得舒服'],1,'動作和次數可直接觀察，心情是推測。'],['比較鳥喙模型取食能力，哪種安排公平？',['食物和時間相同，只換模型','各用不同食物和時間','只記最好一次','先決定答案'],0,'一次只改變研究因素，控制其他條件。'],['動物有蹼，較妥當的推論？',['可能有助划水，還需觀察驗證','都住同一水域','一定只吃魚','不會遇到天敵'],0,'由構造提出假設，須以觀察驗證。'],['研究動物呼吸，哪項資料最相關？',['呼吸構造與氣體交換','身體顏色','跑步速度','喜歡的天氣'],0,'呼吸研究要看相關構造和氣體交換。'],['觀察三隻動物都用前肢抓食物，能確定？',['這三隻都有抓取行為','所有動物都用前肢','永遠只用前肢','都住同一環境'],0,'結論範圍應與觀察樣本一致。']]};
 for(const subject of FINAL_SUBJECTS)subject.qs.push(...FINAL_EXTRA_QUESTIONS[subject.id]);
 for(const subject of FINAL_SUBJECTS){subject.qs.forEach((q,index)=>{const order=[0,1,2,3];let seed=Array.from(subject.id).reduce((n,c)=>((n*31+c.charCodeAt(0))>>>0),index+17);for(let i=order.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[order[i],order[j]]=[order[j],order[i]]}const key=order.indexOf(q[2]);q[1]=order.map(i=>q[1][i]);q[2]=key;q[4]=Object.fromEntries(q[1].map((option,i)=>[i,i===key?q[3]:`「${option}」不符合題目線索。${q[3]}`]))})}
 const FINAL_GAME_CONFIG={
@@ -3724,8 +3730,8 @@ for (const [group, entries] of Object.entries(englishWriting)) {
     addPractice('english',group,{kind:'ink',prompt,answer,hint:'先在橫線上自己寫，再對照參考答案。',why:group==='自己寫一句'?'意思相同的合文法說法也可以。檢查句首大寫、動詞和句末標點。':group==='量詞與片語'?'數量超過一時，檢查量詞的複數和後面的 of。':'逐字對照字母順序，再把答案放回點餐情境讀一次。'});
   }
 }
-function math(group,prompt,answer,why,unit) {
-  addPractice('math',group,{kind:'number',prompt,answer:String(+answer.toFixed(3)),why,unit,hint:'先在計算格列式，再把結果填進答案欄。'});
+function math(group,prompt,answer,why,unit,geometry) {
+  addPractice('math',group,{kind:'number',prompt,geometry,answer:String(+answer.toFixed(3)),why,unit,hint:'先在計算格列式，再把結果填進答案欄。'});
 }
 for (const [i,r] of [2,4,6,8,10].entries()) {
   const a=i+2,b=i+3,k=i+3;
@@ -3733,10 +3739,10 @@ for (const [i,r] of [2,4,6,8,10].entries()) {
   math('單元 5・比與比值',`甲繩 ${r} 公尺，乙繩 50 公分。甲繩長是乙繩長的幾倍？`,2*r,`先把公尺化成公分，再算 ${100*r} ÷ 50。`,'倍');
   math('單元 5・分配與逆推',`紅珠和白珠的數量比是 ${a}：${b}，共 ${(a+b)*k} 顆。白珠有幾顆？`,b*k,`總份數是 ${a+b}，每份 ${k} 顆。白珠占 ${b} 份。`,'顆');
   math('單元 5・分配與逆推',`地圖上 1 公分表示實地 ${k} 公里。實地 ${k*(a+1)} 公里的路在圖上幾公分？`,a+1,`實地距離除以每公分代表的距離：${k*(a+1)} ÷ ${k}。`,'公分');
-  math('單元 6・弧長與周長',`半徑 ${r} 公分的 90° 扇形，弧長幾公分？π 取 3.14。`,2*3.14*r/4,`圓周長是 2 × 3.14 × ${r}，弧占整圓的四分之一。`,'公分');
-  math('單元 6・弧長與周長',`直徑 ${r*2} 公分的半圓形紙片，沿外框一圈幾公分？π 取 3.14。`,3.14*r+2*r,`外框含半圈弧和一條直徑：3.14 × ${r} ＋ ${2*r}。`,'公分');
-  math('單元 6・扇形面積',`半徑 ${r} 公分的 90° 扇形，面積是多少？π 取 3.14。`,3.14*r*r/4,`3.14 × ${r} × ${r} × 90/360。`,'平方公分');
-  math('單元 6・扇形面積',`同一個圓的 60° 扇形面積為 ${a*2} 平方公分。150° 扇形面積是多少？`,a*5,`半徑相同，面積與角度成正比，${a*2} × 150/60。`,'平方公分');
+  math('單元 6・弧長與周長',`半徑 ${r} 公分的 90° 扇形，弧長幾公分？π 取 3.14。`,2*3.14*r/4,`圓周長是 2 × 3.14 × ${r}，弧占整圓的四分之一。`,'公分',{measure:'arc',angle:90,radius:r});
+  math('單元 6・弧長與周長',`直徑 ${r*2} 公分的半圓形紙片，沿外框一圈幾公分？π 取 3.14。`,3.14*r+2*r,`外框含半圈弧和一條直徑：${2*r} × 3.14 ÷ 2＝${+(r*3.14).toFixed(2)} 公分，再加上直徑 ${2*r} 公分。`,'公分',{measure:'perimeter',angle:180,radius:r});
+  math('單元 6・扇形面積',`半徑 ${r} 公分的 90° 扇形，面積是多少？π 取 3.14。`,3.14*r*r/4,`3.14 × ${r} × ${r} × 90/360。`,'平方公分',{measure:'area',angle:90,radius:r});
+  math('單元 6・扇形面積',`同一個圓的 60° 扇形面積為 ${a*2} 平方公分。150° 扇形面積是多少？`,a*5,`半徑相同，面積與角度成正比，${a*2} × 150/60。`,'平方公分',{measure:'compare',angle:150,fromAngle:60,fromArea:a*2});
 }
 // Each set uses the same evidence for several different decisions. All numerical data are fictional.
 function evidenceSet(subject,group,story,table,lines){
@@ -3843,8 +3849,8 @@ evidenceSet('science','閱讀・動物與生活','農夫觀察果園內有鳥啄
 若防護也可能影響動物，該記錄哪件事？|是否有動物受困及如何改善|只記下果實的售價|同時照顧作物與動物安全。`);
 // The original ten-question boss battle is also available by category for coached review.
 for (const subject of FINAL_SUBJECTS) {
-  for(const [prompt,options,key,why] of subject.qs){
-    addPractice(subject.id,'綜合複習・魔王題解析',{kind:'choice',prompt,options,answer:options[key],why,hint:'圈出題目要你判斷的事，再逐項比對。'});
+  for(const [prompt,options,key,why,geometry] of subject.qs){
+    addPractice(subject.id,'綜合複習・魔王題解析',{kind:'choice',prompt,options,geometry,answer:options[key],why,hint:'圈出題目要你判斷的事，再逐項比對。'});
   }
 }
 // Give each evidence set a second format and ask learners to identify more than one supported claim.
@@ -4015,6 +4021,40 @@ function sceneArt(kind,step){
   default:return '';
  }
 }
+// Render from the same measurements as the question, including when reopened for review.
+function geometryLesson(q){
+ const {measure,angle,radius,fromAngle,fromArea}=q.geometry;
+ const diameter=2*radius;
+ const round=value=>Number(value.toFixed(3));
+ function diagram(degrees,label){
+  const shape=degrees===180?'half':degrees===90?'quarter':'slice';
+  return `<figure class="problem-figure"><div class="problem-shape ${shape}" style="--angle:${degrees}deg" aria-hidden="true"></div><figcaption>${esc(label)}</figcaption></figure>`;
+ }
+ let figures,focus,working;
+ if(measure==='compare'){
+  figures=diagram(fromAngle,`${fromAngle}° · ${fromArea} 平方公分`)+diagram(angle,`${angle}° · 面積待求`);
+  focus='兩塊扇形來自同一個圓，半徑相同。圓心角變成幾倍，面積就變成幾倍。';
+  working=`先算 ${angle} ÷ ${fromAngle}＝${angle/fromAngle}，再算 ${fromArea} × ${angle/fromAngle}＝${round(fromArea*angle/fromAngle)} 平方公分。`;
+ }else if(measure==='concept'){
+  figures=diagram(angle,'示意圖');focus='從圓心順著一條半徑走到圓邊，走完弧線，再沿另一條半徑回到圓心。';working=q.why;
+ }else if(measure==='perimeter'){
+  figures=diagram(angle,`底邊是直徑 ${diameter} 公分（180° 半圓）`);
+  focus='手指從底邊左端出發，沿彎邊走到右端，再沿直徑走回起點。';
+  const arc=round(diameter*3.14/2);
+  working=`彎邊長 ${diameter} × 3.14 ÷ 2＝${arc} 公分。加上直邊，周長是 ${arc}＋${diameter}＝${round(arc+diameter)} 公分。`;
+ }else{
+  figures=diagram(angle,`半徑 ${radius} 公分 · ${angle}°`);
+  if(measure==='arc'){
+   focus='用手指描過彎邊。先求整個圓的周長，再取圓心角占整圈的那一部分。';
+   working=`2 × ${radius} × 3.14 × ${angle}/360＝${round(2*radius*3.14*angle/360)} 公分。`;
+  }else{
+   focus='看著塗色的部分。先求整個圓的面積，再取塗色扇形占整圓的那一部分。';
+   working=`3.14 × ${radius} × ${radius} × ${angle}/360＝${round(3.14*radius*radius*angle/360)} 平方公分。`;
+  }
+ }
+ const title={perimeter:'沿著半圓紙片走一圈',area:'找出扇形面積',arc:'沿著彎邊找弧長',compare:'比較兩塊扇形',concept:'沿著扇形走一圈'}[measure];
+ return `<article class="atlas-card" data-measure="${measure}"><h3>${title}</h3><div class="problem-figures">${figures}</div><p class="atlas-note">${esc(focus)}</p><details><summary>看解題步驟</summary><p>${esc(working)}</p></details></article>`;
+}
 function atlasMarkup(subject,key,step=0){
  const [title,focus,kind,steps]=lessonAtlas[subject][key];
  const buttons=steps.map(([label,value],i)=>`<button type="button" data-step="${i}" aria-pressed="${i===step}"><small>${esc(label)}</small><strong>${esc(value)}</strong></button>`).join('');
@@ -4146,7 +4186,7 @@ function startWorkshop(subjectId, mode='practice'){
     let controls='';
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
     if(pad)paper=mountPaper(pad,boss?'boss-math-'+index:q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
@@ -4156,12 +4196,18 @@ function startWorkshop(subjectId, mode='practice'){
       inputs.forEach(input=>{const v=options[Number(input.value)];input.checked=r.picks.includes(v);input.disabled=true;});
       if(number){number.value=r.picks[0];number.disabled=true;}
       confirm.disabled=true;next.disabled=false;
+      feedback.dataset.result=r.ok?'correct':'wrong';
+      if(number)number.classList.toggle('answer-error',!r.ok);
+      const correctChoices=q.kind==='multi'?q.indices.map(i=>q.options[i]):[q.answer];
+      for(const input of inputs){
+        input.closest('label').classList.toggle('answer-error',input.checked && !correctChoices.includes(options[Number(input.value)]));
+      }
       const wrong=r.picks.filter(v=>!q.indices?.some(i=>q.options[i]===v));
       let diff=q.kind==='multi'?`多選了：${wrong.join('、')||'無'}。漏選了：${q.indices.map(i=>q.options[i]).filter(v=>!r.picks.includes(v)).join('、')||'無'}。`:`你的答案是「${r.picks.join('、')}${q.unit||''}」。`;
       if(q.kind==='ink')diff='把自己的寫法和下面的參考答案逐字對照，再練一次。';
       const complete=index===set.length-1 && set.every(item=>records[item.id]);
       const banner=complete?'<div class="practice-complete"><strong>✓ 本組練習完成</strong></div>':'';
-      feedback.innerHTML=`${banner}<p><strong>${r.ok?'答對了':'這題再練一次'}</strong></p>${r.ok?'':`<p>${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${r.earned?'<p>本題獲得 4 XP</p>':''}`;
+      feedback.innerHTML=`${banner}<p class="result-heading"><strong>${r.ok?'✓ 答對了':'✕ 答錯了，再試一次'}</strong></p>${r.ok?'':`<p class="answer-error">${esc(diff)}</p>`}<p><b>${q.kind==='ink'?'參考寫法':'正確答案'}</b>　${esc(q.answer)}${esc(q.unit||'')}</p><p><b>解題方法</b>　${esc(q.why)}</p>${r.earned?'<p>本題獲得 4 XP</p>':''}`;
     }
     function finish(ok,picks){
       if(records[q.id])return;

@@ -28,8 +28,8 @@ for (const [group, entries] of Object.entries(englishWriting)) {
     addPractice('english',group,{kind:'ink',prompt,answer,hint:'先在橫線上自己寫，再對照參考答案。',why:group==='自己寫一句'?'意思相同的合文法說法也可以。檢查句首大寫、動詞和句末標點。':group==='量詞與片語'?'數量超過一時，檢查量詞的複數和後面的 of。':'逐字對照字母順序，再把答案放回點餐情境讀一次。'});
   }
 }
-function math(group,prompt,answer,why,unit) {
-  addPractice('math',group,{kind:'number',prompt,answer:String(+answer.toFixed(3)),why,unit,hint:'先在計算格列式，再把結果填進答案欄。'});
+function math(group,prompt,answer,why,unit,geometry) {
+  addPractice('math',group,{kind:'number',prompt,geometry,answer:String(+answer.toFixed(3)),why,unit,hint:'先在計算格列式，再把結果填進答案欄。'});
 }
 for (const [i,r] of [2,4,6,8,10].entries()) {
   const a=i+2,b=i+3,k=i+3;
@@ -37,10 +37,10 @@ for (const [i,r] of [2,4,6,8,10].entries()) {
   math('單元 5・比與比值',`甲繩 ${r} 公尺，乙繩 50 公分。甲繩長是乙繩長的幾倍？`,2*r,`先把公尺化成公分，再算 ${100*r} ÷ 50。`,'倍');
   math('單元 5・分配與逆推',`紅珠和白珠的數量比是 ${a}：${b}，共 ${(a+b)*k} 顆。白珠有幾顆？`,b*k,`總份數是 ${a+b}，每份 ${k} 顆。白珠占 ${b} 份。`,'顆');
   math('單元 5・分配與逆推',`地圖上 1 公分表示實地 ${k} 公里。實地 ${k*(a+1)} 公里的路在圖上幾公分？`,a+1,`實地距離除以每公分代表的距離：${k*(a+1)} ÷ ${k}。`,'公分');
-  math('單元 6・弧長與周長',`半徑 ${r} 公分的 90° 扇形，弧長幾公分？π 取 3.14。`,2*3.14*r/4,`圓周長是 2 × 3.14 × ${r}，弧占整圓的四分之一。`,'公分');
-  math('單元 6・弧長與周長',`直徑 ${r*2} 公分的半圓形紙片，沿外框一圈幾公分？π 取 3.14。`,3.14*r+2*r,`外框含半圈弧和一條直徑：3.14 × ${r} ＋ ${2*r}。`,'公分');
-  math('單元 6・扇形面積',`半徑 ${r} 公分的 90° 扇形，面積是多少？π 取 3.14。`,3.14*r*r/4,`3.14 × ${r} × ${r} × 90/360。`,'平方公分');
-  math('單元 6・扇形面積',`同一個圓的 60° 扇形面積為 ${a*2} 平方公分。150° 扇形面積是多少？`,a*5,`半徑相同，面積與角度成正比，${a*2} × 150/60。`,'平方公分');
+  math('單元 6・弧長與周長',`半徑 ${r} 公分的 90° 扇形，弧長幾公分？π 取 3.14。`,2*3.14*r/4,`圓周長是 2 × 3.14 × ${r}，弧占整圓的四分之一。`,'公分',{measure:'arc',angle:90,radius:r});
+  math('單元 6・弧長與周長',`直徑 ${r*2} 公分的半圓形紙片，沿外框一圈幾公分？π 取 3.14。`,3.14*r+2*r,`外框含半圈弧和一條直徑：${2*r} × 3.14 ÷ 2＝${+(r*3.14).toFixed(2)} 公分，再加上直徑 ${2*r} 公分。`,'公分',{measure:'perimeter',angle:180,radius:r});
+  math('單元 6・扇形面積',`半徑 ${r} 公分的 90° 扇形，面積是多少？π 取 3.14。`,3.14*r*r/4,`3.14 × ${r} × ${r} × 90/360。`,'平方公分',{measure:'area',angle:90,radius:r});
+  math('單元 6・扇形面積',`同一個圓的 60° 扇形面積為 ${a*2} 平方公分。150° 扇形面積是多少？`,a*5,`半徑相同，面積與角度成正比，${a*2} × 150/60。`,'平方公分',{measure:'compare',angle:150,fromAngle:60,fromArea:a*2});
 }
 // Each set uses the same evidence for several different decisions. All numerical data are fictional.
 function evidenceSet(subject,group,story,table,lines){
@@ -147,8 +147,8 @@ evidenceSet('science','閱讀・動物與生活','農夫觀察果園內有鳥啄
 若防護也可能影響動物，該記錄哪件事？|是否有動物受困及如何改善|只記下果實的售價|同時照顧作物與動物安全。`);
 // The original ten-question boss battle is also available by category for coached review.
 for (const subject of FINAL_SUBJECTS) {
-  for(const [prompt,options,key,why] of subject.qs){
-    addPractice(subject.id,'綜合複習・魔王題解析',{kind:'choice',prompt,options,answer:options[key],why,hint:'圈出題目要你判斷的事，再逐項比對。'});
+  for(const [prompt,options,key,why,geometry] of subject.qs){
+    addPractice(subject.id,'綜合複習・魔王題解析',{kind:'choice',prompt,options,geometry,answer:options[key],why,hint:'圈出題目要你判斷的事，再逐項比對。'});
   }
 }
 // Give each evidence set a second format and ask learners to identify more than one supported claim.

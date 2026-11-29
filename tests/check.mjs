@@ -415,6 +415,17 @@ assert.ok(run("workshopBank.social.every(q=>lessonAtlas.social[pickScene('social
 assert.equal(run("workshopBank.social.filter(q=>pickScene('social',q)==='plastics').length"),5);
 assert.equal(run("Object.keys(lessonAtlas.social).slice(0,2).join(',')"),'economy,towns');
 assert.ok(!run("JSON.stringify([lessonAtlas.social,workshopBank.social]).includes('茶葉')"));
+// Regression: the diagram and the worked result must match each unit 6 question.
+const unitSix=run("workshopBank.math.filter(q=>q.group.startsWith('單元 6'))");
+assert.equal(unitSix.length,20);
+for(const q of unitSix){
+  const lesson=run(`geometryLesson(workshopBank.math.find(q=>q.id===${JSON.stringify(q.id)}))`);
+  assert.ok(lesson.includes(`${q.answer} ${q.unit}。`),q.prompt);
+  if(q.geometry.measure==='perimeter'){
+    assert.ok(lesson.includes(`底邊是直徑 ${2*q.geometry.radius} 公分（180° 半圓）`));
+    assert.ok(lesson.includes('problem-shape half') && !lesson.includes('90°'));
+  }
+}
 // Practice points extend beyond the finite boss bank. Cross-device union is idempotent.
 run("data.studyDays={};earnPracticeXp('chi-1','2026-11-29')");
 assert.equal(run("earnPracticeXp('chi-1','2026-11-29')"),0);
