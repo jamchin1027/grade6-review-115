@@ -3672,7 +3672,7 @@ function renderFinalReview(){
       const config=FINAL_GAME_CONFIG[subject.id],p=data.finalProgress[subject.id]||{},best=p.bestScore||0;
       const defeated=best===subject.qs.length;
       const stars=best===0?'☆☆☆':best>=9?'★★★':best>=7?'★★☆':best>=5?'★☆☆':'☆☆☆';
-      return `<article class="final-subject game-region ${defeated?'boss-defeated':''}" style="--final-accent:${subject.color}"><div class="region-banner"><span class="region-icon" aria-hidden="true">${config.emoji}</span><div class="region-title"><small>${config.region} · ${subject.scope}</small><h2>${subject.name}｜${subject.title}</h2></div><span class="region-stars" aria-label="${Math.min(3,Math.floor(best/3))} 顆星">${stars}</span></div><div class="boss-row"><span class="boss-avatar" aria-hidden="true">${defeated?'✨':config.bossEmoji}</span><div><small>${defeated?'魔王已擊敗':'本區守關魔王'}</small><strong>${defeated?'打得漂亮！':config.boss}</strong></div><span class="boss-score">${best}/${subject.qs.length}</span></div><div class="final-teach"><h3>⚡ 出發前學招式</h3>${subject.teach.map((item,index)=>`<section><b>${String(index+1).padStart(2,'0')} · ${item[0]}</b><p>${item[1]}</p></section>`).join('')}</div><details class="battle-plan"><summary>查看勇者戰術</summary><p>${subject.id==='math'?'先圈已知量、所求和單位，再選比、弧長或面積關係並驗算。':'圈出題目任務，回課文、圖表或觀察紀錄找證據，再檢查答案有沒有超出範圍。'}</p></details><button class="button workshop-entry" data-workshop="${subject.id}">分類練習 · ${practiceTally(workshopBank[subject.id])}</button><button class="button battle-button" data-boss="${subject.id}">${p.round && !p.submitted ? '繼續魔王挑戰' : defeated ? '再戰魔王' : '挑戰魔王 · 逐題作答'}</button>${p.submitted?`<p>上次戰績 ${p.score}/${subject.qs.length} · 歷來最佳 ${best}/${subject.qs.length}</p>`:''}</article>`;
+      return `<article class="final-subject game-region ${defeated?'boss-defeated':''}" style="--final-accent:${subject.color}"><div class="region-banner"><span class="region-icon" aria-hidden="true">${config.emoji}</span><div class="region-title"><small>${config.region} · ${subject.scope}</small><h2>${subject.name}｜${subject.title}</h2></div><span class="region-stars" aria-label="${Math.min(3,Math.floor(best/3))} 顆星">${stars}</span></div><div class="boss-row"><span class="boss-avatar" aria-hidden="true">${defeated?'✨':config.bossEmoji}</span><div><small>${defeated?'魔王已擊敗':'本區守關魔王'}</small><strong>${defeated?'打得漂亮！':config.boss}</strong></div><span class="boss-score">${best}/${subject.qs.length}</span></div><div class="final-teach"><h3>⚡ 出發前學招式</h3>${subject.teach.map((item,index)=>`<section><b>${String(index+1).padStart(2,'0')} · ${item[0]}</b><p>${item[1]}</p></section>`).join('')}</div><details class="battle-plan"><summary>查看勇者戰術</summary><p>${subject.id==='math'?'先圈已知量、所求和單位，再選比、弧長或面積關係並驗算。':'圈出題目任務，回課文、圖表或觀察紀錄找證據，再檢查答案有沒有超出範圍。'}</p></details>${subject.id==='chi'?'<p>國語綜合測驗：每回 10 題，課文閱讀 4 題、語文運用 4 題、生字手寫 2 題。</p>':''}<button class="button workshop-entry" data-workshop="${subject.id}">分類練習 · ${practiceTally(workshopBank[subject.id])}</button><button class="button battle-button" data-boss="${subject.id}">${p.round && !p.submitted ? '繼續魔王挑戰' : defeated ? '再戰魔王' : (subject.id==='chi'?'國語綜合測驗 · 第 7～10 課':'挑戰魔王 · 逐題作答')}</button>${p.submitted?`<p>上次戰績 ${p.score}/${subject.qs.length} · 歷來最佳 ${best}/${subject.qs.length}</p>`:''}</article>`;
     }).join('')}</div><p class="final-caveat">期中考卷只用來調整教法；期中單元題目不放進期末練習。本站題目為另編練習；教材細節與老師公布範圍以孩子手上課本和學校公告為準。</p></section>`;
   if(location.protocol!=='file:' && location.hostname!=='grade6review.appassets.example' && !isTabletCourse()){
     main.querySelector?.('.game-hero-copy')?.insertAdjacentHTML('beforeend','<a class="button button-small offline-download" href="grade6-tablet.apk" download>下載平板 APP</a> <a href="grade6-final-app.zip" download>Windows 版</a>');
@@ -3954,6 +3954,55 @@ evidenceSet('social','戰後經濟・塑膠工業','1950 年代，政府為塑�
 哪個順序能說明戰後塑膠工業如何影響日常生活？|設廠生產原料→加工成水管→用於建築|建築已裝好水管→才有製作這批水管的原料|沿著同一批材料追蹤，先有原料，再加工，最後才使用製品。
 如果展覽同時介紹美援支持塑膠設廠和十大建設，哪個展區放在時間線前面？|1950 年代的塑膠設廠|1970 年代推動的十大建設|塑膠工業在美援時期已經起步，後來政府推動十大建設，又進一步發展石化工業。`);
 
+// Original assessment items: each lesson contributes a reading and a language question per exam.
+const chineseExamUnits=[
+ [7,'柴不夠燒開一大壺水，少年得改變打算。種花的人也會摘去部分花苞，讓留下的花得到足夠養分。',[
+ ['閱讀','燒水和種花看來很不一樣，作者為什麼把兩件事放在一起？','用不同事例支持同一個道理','照時間介紹少年的一天','比較哪件工作比較困難','柴與養分都有限。兩個事例都在說，取捨能讓重要的目標得到足夠資源。'],
+ ['閱讀','如果把燒水的事比作安排課後活動，「一大壺水」最像什麼？','想同時完成的許多目標','一天能使用的時間','已經掌握的一項技能','水太多，柴不夠；目標太多，時間也可能不夠。要比較的是兩件事的關係。'],
+ ['閱讀','哪個做法最符合本文的主張？','先留下最想學的一項才藝，安排時間把它學好','為了不必取捨，把活動全排在同一天','一遇到困難，就放棄最重要的目標','取捨要考慮輕重和能力，不是什麼都要，也不是遇到困難就放棄。'],
+ ['語文','「衡量」自己的時間，這裡的「衡量」可以換成哪個詞？','評估','稱重','計時','比較手上的時間與要做的事，重點在評估是否做得到，而不是拿秤來量。'],
+ ['語文','「＿＿養分有限，＿＿花農會摘去部分花苞。」哪組詞最合適？','因為／所以','雖然／但是','不但／而且','前句交代原因，後句是據此採取的做法。'],
+ ['語文','哪一句是作者要人相信的「觀點」，而不是用來佐證的事例？','目標應依時間和能力有所取捨。','少年面前有一壺水。','花農摘掉部分花苞。','觀點可以套用到不同情況；壺裡的水和花苞則是具體例子。']]],
+ [8,'獨自在野外的布萊恩發現了火星。嘗試未果時，他一度很灰心；他留意每次嘗試的結果，終於讓火燃起來。',[
+ ['閱讀','哪個細節最能說明布萊恩不只是碰巧成功？','他觀察每次嘗試的結果，再調整做法','他一個人在野外','他曾經感到灰心','獨處是處境，灰心是心情；觀察並調整才是主動解決問題的行動。'],
+ ['閱讀','如果只保留「他終於有了火」，讀者最難看出什麼？','他從挫折到成功的過程','故事最後有沒有火','故事中的主角是不是人','結局交代了成果，卻省略了嘗試和心情轉折。'],
+ ['閱讀','題名把火寫成「伴」，最能表現哪一層意思？','火幫助獨處的主角，也給他安慰','主角遇到了另一位生火的人','火會用語言教主角怎麼生活','先想「夥伴」能帶來什麼；這裡把火對他的幫助寫得像陪伴。'],
+ ['語文','「火星瞬間消失」換成哪一句，意思最接近？','火星一眨眼就不見了。','火星過了很久才熄滅。','火星一再出現。','「瞬間」說的是時間非常短，不是次數很多。'],
+ ['語文','「他一度頹喪，卻又試了一次。」哪個詞提示心境和行動有轉折？','卻','一度','一次','「卻」把先前的失望和後來的嘗試接在一起。'],
+ ['語文','哪一句用動作表現灰心，而不是直接說出心情？','他垂下頭，手停在膝上。','他覺得非常沮喪。','他心裡很失望。','「垂下頭」「手停在膝上」是看得見的動作，讀者據此推想心情。']]],
+ [9,'曹軍把船連在一起，船身比較平穩。火勢蔓延時，船隻卻很難各自避開。',[
+ ['閱讀','把船連起來，為什麼起先是好處，後來卻成了弱點？','連船較穩，遇火時卻不易分散','連船加快航行，卻讓風停下來','連船使人看得更遠，卻找不到江岸','把同一做法放進兩個情境看：平時要穩定，遇火時要能分開。'],
+ ['閱讀','如果只寫起火，不寫先前把船連起來，讀者會少知道哪個關鍵？','為什麼一艘船起火，鄰船也難以避開','故事裡是否有人見過火','水面上能不能行船','起火是事件；船彼此相連才解釋了火勢為什麼牽連鄰船。'],
+ ['閱讀','哪一句是由材料可以支持的結論？','船連在一起，在不同情況下有利也有弊','火勢完全是連船這件事造成的','只要船不連在一起，就絕不會失火','材料說明的是連船對穩定和避火的影響，不能把它說成起火的唯一原因。'],
+ ['語文','「船身顛簸」寫出什麼景象？','船身隨波上下搖晃','船隻並排靜止','濃霧遮住江面','「顛簸」描述不平穩的動態，不是在說能見度。'],
+ ['語文','「連船本為了平穩，反而讓船隊難以避火。」哪個詞標出結果出乎原先打算？','反而','為了','船隊','「為了」引出目的；「反而」才點出結果與原本期待不同。'],
+ ['語文','哪一句把先後和因果都說清楚？','船先連在一起，後來大火一燒，鄰船難以及時散開。','鄰船來不及散開，所以曹軍事先決定連船。','連船和大火是兩件事。','先交代船已連在一起，再說明這個狀態怎麼影響後來的結果。']]],
+ [10,'表演者把量米的器具伸進桶裡，取出時竟盛著米。席上的米愈堆愈多；等米全放回去，他舉起桶，觀眾又見到空桶。',[
+ ['閱讀','表演最後為什麼還要把桶舉起來？','讓觀眾看見裝回那麼多米後，桶竟然是空的','通知觀眾開始排隊領米','讓觀眾看清每粒米的顏色','結尾讓觀眾比較先前的大量白米與眼前的空桶，驚奇就在這個落差。'],
+ ['閱讀','依照表演過程，哪個順序正確？','從桶中取米、席上堆米、放回米後展示空桶','展示空桶作結、席上堆米、才開始取米','席上堆米、表演結束、才把米放回桶裡','先看米往哪裡去：從桶到席，再由席回桶，最後才展示結果。'],
+ ['閱讀','讀完表演經過，哪個問題仍不能只靠這段文字回答？','表演者究竟用了什麼機關？','米曾經堆在哪裡？','觀眾最後看見什麼？','文章寫觀眾看得到的變化，沒有揭開戲法的祕密。'],
+ ['語文','如果把「頃刻」換成白話，哪個意思最接近？','一會兒工夫','隔了好幾天','每到固定時刻','「頃刻」形容時間很短，放在表演中能寫出動作迅速。'],
+ ['語文','「舉起桶來，仍是空的」中的「仍」，最接近哪個意思？','依然','即將','偶爾','「仍」比較前後狀態：看似放進許多米，最後看到的依然是空桶。'],
+ ['語文','把「滿席的米」和「空空的桶」放在一起寫，有什麼效果？','用滿與空的對比突顯戲法奇妙','用相近的兩種顏色描寫米','用聲音的大小暗示人多','相對的畫面擺在一起，讀者更能感到結果出人意料。']]]
+];
+for(const [lesson,passage,items] of chineseExamUnits){
+ const name=writingLessons[lesson-7][0];
+ items.forEach(([skill,prompt,right,b,c,why],i)=>{
+  const opts=[right,b,c],shift=(lesson+i)%3;
+  addPractice('chi',`課文與語文｜${name}`,{kind:'choice',lesson,skill,prompt,answer:right,options:opts.slice(shift).concat(opts.slice(0,shift)),story:`${name}｜自編題組導讀：${passage}`,hint:`${skill}題：先讀題目和導讀，再比較選項。`,why});
+ });
+}
+function newChineseExam(){
+ const choose=qs=>qs[Math.floor(Math.random()*qs.length)];
+ const bank=workshopBank.chi, ids=[];
+ const first=Math.floor(Math.random()*4);
+ for(const [lesson] of chineseExamUnits){
+  for(const skill of ['閱讀','語文'])ids.push(choose(bank.filter(q=>q.lesson===lesson&&q.skill===skill)).id);
+  if((lesson-7-first+4)%4<2)ids.push(choose(bank.filter(q=>q.kind==='ink'&&q.group===writingLessons[lesson-7][0])).id);
+ }
+ return ids;
+}
+
 </script>
 <script data-bundled-from="lesson-atlas.js">
 // Each scene has selectable evidence. Both the chapter and the in-question hint use the same scene.
@@ -4229,12 +4278,13 @@ function startWorkshop(subjectId, mode='practice'){
   }
   function menu(){
     const groups=[...new Set(bank.map(q=>q.group))], mistakes=bank.filter(q=>book[q.id]?.review);
+    if(subjectId==='chi')groups.sort((a,b)=>Number(b.startsWith('課文與語文'))-Number(a.startsWith('課文與語文')));
     const batches=groups.map(g=>bank.filter(q=>q.group===g));
     const cards=batches.map((batch,i)=>{
       const remaining=batch.filter(q=>!hasPracticed(q,book)).length;
       const action=remaining===0?'本組已完成 · 再練一次':remaining===batch.length?'開始練習':'接著練未練習的題目';
       const rows=batch.map(q=>`<li><span>${esc(q.prompt)}</span>${practiceBadge(q,book)}</li>`).join('');
-      return `<div class="practice-group"><button data-group="${i}"><strong>${esc(groups[i])}</strong><small>${practiceTally(batch,book)}</small><span>${action}</span></button><details><summary>查看每題進度</summary><ol>${rows}</ol></details></div>`;
+      return `<div class="practice-group"><button data-group="${i}"><strong>${esc((subjectId==='chi' && batch[0].kind==='ink'?'生字手寫｜':'')+groups[i])}</strong><small>${practiceTally(batch,book)}</small><span>${action}</span></button><details><summary>查看每題進度</summary><ol>${rows}</ol></details></div>`;
     });
     screen(`<h2>選擇練習分類</h2><button data-teach>先看${subject.name}教學</button><div class="work-groups">${cards.join('')}${mistakes.length?`<button data-review>再練上次卡住的題（${mistakes.length} 題）</button>`:''}</div>`);
     dlg.querySelector('[data-teach]').onclick=lessons;
@@ -4253,9 +4303,9 @@ function startWorkshop(subjectId, mode='practice'){
     let controls='';
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss && subjectId==='chi' && data.finalProgress.chi.round.questionIds?' · '+esc(q.skill||'生字手寫'):''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
-    if(pad)paper=mountPaper(pad,boss?'boss-math-'+index:q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
+    if(pad)paper=mountPaper(pad,boss?'boss-'+subjectId+'-'+(subjectId==='math'?index:q.id):q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
     const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]');
     function show(r,fresh=false){
@@ -4331,8 +4381,8 @@ function startWorkshop(subjectId, mode='practice'){
   }
   if(boss){
     const p=data.finalProgress[subjectId]||={};
-    if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{}};p.submitted=false;}
-    group='魔王挑戰';set=bank.filter(q=>q.group==='綜合複習・魔王題解析');index=p.round.index;records=p.round.records;saveData();question();
+    if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{},...(subjectId==='chi'?{questionIds:newChineseExam()}:{})};p.submitted=false;}
+    group=subjectId==='chi'&&p.round.questionIds?'國語綜合測驗':'魔王挑戰';set=p.round.questionIds?p.round.questionIds.map(id=>bank.find(q=>q.id===id)):bank.filter(q=>q.group==='綜合複習・魔王題解析');index=p.round.index;records=p.round.records;saveData();question();
   }else if(mode==='teach')lessons();else menu();
 }
 document.addEventListener('click',event=>{

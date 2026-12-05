@@ -103,12 +103,13 @@ function startWorkshop(subjectId, mode='practice'){
   }
   function menu(){
     const groups=[...new Set(bank.map(q=>q.group))], mistakes=bank.filter(q=>book[q.id]?.review);
+    if(subjectId==='chi')groups.sort((a,b)=>Number(b.startsWith('課文與語文'))-Number(a.startsWith('課文與語文')));
     const batches=groups.map(g=>bank.filter(q=>q.group===g));
     const cards=batches.map((batch,i)=>{
       const remaining=batch.filter(q=>!hasPracticed(q,book)).length;
       const action=remaining===0?'本組已完成 · 再練一次':remaining===batch.length?'開始練習':'接著練未練習的題目';
       const rows=batch.map(q=>`<li><span>${esc(q.prompt)}</span>${practiceBadge(q,book)}</li>`).join('');
-      return `<div class="practice-group"><button data-group="${i}"><strong>${esc(groups[i])}</strong><small>${practiceTally(batch,book)}</small><span>${action}</span></button><details><summary>查看每題進度</summary><ol>${rows}</ol></details></div>`;
+      return `<div class="practice-group"><button data-group="${i}"><strong>${esc((subjectId==='chi' && batch[0].kind==='ink'?'生字手寫｜':'')+groups[i])}</strong><small>${practiceTally(batch,book)}</small><span>${action}</span></button><details><summary>查看每題進度</summary><ol>${rows}</ol></details></div>`;
     });
     screen(`<h2>選擇練習分類</h2><button data-teach>先看${subject.name}教學</button><div class="work-groups">${cards.join('')}${mistakes.length?`<button data-review>再練上次卡住的題（${mistakes.length} 題）</button>`:''}</div>`);
     dlg.querySelector('[data-teach]').onclick=lessons;
@@ -127,9 +128,9 @@ function startWorkshop(subjectId, mode='practice'){
     let controls='';
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss && subjectId==='chi' && data.finalProgress.chi.round.questionIds?' · '+esc(q.skill||'生字手寫'):''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
-    if(pad)paper=mountPaper(pad,boss?'boss-math-'+index:q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
+    if(pad)paper=mountPaper(pad,boss?'boss-'+subjectId+'-'+(subjectId==='math'?index:q.id):q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
     const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]');
     function show(r,fresh=false){
@@ -205,8 +206,8 @@ function startWorkshop(subjectId, mode='practice'){
   }
   if(boss){
     const p=data.finalProgress[subjectId]||={};
-    if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{}};p.submitted=false;}
-    group='魔王挑戰';set=bank.filter(q=>q.group==='綜合複習・魔王題解析');index=p.round.index;records=p.round.records;saveData();question();
+    if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{},...(subjectId==='chi'?{questionIds:newChineseExam()}:{})};p.submitted=false;}
+    group=subjectId==='chi'&&p.round.questionIds?'國語綜合測驗':'魔王挑戰';set=p.round.questionIds?p.round.questionIds.map(id=>bank.find(q=>q.id===id)):bank.filter(q=>q.group==='綜合複習・魔王題解析');index=p.round.index;records=p.round.records;saveData();question();
   }else if(mode==='teach')lessons();else menu();
 }
 document.addEventListener('click',event=>{

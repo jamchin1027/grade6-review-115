@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261129-level-badges';
+const CACHE_NAME = 'review-island-offline-20261205-chinese-exam';
 const ASSETS = [
-  './workshop-bank.js?v=20261129-level-badges', './lesson-atlas.js?v=20261129-level-badges', './workshop.js?v=20261129-level-badges',
+  './workshop-bank.js?v=20261205-chinese-exam', './lesson-atlas.js?v=20261205-chinese-exam', './workshop.js?v=20261205-chinese-exam',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261129-level-badges', './after-exam.css?v=20261129-level-badges', './final-game.css?v=20261129-level-badges', './offline.js?v=20261129-level-badges',
-  './data.js?v=20261129-level-badges', './bank.js?v=20261129-level-badges',
-  './vocab-data.js?v=20261129-level-badges', './vocab.js?v=20261129-level-badges',
-  './english-data.js?v=20261129-level-badges', './english.js?v=20261129-level-badges',
-  './math-data.js?v=20261129-level-badges', './math.js?v=20261129-level-badges',
-  './extra-data.js?v=20261129-level-badges', './after-papers.js?v=20261129-level-badges', './after-exam.js?v=20261129-level-badges', './after-exam.css?v=20261129-level-badges', './final-review.js?v=20261129-level-badges',
-  './note-data.js?v=20261129-level-badges', './notebook.js?v=20261129-level-badges',
-  './practice.js?v=20261129-level-badges', './quiz.js?v=20261129-level-badges',
-  './text-answer.js?v=20261129-level-badges', './app.js?v=20261129-level-badges', './idiom-data.js?v=20261129-level-badges', './idioms.js?v=20261129-level-badges'
+  './style.css?v=20261205-chinese-exam', './after-exam.css?v=20261205-chinese-exam', './final-game.css?v=20261205-chinese-exam', './offline.js?v=20261205-chinese-exam',
+  './data.js?v=20261205-chinese-exam', './bank.js?v=20261205-chinese-exam',
+  './vocab-data.js?v=20261205-chinese-exam', './vocab.js?v=20261205-chinese-exam',
+  './english-data.js?v=20261205-chinese-exam', './english.js?v=20261205-chinese-exam',
+  './math-data.js?v=20261205-chinese-exam', './math.js?v=20261205-chinese-exam',
+  './extra-data.js?v=20261205-chinese-exam', './after-papers.js?v=20261205-chinese-exam', './after-exam.js?v=20261205-chinese-exam', './after-exam.css?v=20261205-chinese-exam', './final-review.js?v=20261205-chinese-exam',
+  './note-data.js?v=20261205-chinese-exam', './notebook.js?v=20261205-chinese-exam',
+  './practice.js?v=20261205-chinese-exam', './quiz.js?v=20261205-chinese-exam',
+  './text-answer.js?v=20261205-chinese-exam', './app.js?v=20261205-chinese-exam', './idiom-data.js?v=20261205-chinese-exam', './idioms.js?v=20261205-chinese-exam'
 ];
 
 self.addEventListener('install', event => {
