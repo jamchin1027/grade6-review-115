@@ -102,7 +102,7 @@ function startWorkshop(subjectId, mode='practice'){
     dlg.querySelector('[data-to-practice]').onclick=menu;
   }
   function menu(){
-    const groups=[...new Set(bank.map(q=>q.group))], mistakes=bank.filter(q=>book[q.id]?.review);
+    const groups=[...new Set(bank.map(q=>q.group))], mistakes=bank.filter(q=>book[q.id]?.review), corrected=bank.filter(q=>book[q.id]?.wrongHistory?.length && !book[q.id]?.review);
     if(subjectId==='chi')groups.sort((a,b)=>Number(b.startsWith('課文與語文'))-Number(a.startsWith('課文與語文')));
     const batches=groups.map(g=>bank.filter(q=>q.group===g));
     const cards=batches.map((batch,i)=>{
@@ -111,7 +111,8 @@ function startWorkshop(subjectId, mode='practice'){
       const rows=batch.map(q=>`<li><span>${esc(q.prompt)}</span>${practiceBadge(q,book)}</li>`).join('');
       return `<div class="practice-group"><button data-group="${i}"><strong>${esc((subjectId==='chi' && batch[0].kind==='ink'?'生字手寫｜':'')+groups[i])}</strong><small>${practiceTally(batch,book)}</small><span>${action}</span></button><details><summary>查看每題進度</summary><ol>${rows}</ol></details></div>`;
     });
-    screen(`<h2>選擇練習分類</h2><button data-teach>先看${subject.name}教學</button><div class="work-groups">${cards.join('')}${mistakes.length?`<button data-review>再練上次卡住的題（${mistakes.length} 題）</button>`:''}</div>`);
+    const wrongRows=mistakes.map(q=>{const r=book[q.id].wrongHistory?.at(-1);return `<li><b>${esc(q.prompt)}</b><p>上次錯誤答案：<span class="answer-error">${esc((r?.picks||[]).join('、')||'手寫題，請比對參考寫法')}</span></p><p>正確答案：${esc(q.answer)}${esc(q.unit||'')}</p><p>解題提醒：${esc(q.why)}</p></li>`}).join('');
+    screen(`<h2>選擇練習分類</h2><button data-teach>先看${subject.name}教學</button><section class="wrong-practice"><h3>🧭 錯題練習｜待訂正 ${mistakes.length} 題</h3>${mistakes.length?`<ol>${wrongRows}</ol><button data-review>開始錯題練習（${mistakes.length} 題）</button>`:'<p>目前沒有待訂正錯題，繼續挑戰新題吧！</p>'}${corrected.length?`<details><summary>查看已訂正題目（${corrected.length}）</summary><ul>${corrected.map(q=>`<li>${esc(q.prompt)} — 已訂正</li>`).join('')}</ul></details>`:''}</section><div class="work-groups">${cards.join('')}</div>`);
     dlg.querySelector('[data-teach]').onclick=lessons;
     dlg.querySelectorAll('[data-group]').forEach(button=>button.onclick=()=>{
       const i=Number(button.dataset.group),batch=batches[i];
@@ -160,7 +161,10 @@ function startWorkshop(subjectId, mode='practice'){
       const previousLevel=Math.floor(before/100)+1;
       const earned=earnPracticeXp(q.id);
       const result={ok,picks,earned};records[q.id]=result;
-      const prev=book[q.id]||{attempts:0};book[q.id]={attempts:prev.attempts+1,firstCorrect:prev.attempts?prev.firstCorrect:ok,review:!ok};
+      const prev=book[q.id]||{attempts:0};
+      const wrongHistory=prev.wrongHistory||[];
+      if(!ok)wrongHistory.push({picks:[...picks],at:new Date().toISOString()});
+      book[q.id]={...prev,attempts:prev.attempts+1,firstCorrect:prev.attempts?prev.firstCorrect:ok,review:!ok,wrongHistory,...(ok&&prev.review?{correctedAt:new Date().toISOString()}: {})};
       if(boss && index===set.length-1){
         const p=data.finalProgress[subjectId];p.examRawScore=set.filter(item=>records[item.id]?.ok).length;p.examTotal=set.length;p.score=Math.floor(p.examRawScore*10/set.length);p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);
       }

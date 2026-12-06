@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261206-choice-fill';
+const CACHE_NAME = 'review-island-offline-20261206-wrong-practice';
 const ASSETS = [
-  './workshop-bank.js?v=20261206-choice-fill', './lesson-atlas.js?v=20261206-choice-fill', './workshop.js?v=20261206-choice-fill',
+  './workshop-bank.js?v=20261206-wrong-practice', './lesson-atlas.js?v=20261206-wrong-practice', './workshop.js?v=20261206-wrong-practice',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261206-choice-fill', './after-exam.css?v=20261206-choice-fill', './final-game.css?v=20261206-choice-fill', './offline.js?v=20261206-choice-fill',
-  './data.js?v=20261206-choice-fill', './bank.js?v=20261206-choice-fill',
-  './vocab-data.js?v=20261206-choice-fill', './vocab.js?v=20261206-choice-fill',
-  './english-data.js?v=20261206-choice-fill', './english.js?v=20261206-choice-fill',
-  './math-data.js?v=20261206-choice-fill', './math.js?v=20261206-choice-fill',
-  './extra-data.js?v=20261206-choice-fill', './after-papers.js?v=20261206-choice-fill', './after-exam.js?v=20261206-choice-fill', './after-exam.css?v=20261206-choice-fill', './final-review.js?v=20261206-choice-fill',
-  './note-data.js?v=20261206-choice-fill', './notebook.js?v=20261206-choice-fill',
-  './practice.js?v=20261206-choice-fill', './quiz.js?v=20261206-choice-fill',
-  './text-answer.js?v=20261206-choice-fill', './app.js?v=20261206-choice-fill', './idiom-data.js?v=20261206-choice-fill', './idioms.js?v=20261206-choice-fill'
+  './style.css?v=20261206-wrong-practice', './after-exam.css?v=20261206-wrong-practice', './final-game.css?v=20261206-wrong-practice', './offline.js?v=20261206-wrong-practice',
+  './data.js?v=20261206-wrong-practice', './bank.js?v=20261206-wrong-practice',
+  './vocab-data.js?v=20261206-wrong-practice', './vocab.js?v=20261206-wrong-practice',
+  './english-data.js?v=20261206-wrong-practice', './english.js?v=20261206-wrong-practice',
+  './math-data.js?v=20261206-wrong-practice', './math.js?v=20261206-wrong-practice',
+  './extra-data.js?v=20261206-wrong-practice', './after-papers.js?v=20261206-wrong-practice', './after-exam.js?v=20261206-wrong-practice', './after-exam.css?v=20261206-wrong-practice', './final-review.js?v=20261206-wrong-practice',
+  './note-data.js?v=20261206-wrong-practice', './notebook.js?v=20261206-wrong-practice',
+  './practice.js?v=20261206-wrong-practice', './quiz.js?v=20261206-wrong-practice',
+  './text-answer.js?v=20261206-wrong-practice', './app.js?v=20261206-wrong-practice', './idiom-data.js?v=20261206-wrong-practice', './idioms.js?v=20261206-wrong-practice'
 ];
 
 self.addEventListener('install', event => {
