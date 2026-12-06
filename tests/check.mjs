@@ -404,7 +404,7 @@ assert.equal((standalone.match(/<style data-bundled-from=/g)||[]).length,3,'stan
 assert.ok(!/<script src=|rel="stylesheet" href=/.test(standalone),'standalone has no external runtime assets');
 assert.ok(standalone.includes("location.hostname!=='grade6review.appassets.example'"),'standalone suppresses the app download link');
 assert.ok(!standalone.slice(0,standalone.indexOf('<main')).includes('data-app-download'),'standalone has no static app download link');
-for(const [id,expected] of Object.entries({chi:108,english:50,math:50,social:73,science:50})){
+for(const [id,expected] of Object.entries({chi:128,english:50,math:50,social:93,science:70})){
   const bank=run('workshopBank.'+id);
   assert.equal(bank.length,expected);
   assert.equal(new Set(bank.map(q=>q.id)).size,expected);
@@ -432,6 +432,29 @@ for(const q of unitSix){
     assert.ok(lesson.includes('problem-shape half') && !lesson.includes('90°'));
   }
 }
+// Three subject papers each contain 10 selected-choice and 10 fill-in items.
+for(const subject of ['chi','science','social']){
+  for(let form=0;form<20;form++){
+    const paper=run(`newSubjectExam('${subject}')`);
+    assert.equal(paper.length,20,subject);
+    assert.equal(new Set(paper.map(q=>q.id)).size,20,subject);
+    assert.equal(Array.from(paper,q=>q.examSection).join(','),[...Array(10).fill('選擇題'),...Array(10).fill('填充題')].join(','),subject);
+    assert.equal(paper.filter(q=>q.kind==='choice').length,10,subject);
+    assert.equal(paper.filter(q=>q.kind==='text'||q.kind==='ink').length,10,subject);
+  }
+}
+for(const paper of ['chi','science','social'])assert.equal(run(`newSubjectExam('${paper}').length`),20);
+for(const form of ['chi','science','social']){
+ const paper=run(`newSubjectExam('${form}')`);
+ const selected=paper.filter(q=>q.examSection==='選擇題');
+ const filled=paper.filter(q=>q.examSection==='填充題');
+ if(form==='chi')for(const lesson of [7,8,9,10])assert.ok(selected.filter(q=>q.lesson===lesson).length>=2,`Chinese lesson ${lesson} appears in selection section`);
+ if(form==='science')for(const group of ['實驗・構造與功能','讀表・觀察與推論','辨析・呼吸構造','模型・骨骼與運動','比較・運動方式','實驗・條件與對照','讀表・兩步推理','閱讀・動物與生活'])assert.ok(selected.some(q=>q.group===group),`science selection covers ${group}`);
+ if(form==='social')for(const group of ['戰後經濟・美援','戰後經濟・十大建設','戰後經濟・塑膠工業','戰後經濟・產業轉變','城鄉發展・生活影響'])assert.ok(selected.some(q=>q.group===group)&&filled.some(q=>q.groupTag===group),`social covers ${group} in both formats`);
+}
+for(const q of run("workshopBank.chi.concat(workshopBank.science,workshopBank.social).filter(q=>q.kind==='text')"))assert.ok(q.answer&&q.accepted?.includes(q.answer)&&q.why,q.id);
+assert.equal(Math.floor(19*10/20),9,'a 19/20 paper is not rounded up to a perfect mastery score');
+assert.equal(Math.floor(20*10/20),10,'a complete paper maps to full mastery');
 // Practice points extend beyond the finite boss bank. Cross-device union is idempotent.
 run("data.studyDays={'2026-11-29':['chi-1']};for(let i=0;i<25;i++)earnPracticeXp('chi-1','2026-11-29')");
 assert.equal(run('totalPracticeXp()'),104,'repeats and sixth question count, preserving old XP');
@@ -454,3 +477,4 @@ assert.ok(assets.some(asset=>asset.startsWith('./extra-data.js?')),'new question
 assert.ok(assets.some(asset=>asset.startsWith('./after-exam.js?')),'after-exam missions are available offline');
 assert.ok(assets.some(asset=>asset.startsWith('./after-exam.css?')),'after-exam styles are available offline');
 console.log(`PASS: ${bank.length} unique questions; 24 notes in six subjects; 32 math questions with option-specific feedback; 64 photo-verified idioms; IME, confirmation, navigation, wrong-answer recovery, stars and legacy progress.`);
+

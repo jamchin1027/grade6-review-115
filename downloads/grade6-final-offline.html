@@ -3672,7 +3672,7 @@ function renderFinalReview(){
       const config=FINAL_GAME_CONFIG[subject.id],p=data.finalProgress[subject.id]||{},best=p.bestScore||0;
       const defeated=best===subject.qs.length;
       const stars=best===0?'☆☆☆':best>=9?'★★★':best>=7?'★★☆':best>=5?'★☆☆':'☆☆☆';
-      return `<article class="final-subject game-region ${defeated?'boss-defeated':''}" style="--final-accent:${subject.color}"><div class="region-banner"><span class="region-icon" aria-hidden="true">${config.emoji}</span><div class="region-title"><small>${config.region} · ${subject.scope}</small><h2>${subject.name}｜${subject.title}</h2></div><span class="region-stars" aria-label="${Math.min(3,Math.floor(best/3))} 顆星">${stars}</span></div><div class="boss-row"><span class="boss-avatar" aria-hidden="true">${defeated?'✨':config.bossEmoji}</span><div><small>${defeated?'魔王已擊敗':'本區守關魔王'}</small><strong>${defeated?'打得漂亮！':config.boss}</strong></div><span class="boss-score">${best}/${subject.qs.length}</span></div><div class="final-teach"><h3>⚡ 出發前學招式</h3>${subject.teach.map((item,index)=>`<section><b>${String(index+1).padStart(2,'0')} · ${item[0]}</b><p>${item[1]}</p></section>`).join('')}</div><details class="battle-plan"><summary>查看勇者戰術</summary><p>${subject.id==='math'?'先圈已知量、所求和單位，再選比、弧長或面積關係並驗算。':'圈出題目任務，回課文、圖表或觀察紀錄找證據，再檢查答案有沒有超出範圍。'}</p></details>${subject.id==='chi'?'<p>國語綜合測驗：每回 10 題，課文閱讀 4 題、語文運用 4 題、生字手寫 2 題。</p>':''}<button class="button workshop-entry" data-workshop="${subject.id}">分類練習 · ${practiceTally(workshopBank[subject.id])}</button><button class="button battle-button" data-boss="${subject.id}">${p.round && !p.submitted ? '繼續魔王挑戰' : defeated ? '再戰魔王' : (subject.id==='chi'?'國語綜合測驗 · 第 7～10 課':'挑戰魔王 · 逐題作答')}</button>${p.submitted?`<p>上次戰績 ${p.score}/${subject.qs.length} · 歷來最佳 ${best}/${subject.qs.length}</p>`:''}</article>`;
+      return `<article class="final-subject game-region ${defeated?'boss-defeated':''}" style="--final-accent:${subject.color}"><div class="region-banner"><span class="region-icon" aria-hidden="true">${config.emoji}</span><div class="region-title"><small>${config.region} · ${subject.scope}</small><h2>${subject.name}｜${subject.title}</h2></div><span class="region-stars" aria-label="${Math.min(3,Math.floor(best/3))} 顆星">${stars}</span></div><div class="boss-row"><span class="boss-avatar" aria-hidden="true">${defeated?'✨':config.bossEmoji}</span><div><small>${defeated?'魔王已擊敗':'本區守關魔王'}</small><strong>${defeated?'打得漂亮！':config.boss}</strong></div><span class="boss-score">${best}/${subject.qs.length}</span></div><div class="final-teach"><h3>⚡ 出發前學招式</h3>${subject.teach.map((item,index)=>`<section><b>${String(index+1).padStart(2,'0')} · ${item[0]}</b><p>${item[1]}</p></section>`).join('')}</div><details class="battle-plan"><summary>查看勇者戰術</summary><p>${subject.id==='math'?'先圈已知量、所求和單位，再選比、弧長或面積關係並驗算。':'圈出題目任務，回課文、圖表或觀察紀錄找證據，再檢查答案有沒有超出範圍。'}</p></details>${['chi','science','social'].includes(subject.id)?`<p>${({chi:'國語',science:'自然',social:'社會'})[subject.id]}期末考練習：每回 20 題，分成選擇題 10 題、填充題 10 題。</p>`:''}<button class="button workshop-entry" data-workshop="${subject.id}">分類練習 · ${practiceTally(workshopBank[subject.id])}</button><button class="button battle-button" data-boss="${subject.id}">${p.round && !p.submitted ? '繼續魔王挑戰' : defeated ? '再戰魔王' : (['chi','science','social'].includes(subject.id)?`${subject.name}選擇＋填充模擬考`:'挑戰魔王 · 逐題作答')}</button>${p.submitted?`<p>${p.examTotal?`上次考卷 ${p.examRawScore}/${p.examTotal} 題 · `:''}歷來最佳 ${best}/10 · 掌握度</p>`:''}</article>`;
     }).join('')}</div><p class="final-caveat">期中考卷只用來調整教法；期中單元題目不放進期末練習。本站題目為另編練習；教材細節與老師公布範圍以孩子手上課本和學校公告為準。</p></section>`;
   if(location.protocol!=='file:' && location.hostname!=='grade6review.appassets.example' && !isTabletCourse()){
     main.querySelector?.('.game-hero-copy')?.insertAdjacentHTML('beforeend','<a class="button button-small offline-download" href="grade6-tablet.apk" download>下載平板 APP</a> <a href="grade6-final-app.zip" download>Windows 版</a>');
@@ -3749,6 +3749,7 @@ function islandMergeJourney(remote){
   islandMergeBest(remote.best);
   if(changed){saveData();if(location.hash!=='#settings')renderFinalReview();}
 }
+
 
 </script>
 <script data-bundled-from="workshop-bank.js">
@@ -4001,6 +4002,120 @@ function newChineseExam(){
   if((lesson-7-first+4)%4<2)ids.push(choose(bank.filter(q=>q.kind==='ink'&&q.group===writingLessons[lesson-7][0])).id);
  }
  return ids;
+}
+// Written-response pools model the fill-in portion of the learner's past papers.
+// Original practice items; no copied exam wording.
+const writtenExamItems={
+ chi:[
+  [7,'課文重點','作者用燒水和疏花兩個例子，說明做事需要懂得（　　）。','取捨',['取捨'],'兩個事例共同說明資源有限時要排定輕重。'],
+  [7,'語文填空','課後活動安排得太多，先依時間和能力「（　　）」能完成哪些項目。','衡量',['衡量','評估'],'衡量在這裡是評估時間和能力是否足夠。'],
+  [7,'語文填空','花農摘去部分花苞，讓留下的花得到更多（　　）。','養分',['養分','營養'],'植物生長需要養分，這是例子裡取捨的理由。'],
+  [7,'句子填空','（　　）手上時間有限，（　　）先完成重要作業。請填入「因為、所以」其中之一的前半句。','因為',['因為'],'「因為」引出原因；「所以」引出結果。'],
+  [7,'句子填空','做決定前先排出事情的輕重順序，這是在進行（　　）。','取捨',['取捨','選擇'],'依優先順序決定先做什麼，就是取捨。'],
+  [8,'課文重點','布萊恩生火受挫後繼續觀察並嘗試，表現出不輕易（　　）。','放棄',['放棄','氣餒'],'重點是受挫後調整方法再試，而不是一次就成功。'],
+  [8,'語文填空','「火星（　　）消失」表示火星很快就不見了。','瞬間',['瞬間'],'瞬間表示時間極短。'],
+  [8,'語文填空','「他很灰心，（　　）又試了一次。」請填寫表示轉折的詞。','卻',['卻','但是'],'後半句與前面的灰心形成轉折。'],
+  [8,'閱讀填空','若要證明主角逐步學會生火，應找他每次嘗試後的觀察和（　　）。','調整',['調整','改變'],'能看出解決問題的歷程，而非只看結局。'],
+  [8,'語文填空','把看得到的動作寫出來，讓讀者推想人物心情，屬於動作（　　）。','描寫',['描寫'],'動作描寫可用外在行為呈現人物狀態。'],
+  [9,'課文重點','曹軍把船連起來，平時較穩；遇火時卻不容易（　　）。','分散',['分散','分開'],'連船同時帶來穩定與難以避火的限制。'],
+  [9,'語文填空','「船連起來原為求穩，（　　）遇火時難以分開。」請填轉折詞。','卻',['卻','但','然而'],'句子前後情況相反。'],
+  [9,'閱讀填空','火勢容易牽連鄰船，和船隻彼此相連的（　　）有關。','狀態',['狀態','情況'],'說明火勢蔓延的條件，不把連船誤說成起火原因。'],
+  [9,'語文填空','船隻隨波上下搖動，可以用「（　　）」一詞形容。','顛簸',['顛簸'],'顛簸形容不平穩地搖晃。'],
+  [9,'閱讀填空','說明事件時先交代連船，再說起火後難以避開，就是交代先後和（　　）。','因果',['因果'],'找出事件順序及前一情況如何影響後果。'],
+  [10,'課文重點','表演者用米與空桶的落差，讓觀眾覺得表演（　　）。','奇妙',['奇妙','神奇','不可思議'],'滿席的米和空桶並列，形成出乎意料的效果。'],
+  [10,'語文填空','「（　　）」表示事情在很短的時間內發生。','頃刻',['頃刻','瞬間'],'頃刻是很短的時間。'],
+  [10,'閱讀填空','讀者看到「滿席的米」又看到「空桶」，作者把兩種相反畫面放在一起形成（　　）。','對比',['對比','對照'],'用相反畫面凸顯戲法令人驚奇。'],
+  [10,'閱讀填空','若文章只寫觀眾看見空桶，沒有揭露方法，戲法的（　　）仍未解開。','祕密',['祕密','秘密'],'分清文章呈現的現象和沒有說明的原因。'],
+  [10,'語文填空','「人云亦云」是指別人怎麼說，自己也跟著怎麼（　　）。','說',['說','講'],'這個成語形容缺乏自己的判斷而附和他人。']
+ ],
+ science:[
+  ['構造與功能','把食物送進嘴裡時，研究者用模型模擬不同形狀的（　　）。','鳥喙',['鳥喙','喙'],'模型要對應正在研究的動物構造。'],
+  ['構造與功能','魚主要從水中取得氧氣的呼吸構造是（　　）。','鰓',['鰓'],'魚以鰓從水中取得氧氣。'],
+  ['構造與功能','鯨是哺乳類，必須浮出水面用（　　）呼吸。','肺',['肺'],'生活在水裡不等於用鰓呼吸；鯨用肺呼吸。'],
+  ['構造與功能','骨骼與骨骼相連、可以活動的部位稱為（　　）。','關節',['關節'],'模型中可轉動的連接點代表關節。'],
+  ['構造與功能','拉動骨骼、使身體部位活動的重要構造是（　　）。','肌肉',['肌肉'],'肌肉收縮拉動骨骼；關節提供活動連接處。'],
+  ['觀察與推論','「鴨腳往後划，身體向前移」是直接觀察；「蹼可能幫助游泳」是根據觀察提出的（　　）。','推論',['推論','解釋'],'能看到的是動作；功能說法是推論，還要有證據。'],
+  ['觀察與推論','測量工具夾起豆子的數量時，豆子種類和操作時間應保持（　　）。','相同',['相同','一致'],'公平比較時固定其他條件，只改變要研究的工具。'],
+  ['觀察與推論','反覆進行多次測量，可以減少偶然結果的影響，讓資料更（　　）。','可靠',['可靠','可信'],'重複觀察可檢查結果是否穩定。'],
+  ['觀察與推論','若資料只觀察三隻鳥，結論應說明這三隻鳥的結果，不應直接推成（　　）鳥都如此。','所有',['所有','全部'],'結論範圍不能超出觀察對象。'],
+  ['觀察與推論','要研究哪一種鳥喙較能夾起食物，測量後記錄夾起的（　　）最直接。','數量',['數量','顆數'],'測量結果要直接對應研究問題。'],
+  ['模型・骨骼與運動','手臂模型中的硬紙板代表（　　）。','骨骼',['骨骼','骨頭'],'模型硬板對應支撐身體的骨骼。'],
+  ['模型・骨骼與運動','模型中讓兩段硬紙板可以轉動的扣子，代表（　　）。','關節',['關節'],'扣子是兩段模型骨骼的活動連接處。'],
+  ['模型・骨骼與運動','拉動模型中的繩子來改變兩段板子的角度，是在模擬（　　）拉動骨骼。','肌肉',['肌肉'],'繩子模擬肌肉施力。'],
+  ['模型・骨骼與運動','兔子向前跳時，主要以後腳（　　）地面。','蹬',['蹬','蹬起'],'後腳蹬地帶動身體向前。'],
+  ['模型・骨骼與運動','蛇移動時，身體會左右（　　）。','彎曲',['彎曲','扭動'],'觀察軀幹彎曲和移動方向。'],
+  ['呼吸構造','比較魚和鯨的呼吸方式時，要分清牠們呼吸的構造和取得氧氣的（　　）。','環境',['環境','地方'],'魚從水中、鯨從空氣中取得氧氣。'],
+  ['呼吸構造','魚從水中取得氧氣；鯨則浮到水面吸入（　　）。','空氣',['空氣'],'依呼吸方式區分水中的氧和空氣中的氧。'],
+  ['實驗・條件與對照','比較兩種取食工具時，改變工具、固定其他條件，工具是操縱變因；夾起食物的數量是（　　）變因。','應變',['應變','結果'],'結果是隨操縱條件改變而測量的應變變因。'],
+  ['讀表・觀察與推論','若兩次各成功 6 次，但一次嘗試 8 次、另一次嘗試 10 次，比成功比例要看成功次數和（　　）次數。','嘗試',['嘗試'],'成功次數相同時，分母不同，成功比例也不同。'],
+  ['閱讀・動物與生活','發現果實破損不能立刻說是鳥造成；還需要觀察或影像等（　　）。','證據',['證據'],'先區分看見的損傷和對造成原因的推論。']
+ ],
+ social:[
+  ['戰後經濟・美援','1950年代美國提供臺灣物資與資金，通常簡稱為（　　）。','美援',['美援','美國援助'],'「美援」是美國提供的援助；美元是貨幣，不是同義詞。'],
+  ['戰後經濟・美援','紡織廠把原料紡成棉紗，再織成布；棉花在生產過程中是（　　）。','原料',['原料'],'棉花是加工成布的原料。'],
+  ['戰後經濟・美援','美援的「美」指提供援助的（　　）。','美國',['美國'],'美援是美國提供的經濟援助。'],
+  ['戰後經濟・十大建設','十大建設包含交通、重工業和（　　）三類項目。','能源',['能源'],'分類時把能源項目和交通、重工業區分開。'],
+  ['戰後經濟・十大建設','十大建設的交通、重工業、能源項目數量分別是 6、3、（　　）項。','1',['1','一'],'6 加 3 加 1，合計十大建設。'],
+  ['戰後經濟・十大建設','生產鋼材的大型建設是（　　）。','大煉鋼廠',['大煉鋼廠','煉鋼廠'],'煉鋼廠生產鋼材，造船廠則建造船舶。'],
+  ['戰後經濟・十大建設','臺灣北部與東部之間的鐵路建設是（　　）鐵路。','北迴',['北迴','北迴鐵路'],'北迴鐵路連結東部與北部鐵路網。'],
+  ['戰後經濟・十大建設','工業生產需要穩定電力，十大建設的能源項目包含（　　）發電廠。','核能',['核能','核能發電廠'],'能源項目為核能發電廠。'],
+  ['戰後經濟・塑膠工業','工廠將塑膠原料加工成塑膠管；塑膠原料可稱為（　　）。','塑膠粉',['塑膠粉','塑膠原料'],'分清塑膠原料與加工後的水管製品。'],
+  ['戰後經濟・塑膠工業','把原料加工成水管的工廠，屬於生產流程中的（　　）環節。','加工',['加工'],'原料廠生產原料，加工廠製成用品。'],
+  ['戰後經濟・產業轉變','工廠生產商品，再把商品賣到國外，稱為（　　）。','出口',['出口'],'商品運往國外銷售是出口。'],
+  ['戰後經濟・產業轉變','科技產業的研究、設計與改良工作也稱為研發，完整說法是研究與（　　）。','發展',['發展'],'研發是研究與發展。'],
+  ['城鄉發展・生活影響','住在原地、每天往返住家和工作地叫（　　）。','通勤',['通勤'],'通勤與搬家不同；判斷遷移要看居住地是否改變。'],
+  ['城鄉發展・生活影響','搬到另一地居住，才是人口（　　），不只是每日往返。','遷移',['遷移','移居'],'看居住地是否改變來區分通勤和遷移。'],
+  ['城鄉發展・生活影響','產業與交通會影響城鄉間人口移動和（　　）。','互動',['互動','連結'],'城鄉之間透過人、貨物、交通和服務互相連結。'],
+  ['城鄉發展・生活影響','城市需要農產品，鄉村也需要城市提供的設備和服務，這是城鄉（　　）。','交流',['交流','互動'],'城鄉會雙向提供產品與服務。'],
+  ['讀表・產業比較','讀產業百分比前，要先看統計的地點、年份、對象和（　　）。','單位',['單位'],'比例還要確認統計對象與分母，才知道代表什麼。'],
+  ['讀表・人口移動','計算遷移淨增減，可用遷入人數減去遷出（　　）。','人數',['人數'],'淨遷移等於遷入減遷出。'],
+  ['排序・交通與市場','要比較道路改善前後送貨時間，應盡量使用相同的起點和（　　）。','終點',['終點'],'固定同一路線的起終點，前後比較才公平。'],
+  ['證據・城鄉連結','一個城鎮的訪談不足以代表全臺灣；要推論更大範圍，應增加不同地區的（　　）。','資料',['資料','證據','樣本'],'增加取樣地區，才能檢查結論是否適用於更大範圍。']
+ ]
+};
+for(const subject of ['chi','science','social']){
+ for(const row of writtenExamItems[subject]){
+  let lesson,group,prompt,answer,accepted,why;
+  if(subject==='chi') [lesson,group,prompt,answer,accepted,why]=row;
+  else [group,prompt,answer,accepted,why]=row;
+  addPractice(subject,`填充題｜${group}`,{kind:'text',examSection:'填充題',lesson,groupTag:group,prompt,answer,accepted,why,hint:'先讀整句和題組線索，填入最符合題意的詞語或概念。'});
+ }
+}
+function examShuffle(items){
+ const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy;
+}
+function chooseExamGroup(subject,group,count){
+ return examShuffle(workshopBank[subject].filter(q=>q.group===group&&q.kind==='choice'&&q.group!=='綜合複習・魔王題解析')).slice(0,count);
+}
+function newSubjectExam(subject){
+ let selection=[],filling=[];
+ if(subject==='chi'){
+  for(const lesson of [7,8,9,10])selection.push(...examShuffle(workshopBank.chi.filter(q=>q.lesson===lesson&&q.skill&&q.kind==='choice')).slice(0,2));
+  const remaining=examShuffle(workshopBank.chi.filter(q=>q.lesson&&q.skill&&q.kind==='choice'&&!selection.includes(q)));
+  selection.push(...remaining.slice(0,2));
+  for(const lesson of [7,8,9,10]){
+   const group=writingLessons[lesson-7][0];
+   filling.push(...examShuffle(workshopBank.chi.filter(q=>q.kind==='ink'&&q.group===group)).slice(0,1));
+   filling.push(...examShuffle(workshopBank.chi.filter(q=>q.kind==='text'&&q.lesson===lesson)).slice(0,1));
+  }
+  filling.push(...examShuffle(workshopBank.chi.filter(q=>q.kind==='text'&&q.lesson)).filter(q=>!filling.includes(q)).slice(0,2));
+ }else if(subject==='social'){
+  for(const group of ['戰後經濟・美援','戰後經濟・十大建設','戰後經濟・塑膠工業','戰後經濟・產業轉變','城鄉發展・生活影響'])selection.push(...chooseExamGroup(subject,group,2));
+  const groups=['戰後經濟・美援','戰後經濟・十大建設','戰後經濟・塑膠工業','戰後經濟・產業轉變','城鄉發展・生活影響'];
+  for(const group of groups)filling.push(...examShuffle(workshopBank.social.filter(q=>q.kind==='text'&&q.groupTag===group)).slice(0,2));
+ }else if(subject==='science'){
+  for(const group of ['實驗・構造與功能','讀表・觀察與推論','辨析・呼吸構造','模型・骨骼與運動','比較・運動方式','實驗・條件與對照','讀表・兩步推理','閱讀・動物與生活'])selection.push(...chooseExamGroup(subject,group,1));
+  selection.push(...examShuffle(workshopBank.science.filter(q=>q.kind==='choice'&&q.group!=='綜合複習・魔王題解析'&&!selection.includes(q))).slice(0,2));
+  for(const [groups,count] of [[['構造與功能'],2],[['觀察與推論'],2],[['模型・骨骼與運動'],2],[['呼吸構造'],1],[['實驗・條件與對照','讀表・觀察與推論'],2],[['閱讀・動物與生活'],1]]){
+   const pool=workshopBank.science.filter(q=>q.kind==='text'&&groups.includes(q.groupTag));
+   filling.push(...examShuffle(pool).slice(0,count));
+  }
+ }
+ selection=examShuffle(selection).slice(0,10);
+ for(const q of selection)q.examSection='選擇題';
+ filling=examShuffle(filling).slice(0,10);
+ for(const q of filling)q.examSection='填充題';
+ return [...selection,...filling];
 }
 
 </script>
@@ -4302,16 +4417,18 @@ function startWorkshop(subjectId, mode='practice'){
     const table=q.table?`<table><caption>${esc(story)}</caption>${q.table.map((row,i)=>`<tr>${row.map(v=>i?`<td>${esc(v)}</td>`:`<th scope="col">${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`:q.story?`<blockquote>${esc(story)}</blockquote>`:'';
     let controls='';
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
+    if(q.kind==='text')controls=`<label>填入答案 <input data-text maxlength=40 autocomplete="off" placeholder="請填寫"></label>`;
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss && subjectId==='chi' && data.finalProgress.chi.round.questionIds?' · '+esc(q.skill||'生字手寫'):''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss?`　｜　${esc(q.examSection||'選擇題')}`:''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
     if(pad)paper=mountPaper(pad,boss?'boss-'+subjectId+'-'+(subjectId==='math'?index:q.id):q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
-    const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]');
+    const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]'), textAnswer=dlg.querySelector('[data-text]');
     function show(r,fresh=false){
       dlg.querySelector('.practice-prompt .practice-badge').outerHTML=practiceBadge(q,book);
       inputs.forEach(input=>{const v=options[Number(input.value)];input.checked=r.picks.includes(v);input.disabled=true;});
       if(number){number.value=r.picks[0];number.disabled=true;}
+      if(textAnswer){textAnswer.value=r.picks[0]||'';textAnswer.disabled=true;textAnswer.classList.toggle('answer-error',!r.ok);}
       confirm.disabled=true;next.disabled=false;
       feedback.dataset.result=r.ok?'correct':'wrong';
       if(number)number.classList.toggle('answer-error',!r.ok);
@@ -4321,6 +4438,7 @@ function startWorkshop(subjectId, mode='practice'){
       }
       const wrong=r.picks.filter(v=>!q.indices?.some(i=>q.options[i]===v));
       let diff=q.kind==='multi'?`多選了：${wrong.join('、')||'無'}。漏選了：${q.indices.map(i=>q.options[i]).filter(v=>!r.picks.includes(v)).join('、')||'無'}。`:`你的答案是「${r.picks.join('、')}${q.unit||''}」。`;
+      if(q.kind==='text')diff=`你的填答是「${r.picks[0]||'（未填）'}」。`;
       if(q.kind==='ink')diff='把自己的寫法和下面的參考答案逐字對照，再練一次。';
       const complete=index===set.length-1 && set.every(item=>records[item.id]);
       const banner=complete?'<div class="practice-complete"><strong>✓ 本組練習完成</strong></div>':'';
@@ -4334,7 +4452,7 @@ function startWorkshop(subjectId, mode='practice'){
       const result={ok,picks,earned};records[q.id]=result;
       const prev=book[q.id]||{attempts:0};book[q.id]={attempts:prev.attempts+1,firstCorrect:prev.attempts?prev.firstCorrect:ok,review:!ok};
       if(boss && index===set.length-1){
-        const p=data.finalProgress[subjectId];p.score=set.filter(item=>records[item.id]?.ok).length;p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);
+        const p=data.finalProgress[subjectId];p.examRawScore=set.filter(item=>records[item.id]?.ok).length;p.examTotal=set.length;p.score=Math.floor(p.examRawScore*10/set.length);p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);
       }
       renderFinalReview();
       result.level=Math.floor(data.finalXp/100)+1;
@@ -4351,6 +4469,12 @@ function startWorkshop(subjectId, mode='practice'){
         if(!paper.hasInk()){feedback.textContent='先在格子裡寫下你的答案。';return;}
         confirm.disabled=true;feedback.innerHTML=`<p><b>參考寫法　${esc(q.answer)}</b></p><p>${esc(q.why)}</p><button data-yes>自己核對正確</button> <button data-no>這題想再練</button>`;
         feedback.querySelector('[data-yes]').onclick=()=>finish(true,[]);feedback.querySelector('[data-no]').onclick=()=>finish(false,[]);feedback.scrollIntoView({block:'nearest'});return;
+      }
+      if(textAnswer){
+        const value=textAnswer.value.normalize('NFKC').replace(/[\s，。、「」！？：；,.!?]/g,'');
+        if(!value){feedback.textContent='請先填入答案，再確認作答。';return;}
+        const accepted=(q.accepted||[q.answer]).map(item=>String(item).normalize('NFKC').replace(/[\s，。、「」！？：；,.!?]/g,''));
+        finish(accepted.includes(value),[textAnswer.value.trim()]);return;
       }
       if(number){
         const text=number.value.normalize('NFKC').trim();
@@ -4375,14 +4499,20 @@ function startWorkshop(subjectId, mode='practice'){
         const again=dlg.querySelector('[data-again]');if(again)again.onclick=()=>begin('再練一次',retry);
         return;
       }
-      const p=data.finalProgress[subjectId];screen(`<h2>${subject.name}魔王戰績</h2><p>本次 ${p.score} / ${set.length} 題答對，歷來最佳 ${p.bestScore} / ${set.length}。</p><button data-done>回冒險地圖</button>`);dlg.querySelector('[data-done]').onclick=close;
+      const p=data.finalProgress[subjectId];screen(`<h2>${subject.name}魔王戰績</h2><p>本次 ${p.examRawScore} / ${p.examTotal} 題答對，歷來掌握度最佳 ${p.bestScore} / 10。</p><button data-done>回冒險地圖</button>`);dlg.querySelector('[data-done]').onclick=close;
     };
     const back=dlg.querySelector('[data-menu]');if(back)back.onclick=menu;
   }
   if(boss){
     const p=data.finalProgress[subjectId]||={};
-    if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{},...(subjectId==='chi'?{questionIds:newChineseExam()}:{})};p.submitted=false;}
-    group=subjectId==='chi'&&p.round.questionIds?'國語綜合測驗':'魔王挑戰';set=p.round.questionIds?p.round.questionIds.map(id=>bank.find(q=>q.id===id)):bank.filter(q=>q.group==='綜合複習・魔王題解析');index=p.round.index;records=p.round.records;saveData();question();
+    if(['chi','science','social'].includes(subjectId)){
+      if(p.submitted||!p.round||!Array.isArray(p.round.questionIds)||p.round.questionIds.length!==20){p.round={index:0,records:{},questionIds:newSubjectExam(subjectId).map(q=>q.id)};p.submitted=false;}
+      group=subject.name+'期末考';set=p.round.questionIds.map(id=>bank.find(q=>q.id===id));
+    }else{
+      if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{}};p.submitted=false;}
+      group='魔王挑戰';set=bank.filter(q=>q.group==='綜合複習・魔王題解析');
+    }
+    index=p.round.index;records=p.round.records;saveData();question();
   }else if(mode==='teach')lessons();else menu();
 }
 document.addEventListener('click',event=>{
@@ -4391,6 +4521,8 @@ document.addEventListener('click',event=>{
   else if(b.dataset.lessons)startWorkshop(b.dataset.lessons,'teach');
   else startWorkshop(b.dataset.workshop);
 });
+
+
 
 </script>
 <script data-bundled-from="app.js">

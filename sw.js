@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261205-chinese-exam';
+const CACHE_NAME = 'review-island-offline-20261206-choice-fill';
 const ASSETS = [
-  './workshop-bank.js?v=20261205-chinese-exam', './lesson-atlas.js?v=20261205-chinese-exam', './workshop.js?v=20261205-chinese-exam',
+  './workshop-bank.js?v=20261206-choice-fill', './lesson-atlas.js?v=20261206-choice-fill', './workshop.js?v=20261206-choice-fill',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261205-chinese-exam', './after-exam.css?v=20261205-chinese-exam', './final-game.css?v=20261205-chinese-exam', './offline.js?v=20261205-chinese-exam',
-  './data.js?v=20261205-chinese-exam', './bank.js?v=20261205-chinese-exam',
-  './vocab-data.js?v=20261205-chinese-exam', './vocab.js?v=20261205-chinese-exam',
-  './english-data.js?v=20261205-chinese-exam', './english.js?v=20261205-chinese-exam',
-  './math-data.js?v=20261205-chinese-exam', './math.js?v=20261205-chinese-exam',
-  './extra-data.js?v=20261205-chinese-exam', './after-papers.js?v=20261205-chinese-exam', './after-exam.js?v=20261205-chinese-exam', './after-exam.css?v=20261205-chinese-exam', './final-review.js?v=20261205-chinese-exam',
-  './note-data.js?v=20261205-chinese-exam', './notebook.js?v=20261205-chinese-exam',
-  './practice.js?v=20261205-chinese-exam', './quiz.js?v=20261205-chinese-exam',
-  './text-answer.js?v=20261205-chinese-exam', './app.js?v=20261205-chinese-exam', './idiom-data.js?v=20261205-chinese-exam', './idioms.js?v=20261205-chinese-exam'
+  './style.css?v=20261206-choice-fill', './after-exam.css?v=20261206-choice-fill', './final-game.css?v=20261206-choice-fill', './offline.js?v=20261206-choice-fill',
+  './data.js?v=20261206-choice-fill', './bank.js?v=20261206-choice-fill',
+  './vocab-data.js?v=20261206-choice-fill', './vocab.js?v=20261206-choice-fill',
+  './english-data.js?v=20261206-choice-fill', './english.js?v=20261206-choice-fill',
+  './math-data.js?v=20261206-choice-fill', './math.js?v=20261206-choice-fill',
+  './extra-data.js?v=20261206-choice-fill', './after-papers.js?v=20261206-choice-fill', './after-exam.js?v=20261206-choice-fill', './after-exam.css?v=20261206-choice-fill', './final-review.js?v=20261206-choice-fill',
+  './note-data.js?v=20261206-choice-fill', './notebook.js?v=20261206-choice-fill',
+  './practice.js?v=20261206-choice-fill', './quiz.js?v=20261206-choice-fill',
+  './text-answer.js?v=20261206-choice-fill', './app.js?v=20261206-choice-fill', './idiom-data.js?v=20261206-choice-fill', './idioms.js?v=20261206-choice-fill'
 ];
 
 self.addEventListener('install', event => {

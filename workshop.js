@@ -127,16 +127,18 @@ function startWorkshop(subjectId, mode='practice'){
     const table=q.table?`<table><caption>${esc(story)}</caption>${q.table.map((row,i)=>`<tr>${row.map(v=>i?`<td>${esc(v)}</td>`:`<th scope="col">${esc(v)}</th>`).join('')}</tr>`).join('')}</table>`:q.story?`<blockquote>${esc(story)}</blockquote>`:'';
     let controls='';
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
+    if(q.kind==='text')controls=`<label>填入答案 <input data-text maxlength=40 autocomplete="off" placeholder="請填寫"></label>`;
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss && subjectId==='chi' && data.finalProgress.chi.round.questionIds?' · '+esc(q.skill||'生字手寫'):''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss?`　｜　${esc(q.examSection||'選擇題')}`:''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
     if(pad)paper=mountPaper(pad,boss?'boss-'+subjectId+'-'+(subjectId==='math'?index:q.id):q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
-    const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]');
+    const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]'), textAnswer=dlg.querySelector('[data-text]');
     function show(r,fresh=false){
       dlg.querySelector('.practice-prompt .practice-badge').outerHTML=practiceBadge(q,book);
       inputs.forEach(input=>{const v=options[Number(input.value)];input.checked=r.picks.includes(v);input.disabled=true;});
       if(number){number.value=r.picks[0];number.disabled=true;}
+      if(textAnswer){textAnswer.value=r.picks[0]||'';textAnswer.disabled=true;textAnswer.classList.toggle('answer-error',!r.ok);}
       confirm.disabled=true;next.disabled=false;
       feedback.dataset.result=r.ok?'correct':'wrong';
       if(number)number.classList.toggle('answer-error',!r.ok);
@@ -146,6 +148,7 @@ function startWorkshop(subjectId, mode='practice'){
       }
       const wrong=r.picks.filter(v=>!q.indices?.some(i=>q.options[i]===v));
       let diff=q.kind==='multi'?`多選了：${wrong.join('、')||'無'}。漏選了：${q.indices.map(i=>q.options[i]).filter(v=>!r.picks.includes(v)).join('、')||'無'}。`:`你的答案是「${r.picks.join('、')}${q.unit||''}」。`;
+      if(q.kind==='text')diff=`你的填答是「${r.picks[0]||'（未填）'}」。`;
       if(q.kind==='ink')diff='把自己的寫法和下面的參考答案逐字對照，再練一次。';
       const complete=index===set.length-1 && set.every(item=>records[item.id]);
       const banner=complete?'<div class="practice-complete"><strong>✓ 本組練習完成</strong></div>':'';
@@ -159,7 +162,7 @@ function startWorkshop(subjectId, mode='practice'){
       const result={ok,picks,earned};records[q.id]=result;
       const prev=book[q.id]||{attempts:0};book[q.id]={attempts:prev.attempts+1,firstCorrect:prev.attempts?prev.firstCorrect:ok,review:!ok};
       if(boss && index===set.length-1){
-        const p=data.finalProgress[subjectId];p.score=set.filter(item=>records[item.id]?.ok).length;p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);
+        const p=data.finalProgress[subjectId];p.examRawScore=set.filter(item=>records[item.id]?.ok).length;p.examTotal=set.length;p.score=Math.floor(p.examRawScore*10/set.length);p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);
       }
       renderFinalReview();
       result.level=Math.floor(data.finalXp/100)+1;
@@ -176,6 +179,12 @@ function startWorkshop(subjectId, mode='practice'){
         if(!paper.hasInk()){feedback.textContent='先在格子裡寫下你的答案。';return;}
         confirm.disabled=true;feedback.innerHTML=`<p><b>參考寫法　${esc(q.answer)}</b></p><p>${esc(q.why)}</p><button data-yes>自己核對正確</button> <button data-no>這題想再練</button>`;
         feedback.querySelector('[data-yes]').onclick=()=>finish(true,[]);feedback.querySelector('[data-no]').onclick=()=>finish(false,[]);feedback.scrollIntoView({block:'nearest'});return;
+      }
+      if(textAnswer){
+        const value=textAnswer.value.normalize('NFKC').replace(/[\s，。、「」！？：；,.!?]/g,'');
+        if(!value){feedback.textContent='請先填入答案，再確認作答。';return;}
+        const accepted=(q.accepted||[q.answer]).map(item=>String(item).normalize('NFKC').replace(/[\s，。、「」！？：；,.!?]/g,''));
+        finish(accepted.includes(value),[textAnswer.value.trim()]);return;
       }
       if(number){
         const text=number.value.normalize('NFKC').trim();
@@ -200,14 +209,20 @@ function startWorkshop(subjectId, mode='practice'){
         const again=dlg.querySelector('[data-again]');if(again)again.onclick=()=>begin('再練一次',retry);
         return;
       }
-      const p=data.finalProgress[subjectId];screen(`<h2>${subject.name}魔王戰績</h2><p>本次 ${p.score} / ${set.length} 題答對，歷來最佳 ${p.bestScore} / ${set.length}。</p><button data-done>回冒險地圖</button>`);dlg.querySelector('[data-done]').onclick=close;
+      const p=data.finalProgress[subjectId];screen(`<h2>${subject.name}魔王戰績</h2><p>本次 ${p.examRawScore} / ${p.examTotal} 題答對，歷來掌握度最佳 ${p.bestScore} / 10。</p><button data-done>回冒險地圖</button>`);dlg.querySelector('[data-done]').onclick=close;
     };
     const back=dlg.querySelector('[data-menu]');if(back)back.onclick=menu;
   }
   if(boss){
     const p=data.finalProgress[subjectId]||={};
-    if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{},...(subjectId==='chi'?{questionIds:newChineseExam()}:{})};p.submitted=false;}
-    group=subjectId==='chi'&&p.round.questionIds?'國語綜合測驗':'魔王挑戰';set=p.round.questionIds?p.round.questionIds.map(id=>bank.find(q=>q.id===id)):bank.filter(q=>q.group==='綜合複習・魔王題解析');index=p.round.index;records=p.round.records;saveData();question();
+    if(['chi','science','social'].includes(subjectId)){
+      if(p.submitted||!p.round||!Array.isArray(p.round.questionIds)||p.round.questionIds.length!==20){p.round={index:0,records:{},questionIds:newSubjectExam(subjectId).map(q=>q.id)};p.submitted=false;}
+      group=subject.name+'期末考';set=p.round.questionIds.map(id=>bank.find(q=>q.id===id));
+    }else{
+      if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{}};p.submitted=false;}
+      group='魔王挑戰';set=bank.filter(q=>q.group==='綜合複習・魔王題解析');
+    }
+    index=p.round.index;records=p.round.records;saveData();question();
   }else if(mode==='teach')lessons();else menu();
 }
 document.addEventListener('click',event=>{
@@ -216,3 +231,5 @@ document.addEventListener('click',event=>{
   else if(b.dataset.lessons)startWorkshop(b.dataset.lessons,'teach');
   else startWorkshop(b.dataset.workshop);
 });
+
+
