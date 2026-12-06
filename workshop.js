@@ -66,7 +66,31 @@ function examNoteMarkup(subjectId){
     <div class="note-card-grid">
       <article class="note-card note-aid"><span class="note-icon">🤝</span><h4>① 美援：重建的助力</h4><p>戰後初期，美國提供<strong>經濟與物資援助</strong>，協助臺灣復原、穩定民生並發展經濟。它是助力之一，不是所有經濟成長的唯一原因。</p><small>關鍵字：戰後援助・復原・發展</small></article>
       <article class="note-card note-plastic"><span class="note-icon">🧪</span><h4>② 塑膠：從原料到日用品</h4><p>石油化學工業提供塑膠等原料，帶動相關加工與製造，塑膠製品逐漸進入生活，也創造產業與工作機會。</p><small>因果記法：石化原料 → 塑膠加工 → 產品與工作</small></article>
-      <article class="note-card note-build"><span class="note-icon">🛣️</span><h4>③ 十大建設：打好發展基礎</h4><p>交通、能源等重大建設改善基礎設施，支援產業與經濟發展。看題目時要辨認「建設項目」及它帶來的影響。</p><small>記憶口訣：路通、電足、港能運</small></article>
+      <article class="note-card note-build"><span class="note-icon">🛣️</span><h4>③ 十大建設：六交通、三重工、一能源</h4><p>1970 年代推動十項大型工程，目的在補強交通、重工業與能源基礎。不要只背名稱，要能把「項目 → 解決什麼需要」配起來。</p><small>總口訣：六交通（路、鐵、港、空）＋三重工（鋼、船、石化）＋一能源（核電）＝10</small></article>
+    <section class="history-link-guide"><h4>🧩 把第三單元串成一條發展線</h4>
+      <div class="history-step"><b>戰後初期｜美援與復原</b><p>「美援」是美國提供的援助，不是「美元」的同義詞。課本例子會提到棉花、小麥等物資、資金或設備；要沿著資料看它如何進入生產或生活。例如：棉花 → 紡紗 → 織布。不能看到一筆援助，就說所有產業都只靠它發展。</p></div>
+      <div class="history-step"><b>1950 年代起｜塑膠工業的例子</b><p>政府為塑膠工業計畫申請美援，民間企業投入資金設廠；原料廠生產塑膠粉等原料，加工廠再做成水管等用品。記清楚不同角色：政府協助推動、援助提供資源、企業投資生產、加工廠製成用品。</p><div class="history-arrow">美援／設備＋民間投資 → 生產塑膠原料 → 加工成水管等用品 → 進入生活</div></div>
+      <div class="history-step"><b>1970 年代｜十大建設與產業基礎</b><p>十大建設涵蓋交通、重工業和能源。交通方便人貨運輸，鋼鐵、造船、石化建立工業生產能力，電力支援工業與生活。它和早期塑膠工業有先後，也有產業發展上的關聯，不要把所有建設都說成同一項或同一年完成。</p></div>
+      <div class="history-step"><b>之後的產業與城鄉變化</b><p>加工出口區的「加工」是製造或組裝，「出口」是把商品賣到國外；科技園區則帶動研發與高科技工作。工作機會會影響通勤、遷居、交通與居住需求。城鄉不是單向依賴：城市與鄉村會交換農產品、設備、勞力和服務。</p></div>
+      <p class="note-memory-tip"><b>年代順序：</b>1950 年代美援／塑膠工業起步 → 1970 年代十大建設 → 加工出口、石化與高科技產業發展（依課本資料判讀，勿把「先後」直接當成唯一因果）。</p>
+    </section>
+    <section class="note-project-guide" aria-label="十大建設逐項記憶"><h4>🗺️ 十大建設逐項記清楚</h4>
+      <h5>🚚 交通建設｜6 項：讓人、貨更容易往來</h5><ol class="project-list">
+       <li><b>中山高速公路</b><span>連接西部南北，讓公路客貨運更快速。</span></li>
+       <li><b>鐵路電氣化</b><span>改善西部幹線鐵路運輸，提升列車運輸能力。</span></li>
+       <li><b>北迴鐵路</b><span>連接宜蘭（蘇澳新）與花蓮，讓東部鐵路接入路網。</span></li>
+       <li><b>桃園中正國際機場</b><span>當時名稱為中正國際機場，今為桃園國際機場；提供國際航空客貨運。</span></li>
+       <li><b>臺中港</b><span>增加中部海運港口，支援貨物進出口與運輸。</span></li>
+       <li><b>蘇澳港</b><span>建設東北部港口，增加海運與港埠服務。</span></li>
+      </ol>
+      <h5>🏭 重工業建設｜3 項：建立工業生產基礎</h5><ol class="project-list project-three">
+       <li><b>大煉鋼廠（中國鋼鐵公司）</b><span>生產鋼材，供機械、建設等產業使用。</span></li>
+       <li><b>大造船廠（中國造船公司）</b><span>發展造船能力，也帶動鋼鐵、機械等相關工業需求。</span></li>
+       <li><b>石油化學工業</b><span>製造石化原料，供塑膠及其他化學材料加工使用。</span></li>
+      </ol>
+      <h5>⚡ 能源建設｜1 項：供應發展所需能源</h5><ol class="project-list project-one"><li><b>核能發電廠</b><span>增加發電來源，回應工業與生活用電需求。</span></li></ol>
+      <p class="note-memory-tip"><b>配對快想：</b>貨車走高速公路＝陸運；火車去花蓮＝北迴鐵路；船出港＝臺中港／蘇澳港；工廠要鋼＝煉鋼廠；塑膠原料＝石化工業；工廠用電＝能源建設。</p>
+    </section>
       <article class="note-card note-town"><span class="note-icon">🏙️</span><h4>④ 城鄉變化：工作牽動人口</h4><p>產業與工作機會改變，會影響人們通勤、遷居及居住環境；要分清城市與鄉村各自的變化，別用一地代替全臺。</p><small>答題箭頭：產業 → 工作 → 人口移動 → 生活</small></article>
     </div>
     <div class="note-memory"><b>🎯 一句記牢</b><p>「援助幫復原、建設鋪道路、產業添工作，城鄉跟著變。」</p><b>考題提醒</b><p>先看年份、地點、對象和單位；資料只說某地，就不要擴大成全臺。寫影響時用「因為……所以……」補上證據。</p></div>
@@ -80,6 +104,13 @@ function examNoteMarkup(subjectId){
       <article class="note-card note-evidence"><span class="note-icon">🔬</span><h4>③ 觀察 ≠ 推測</h4><p>「一分鐘抓食物四次」是可記錄的觀察；「牠很開心」是推測。構造能提出功能想法，但答案不可超過觀察證據。</p><small>答題句型：我觀察到＿＿，所以推測＿＿可能有助於＿＿。</small></article>
       <article class="note-card note-test"><span class="note-icon">⚖️</span><h4>④ 公平實驗：只改一個條件</h4><p>比較鳥喙工具時，固定食物、時間與操作方式，只更換工具；每種多做幾次並記錄結果，才比較可靠。</p><small>口訣：改一項、固定其他、多做記錄</small></article>
     </div>
+    <section class="science-detail-guide"><h4>📖 把自然觀念真的弄懂</h4>
+      <details open><summary>一、動物怎麼運動？從身體部位追到移動方向</summary><div class="science-detail-grid"><p><b>共同概念</b><br>骨骼支撐身體；肌肉收縮會拉動骨骼；關節讓骨骼能彎曲或轉動。肌肉不是把骨頭「推長」，而是透過收縮拉動骨骼。</p><p><b>看動物的方法</b><br>兔：後腳蹬地，身體向前跳；魚：尾部擺動，身體向前游；蛇：軀幹彎曲並以身體與地面互動前進。寫答案要說出觀察到的部位和動作。</p></div></details>
+      <details open><summary>二、動物怎麼呼吸？生活環境不等於呼吸器官</summary><div class="science-detail-grid"><p><b>魚類</b><br>水流經鰓，鰓從水中取得溶解的氧。答題線索是「水流經鰓」，不是只看牠住在水裡。</p><p><b>鯨等哺乳類</b><br>用肺呼吸空氣，須浮到水面換氣。鯨住在海中但不是魚，也不是用鰓呼吸。分類時先認動物，再配器官。</p></div></details>
+      <details open><summary>三、怎麼做公平比較？一次只讓一個因素不同</summary><p>例：比較夾子和湯匙取米粒的效果。只改「工具」，固定同一種米粒、同樣時間、同一位操作者及相同起始數量；每種工具重複數次、逐次記錄，再比較平均或總數。若工具、食物、時間都一起變，就無法知道結果差異是由誰造成。</p></details>
+      <details open><summary>四、答案怎麼寫才有證據？分清觀察、推論和結論</summary><div class="science-detail-grid"><p><b>觀察</b><br>能直接看見或測量的紀錄，例如「20 秒內尾巴左右擺動 8 次」。</p><p><b>推論</b><br>根據觀察提出合理解釋，例如「尾巴擺動可能幫助魚前進」。推論要有證據，並用「可能」避免說得太滿。</p></div><p class="note-memory-tip"><b>作答句型：</b>我觀察到＿＿（證據），所以推測＿＿可能有助於＿＿（解釋）。不要把「牠很開心／想逃跑」當作直接觀察。</p></details>
+      <details><summary>五、考前自我檢查</summary><ul><li>題目問「哪裡動」：說部位和可見動作。</li><li>題目問「怎麼呼吸」：說呼吸器官與氧的來源。</li><li>題目問「公平嗎」：指出改變的因素與固定的條件。</li><li>題目問「能否證明」：檢查證據是否足夠，結論有沒有超出資料範圍。</li></ul></details>
+    </section>
     <div class="note-memory"><b>🎯 一句記牢</b><p>「先看身體構造，再看怎麼動；觀察當證據，推論不超線。」</p><b>常見陷阱</b><p>不要把人的呼吸方式套給所有動物；不要把猜測寫成觀察；比較實驗不能同時換好幾個條件。</p></div>
   </section>`;
   return '';

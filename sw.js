@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261206-exam-notes';
+const CACHE_NAME = 'review-island-offline-20261206-detailed-notes-v2';
 const ASSETS = [
-  './workshop-bank.js?v=20261206-exam-notes', './lesson-atlas.js?v=20261206-exam-notes', './workshop.js?v=20261206-exam-notes',
+  './workshop-bank.js?v=20261206-detailed-notes-v2', './lesson-atlas.js?v=20261206-detailed-notes-v2', './workshop.js?v=20261206-detailed-notes-v2',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261206-exam-notes', './after-exam.css?v=20261206-exam-notes', './final-game.css?v=20261206-exam-notes', './offline.js?v=20261206-exam-notes',
-  './data.js?v=20261206-exam-notes', './bank.js?v=20261206-exam-notes',
-  './vocab-data.js?v=20261206-exam-notes', './vocab.js?v=20261206-exam-notes',
-  './english-data.js?v=20261206-exam-notes', './english.js?v=20261206-exam-notes',
-  './math-data.js?v=20261206-exam-notes', './math.js?v=20261206-exam-notes',
-  './extra-data.js?v=20261206-exam-notes', './after-papers.js?v=20261206-exam-notes', './after-exam.js?v=20261206-exam-notes', './after-exam.css?v=20261206-exam-notes', './final-review.js?v=20261206-exam-notes',
-  './note-data.js?v=20261206-exam-notes', './notebook.js?v=20261206-exam-notes',
-  './practice.js?v=20261206-exam-notes', './quiz.js?v=20261206-exam-notes',
-  './text-answer.js?v=20261206-exam-notes', './app.js?v=20261206-exam-notes', './idiom-data.js?v=20261206-exam-notes', './idioms.js?v=20261206-exam-notes'
+  './style.css?v=20261206-detailed-notes-v2', './after-exam.css?v=20261206-detailed-notes-v2', './final-game.css?v=20261206-detailed-notes-v2', './offline.js?v=20261206-detailed-notes-v2',
+  './data.js?v=20261206-detailed-notes-v2', './bank.js?v=20261206-detailed-notes-v2',
+  './vocab-data.js?v=20261206-detailed-notes-v2', './vocab.js?v=20261206-detailed-notes-v2',
+  './english-data.js?v=20261206-detailed-notes-v2', './english.js?v=20261206-detailed-notes-v2',
+  './math-data.js?v=20261206-detailed-notes-v2', './math.js?v=20261206-detailed-notes-v2',
+  './extra-data.js?v=20261206-detailed-notes-v2', './after-papers.js?v=20261206-detailed-notes-v2', './after-exam.js?v=20261206-detailed-notes-v2', './after-exam.css?v=20261206-detailed-notes-v2', './final-review.js?v=20261206-detailed-notes-v2',
+  './note-data.js?v=20261206-detailed-notes-v2', './notebook.js?v=20261206-detailed-notes-v2',
+  './practice.js?v=20261206-detailed-notes-v2', './quiz.js?v=20261206-detailed-notes-v2',
+  './text-answer.js?v=20261206-detailed-notes-v2', './app.js?v=20261206-detailed-notes-v2', './idiom-data.js?v=20261206-detailed-notes-v2', './idioms.js?v=20261206-detailed-notes-v2'
 ];
 
 self.addEventListener('install', event => {
