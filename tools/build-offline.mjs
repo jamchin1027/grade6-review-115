@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const release = path.join(root, 'downloads');
-const version = '20261206-wrong-practice';
+const version = '20261206-exam-notes';
 const htmlPath = path.join(release, 'grade6-final-offline.html');
 const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scriptFiles = [...source.matchAll(/<script src="([^"]+\.js)\?v=[^"]+" defer><\/script>/g)]

@@ -476,5 +476,6 @@ for(const match of html.matchAll(/(?:src|href)="([^"]+\.(?:js|css)\?v=[^"]+)"/g)
 assert.ok(assets.some(asset=>asset.startsWith('./extra-data.js?')),'new questions are available offline');
 assert.ok(assets.some(asset=>asset.startsWith('./after-exam.js?')),'after-exam missions are available offline');
 assert.ok(assets.some(asset=>asset.startsWith('./after-exam.css?')),'after-exam styles are available offline');
+for(const [subject,terms] of Object.entries({social:['美援','十大建設','塑膠','城鄉','資料只說某地'],science:['肌肉收縮','鰓','肺','觀察 ≠ 推測','只改一個條件']})){const note=run("examNoteMarkup('"+subject+"')");assert.ok(note.includes('考前 3 分鐘'),subject);for(const term of terms)assert.ok(note.includes(term),subject+' note missing '+term);assert.ok(note.includes('note-card')&&note.includes('note-memory'),subject+' visual memory cards');}
 console.log(`PASS: ${bank.length} unique questions; 24 notes in six subjects; 32 math questions with option-specific feedback; 64 photo-verified idioms; IME, confirmation, navigation, wrong-answer recovery, stars and legacy progress.`);
 

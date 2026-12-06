@@ -60,6 +60,30 @@ function practiceBadge(q, book) {
   const done = hasPracticed(q, book);
   return `<span class="practice-badge" data-practiced="${done}">${done?'已練習':'未練習'}</span>`;
 }
+function examNoteMarkup(subjectId){
+  if(subjectId==='social')return `<section class="exam-notes social-notes" aria-label="社會考前筆記">
+    <div class="exam-notes-head"><span>🧠 考前 3 分鐘</span><h3>戰後臺灣：經濟變了，生活也跟著變</h3><p>記住「外援與建設 → 產業變化 → 城鄉生活」；答題時要用課本資料連起來。</p></div>
+    <div class="note-card-grid">
+      <article class="note-card note-aid"><span class="note-icon">🤝</span><h4>① 美援：重建的助力</h4><p>戰後初期，美國提供<strong>經濟與物資援助</strong>，協助臺灣復原、穩定民生並發展經濟。它是助力之一，不是所有經濟成長的唯一原因。</p><small>關鍵字：戰後援助・復原・發展</small></article>
+      <article class="note-card note-plastic"><span class="note-icon">🧪</span><h4>② 塑膠：從原料到日用品</h4><p>石油化學工業提供塑膠等原料，帶動相關加工與製造，塑膠製品逐漸進入生活，也創造產業與工作機會。</p><small>因果記法：石化原料 → 塑膠加工 → 產品與工作</small></article>
+      <article class="note-card note-build"><span class="note-icon">🛣️</span><h4>③ 十大建設：打好發展基礎</h4><p>交通、能源等重大建設改善基礎設施，支援產業與經濟發展。看題目時要辨認「建設項目」及它帶來的影響。</p><small>記憶口訣：路通、電足、港能運</small></article>
+      <article class="note-card note-town"><span class="note-icon">🏙️</span><h4>④ 城鄉變化：工作牽動人口</h4><p>產業與工作機會改變，會影響人們通勤、遷居及居住環境；要分清城市與鄉村各自的變化，別用一地代替全臺。</p><small>答題箭頭：產業 → 工作 → 人口移動 → 生活</small></article>
+    </div>
+    <div class="note-memory"><b>🎯 一句記牢</b><p>「援助幫復原、建設鋪道路、產業添工作，城鄉跟著變。」</p><b>考題提醒</b><p>先看年份、地點、對象和單位；資料只說某地，就不要擴大成全臺。寫影響時用「因為……所以……」補上證據。</p></div>
+  </section>`;
+  if(subjectId==='science')return `<section class="exam-notes science-notes" aria-label="自然考前筆記">
+    <div class="exam-notes-head"><span>🧠 考前 3 分鐘</span><h3>動物大解密：看構造，說功能，找證據</h3><p>自然題不靠猜心情：把看得到的構造、動作和實驗結果說清楚。</p></div>
+    <div class="note-flow" aria-label="解題三步驟"><div><b>👀 看構造</b><small>骨、肌肉、關節／鰓、肺</small></div><i>→</i><div><b>🏃 看動作</b><small>蹬、擺、彎／吸氣、換氣</small></div><i>→</i><div><b>🔎 找證據</b><small>觀察紀錄或公平比較</small></div></div>
+    <div class="note-card-grid">
+      <article class="note-card note-body"><span class="note-icon">🦴</span><h4>① 運動：肌肉拉骨頭</h4><p><strong>骨骼</strong>支撐身體；<strong>肌肉收縮</strong>會拉動骨骼；<strong>關節</strong>是骨骼活動、轉動的地方。手肘彎曲時，前臂繞手肘活動。</p><small>口訣：肌肉拉、骨骼動、關節轉</small></article>
+      <article class="note-card note-breath"><span class="note-icon">🐟</span><h4>② 呼吸：先認動物，再找器官</h4><p>魚以<strong>鰓</strong>從水中取得氧；人和鯨等哺乳類用<strong>肺</strong>呼吸空氣。住在水裡不代表一定用鰓，記得看動物類別與換氣方式。</p><small>辨認：魚→鰓；鯨→肺、浮出水面換氣</small></article>
+      <article class="note-card note-evidence"><span class="note-icon">🔬</span><h4>③ 觀察 ≠ 推測</h4><p>「一分鐘抓食物四次」是可記錄的觀察；「牠很開心」是推測。構造能提出功能想法，但答案不可超過觀察證據。</p><small>答題句型：我觀察到＿＿，所以推測＿＿可能有助於＿＿。</small></article>
+      <article class="note-card note-test"><span class="note-icon">⚖️</span><h4>④ 公平實驗：只改一個條件</h4><p>比較鳥喙工具時，固定食物、時間與操作方式，只更換工具；每種多做幾次並記錄結果，才比較可靠。</p><small>口訣：改一項、固定其他、多做記錄</small></article>
+    </div>
+    <div class="note-memory"><b>🎯 一句記牢</b><p>「先看身體構造，再看怎麼動；觀察當證據，推論不超線。」</p><b>常見陷阱</b><p>不要把人的呼吸方式套給所有動物；不要把猜測寫成觀察；比較實驗不能同時換好幾個條件。</p></div>
+  </section>`;
+  return '';
+}
 let openWorkshop=null;
 function practiceReward(result,fresh){
   if(!result.earned)return '';
@@ -94,7 +118,7 @@ function startWorkshop(subjectId, mode='practice'){
   function begin(g,qs){group=g;set=qs;records={};index=0;question();}
   function lessons(){
     const wordGroups=subjectId==='chi'?writingLessons.map(([name,entries,chars])=>`<details><summary>${esc(name)}生字</summary><p class="lesson-words">${entries.split(' ').map((entry,i)=>{const [word,sound]=entry.split('/');return `<span><b>${chars[i]}</b> ${esc(sound)}・${esc(word)}</span>`}).join('')}</p></details>`).join(''):'';
-    screen(`<h2>${subject.name}教學</h2><p>${esc(subject.scope)}</p><div class="atlas-menu" aria-label="選擇教學主題">${Object.entries(lessonAtlas[subjectId]).map(([key,lesson],i)=>`<button type="button" data-topic-pick="${key}" aria-pressed="${i===0}">${esc(lesson[0])}</button>`).join('')}</div><div data-topic-view>${atlasMarkup(subjectId,Object.keys(lessonAtlas[subjectId])[0])}</div>${wordGroups}<details><summary>本單元其他重點</summary>${subject.teach.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join('')}</details><button class="button" data-to-practice>學完了，選分類練習</button>`);
+    screen(`<h2>${subject.name}教學</h2><p>${esc(subject.scope)}</p><div class="atlas-menu" aria-label="選擇教學主題">${Object.entries(lessonAtlas[subjectId]).map(([key,lesson],i)=>`<button type="button" data-topic-pick="${key}" aria-pressed="${i===0}">${esc(lesson[0])}</button>`).join('')}</div><div data-topic-view>${atlasMarkup(subjectId,Object.keys(lessonAtlas[subjectId])[0])}</div>${wordGroups}${examNoteMarkup(subjectId)}<details><summary>本單元其他重點</summary>${subject.teach.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join('')}</details><button class="button" data-to-practice>學完了，選分類練習</button>`);
     dlg.querySelectorAll('[data-topic-pick]').forEach(button=>button.onclick=()=>{
       dlg.querySelectorAll('[data-topic-pick]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
       dlg.querySelector('[data-topic-view]').innerHTML=atlasMarkup(subjectId,button.dataset.topicPick);

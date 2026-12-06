@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261206-wrong-practice';
+const CACHE_NAME = 'review-island-offline-20261206-exam-notes';
 const ASSETS = [
-  './workshop-bank.js?v=20261206-wrong-practice', './lesson-atlas.js?v=20261206-wrong-practice', './workshop.js?v=20261206-wrong-practice',
+  './workshop-bank.js?v=20261206-exam-notes', './lesson-atlas.js?v=20261206-exam-notes', './workshop.js?v=20261206-exam-notes',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261206-wrong-practice', './after-exam.css?v=20261206-wrong-practice', './final-game.css?v=20261206-wrong-practice', './offline.js?v=20261206-wrong-practice',
-  './data.js?v=20261206-wrong-practice', './bank.js?v=20261206-wrong-practice',
-  './vocab-data.js?v=20261206-wrong-practice', './vocab.js?v=20261206-wrong-practice',
-  './english-data.js?v=20261206-wrong-practice', './english.js?v=20261206-wrong-practice',
-  './math-data.js?v=20261206-wrong-practice', './math.js?v=20261206-wrong-practice',
-  './extra-data.js?v=20261206-wrong-practice', './after-papers.js?v=20261206-wrong-practice', './after-exam.js?v=20261206-wrong-practice', './after-exam.css?v=20261206-wrong-practice', './final-review.js?v=20261206-wrong-practice',
-  './note-data.js?v=20261206-wrong-practice', './notebook.js?v=20261206-wrong-practice',
-  './practice.js?v=20261206-wrong-practice', './quiz.js?v=20261206-wrong-practice',
-  './text-answer.js?v=20261206-wrong-practice', './app.js?v=20261206-wrong-practice', './idiom-data.js?v=20261206-wrong-practice', './idioms.js?v=20261206-wrong-practice'
+  './style.css?v=20261206-exam-notes', './after-exam.css?v=20261206-exam-notes', './final-game.css?v=20261206-exam-notes', './offline.js?v=20261206-exam-notes',
+  './data.js?v=20261206-exam-notes', './bank.js?v=20261206-exam-notes',
+  './vocab-data.js?v=20261206-exam-notes', './vocab.js?v=20261206-exam-notes',
+  './english-data.js?v=20261206-exam-notes', './english.js?v=20261206-exam-notes',
+  './math-data.js?v=20261206-exam-notes', './math.js?v=20261206-exam-notes',
+  './extra-data.js?v=20261206-exam-notes', './after-papers.js?v=20261206-exam-notes', './after-exam.js?v=20261206-exam-notes', './after-exam.css?v=20261206-exam-notes', './final-review.js?v=20261206-exam-notes',
+  './note-data.js?v=20261206-exam-notes', './notebook.js?v=20261206-exam-notes',
+  './practice.js?v=20261206-exam-notes', './quiz.js?v=20261206-exam-notes',
+  './text-answer.js?v=20261206-exam-notes', './app.js?v=20261206-exam-notes', './idiom-data.js?v=20261206-exam-notes', './idioms.js?v=20261206-exam-notes'
 ];
 
 self.addEventListener('install', event => {
