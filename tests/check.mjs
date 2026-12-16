@@ -15,7 +15,7 @@ const history={
 const context = {crypto:{getRandomValues:bytes=>bytes.fill(1)},console,Math,Date,JSON,Map,Set,setTimeout,clearTimeout,document:{querySelector:s=>s==='#main'?main:s==='#wrongCount'?wrongCount:null,addEventListener(type,fn){if(type==='click')clickHandlers.push(fn)}},localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)},location:{hash:''},history,requestAnimationFrame:fn=>fn()};
 context.window=context;context.addEventListener=()=>{};context.scrollY=0;context.scrollTo=(x,y)=>{context.scrollY=typeof x==='object'?x.top:y};
 vm.createContext(context);
-for(const file of ['data.js','idiom-data.js','bank.js','vocab-data.js','vocab.js','english-data.js','english.js','math-data.js','math.js','extra-data.js','note-data.js','practice.js','text-answer.js','quiz.js','idioms.js','notebook.js','after-papers.js','after-exam.js','final-review.js','workshop-bank.js','lesson-atlas.js','workshop.js','app.js']) vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),context,{filename:file});
+for(const file of ['data.js','idiom-data.js','bank.js','vocab-data.js','vocab.js','english-data.js','english.js','math-data.js','math.js','extra-data.js','note-data.js','practice.js','text-answer.js','quiz.js','idioms.js','notebook.js','after-papers.js','after-exam.js','final-review.js','workshop-bank.js','lesson-atlas.js','final-term.js','workshop.js','app.js']) vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),context,{filename:file});
 const run=code=>vm.runInContext(code,context);
 const {QUESTION_BANK:bank,PAPERS:papers,LESSONS:lessons,DRILL:drill}=context;
 assert.equal(bank.length,1446);
@@ -371,8 +371,8 @@ assert.equal(run("data.afterExam['water-path'].cleared"),true,'badge requires tw
 assert.ok(main.innerHTML.includes('暖身答對了'));
 assert.ok(JSON.parse(saved.get('review-island-115-v1')).afterExam['water-path'].cleared);
 run("location.hash='#final-review';route()");
-assert.ok(main.innerHTML.includes('國語 7–10 課'));
-assert.ok(main.innerHTML.includes('數學 5–6 單元'));
+assert.ok(main.innerHTML.includes('國語 7–12 課'));
+assert.ok(main.innerHTML.includes('數學 5–8 單元'));
 assert.ok(main.innerHTML.includes('英文 Unit 3'));
 assert.equal(run('FINAL_SUBJECTS.length'),5);
 assert.equal(run('FINAL_SUBJECTS.reduce((n,s)=>n+s.qs.length,0)'),50);
@@ -399,17 +399,18 @@ assert.equal(run('islandReadBest().math'),10);
 assert.equal(run('data.finalXp'),190);
 assert.ok(!main.innerHTML.includes('grade6-tablet.apk'));
 const standalone=fs.readFileSync(new URL('../downloads/grade6-final-offline.html',import.meta.url),'utf8');
-assert.equal((standalone.match(/<script data-bundled-from=/g)||[]).length,23,'standalone bundles every app script');
+assert.equal((standalone.match(/<script data-bundled-from=/g)||[]).length,24,'standalone bundles every app script');
 assert.equal((standalone.match(/<style data-bundled-from=/g)||[]).length,3,'standalone bundles every stylesheet');
 assert.ok(!/<script src=|rel="stylesheet" href=/.test(standalone),'standalone has no external runtime assets');
 assert.ok(standalone.includes("location.hostname!=='grade6review.appassets.example'"),'standalone suppresses the app download link');
 assert.ok(!standalone.slice(0,standalone.indexOf('<main')).includes('data-app-download'),'standalone has no static app download link');
-for(const [id,expected] of Object.entries({chi:128,english:50,math:50,social:93,science:70})){
+for(const [id,expected] of Object.entries({chi:173,english:68,math:61,social:105,science:82})){
   const bank=run('workshopBank.'+id);
   assert.equal(bank.length,expected);
   assert.equal(new Set(bank.map(q=>q.id)).size,expected);
   for (const q of bank){assert.ok(q.prompt && q.answer && q.why && q.group);if(q.kind==='choice')assert.ok(q.options.includes(q.answer));if(q.kind==='multi')assert.ok(q.indices.length>1 && q.indices.every(i=>q.options[i]));}
 }
+assert.ok(run("workshopBank.math.every(q=>!q.prompt.includes('地圖'))"));
 // Every social question must open a lesson in the current unit, including boss questions.
 assert.ok(run("workshopBank.social.every(q=>lessonAtlas.social[pickScene('social',q)])"));
 assert.equal(run("workshopBank.social.filter(q=>pickScene('social',q)==='plastics').length"),5);
@@ -422,7 +423,7 @@ for(let i=0;i<30;i++){
  for(const lesson of [7,8,9,10])for(const skill of ['閱讀','語文'])assert.equal(paper.filter(q=>q.lesson===lesson&&q.skill===skill).length,1);
 }
 // Regression: the diagram and the worked result must match each unit 6 question.
-const unitSix=run("workshopBank.math.filter(q=>q.group.startsWith('單元 6'))");
+const unitSix=run("workshopBank.math.filter(q=>q.geometry && q.group.startsWith('單元 '))");
 assert.equal(unitSix.length,20);
 for(const q of unitSix){
   const lesson=run(`geometryLesson(workshopBank.math.find(q=>q.id===${JSON.stringify(q.id)}))`);
@@ -448,9 +449,14 @@ for(const form of ['chi','science','social']){
  const paper=run(`newSubjectExam('${form}')`);
  const selected=paper.filter(q=>q.examSection==='選擇題');
  const filled=paper.filter(q=>q.examSection==='填充題');
- if(form==='chi')for(const lesson of [7,8,9,10])assert.ok(selected.filter(q=>q.lesson===lesson).length>=2,`Chinese lesson ${lesson} appears in selection section`);
- if(form==='science')for(const group of ['實驗・構造與功能','讀表・觀察與推論','辨析・呼吸構造','模型・骨骼與運動','比較・運動方式','實驗・條件與對照','讀表・兩步推理','閱讀・動物與生活'])assert.ok(selected.some(q=>q.group===group),`science selection covers ${group}`);
+ if(form==='chi')for(const lesson of [7,8,9,10,11,12])assert.ok(selected.some(q=>q.lesson===lesson)&&filled.some(q=>q.lesson===lesson));
+ if(form!=='chi')for(const key of run('Object.keys(finalTopics.'+form+')'))assert.ok(selected.some(q=>q.scene===key)&&filled.some(q=>q.scene===key));
  if(form==='social')for(const group of ['戰後經濟・美援','戰後經濟・十大建設','戰後經濟・塑膠工業','戰後經濟・產業轉變','城鄉發展・生活影響'])assert.ok(selected.some(q=>q.group===group)&&filled.some(q=>q.groupTag===group),`social covers ${group} in both formats`);
+}
+for(const subject of ['math','english'])for(let i=0;i<30;i++){
+ const paper=run("newSubjectExam('"+subject+"')");assert.equal(new Set(paper.map(q=>q.id)).size,10);
+ if(subject==='math')for(const n of [5,6,7,8])assert.ok(paper.some(q=>q.group.startsWith('單元 '+n)));
+ else assert.equal(paper.filter(q=>q.scene==='birthday').length,5);
 }
 for(const q of run("workshopBank.chi.concat(workshopBank.science,workshopBank.social).filter(q=>q.kind==='text')"))assert.ok(q.answer&&q.accepted?.includes(q.answer)&&q.why,q.id);
 assert.equal(Math.floor(19*10/20),9,'a 19/20 paper is not rounded up to a perfect mastery score');

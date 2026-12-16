@@ -103,3 +103,9 @@ Windows 版的下載檔是 `grade6-final-app.zip`。解壓縮後雙擊 `Grade6Re
 Android 1.1 的右上角提供「更新」。程式版本依 `tablet-release.json` 檢查，安裝前核對 APK 的 SHA-256、套件名稱、版本和簽章。題庫更新會重新載入 GitHub Pages。製作新的 APK 時須遞增 manifest 的 `versionCode`，沿用發佈金鑰執行 `tools/build-android.ps1`，一起提交 APK 和自動產生的版本檔。已安裝 1.0 的平板可下載 1.1 覆蓋安裝。
 
 「分類練習」收錄國語 84 題，其餘四科各 50 題，題數包含各科原有的 10 題綜合複習。國語 74 字按教育部教育百科的南一六上 115 學年度「生字」欄核對。[第七課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150107)、[第八課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150108)、[第九課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150109)、[第十課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150110)。手寫採對照自評，數值、單選和複選自動核對。錯題與筆跡存在裝置上。魔王成績接續原有雲端等級。
+
+## 115 六上期末（12 月擴充）
+
+首頁與平板連線版共用教學與題庫：南一國語 7–12 課、康軒數學 5–8、翰林 Here We Go 9 Unit 3–4、南一社會與康軒自然 3–4。分類題庫保留範圍內舊題的識別碼；地圖比例尺題（第九單元）不入庫。換版重開未交卷的魔王卷，但保留個別題目的練習、錯題、最佳分數與經驗值。更新課程不需要重裝平板 APK。
+
+核對依據：教育百科南一 [第十一課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150111)、[第十二課](https://pedia.cloud.edu.tw/Bookmark/TCollection?TextNameId=0102061150112) 生字表、本文上列康軒數學特刊及自然目錄、115 學年彰化縣福德國小南一社會課程計畫及 Here We Go 9 課程計畫。教學情境、數據與例文為自編，並非試卷或課文全文。

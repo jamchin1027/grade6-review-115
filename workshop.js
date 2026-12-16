@@ -71,8 +71,8 @@ function examNoteMarkup(subjectId){
       <div class="history-step"><b>戰後初期｜美援與復原</b><p>「美援」是美國提供的援助，不是「美元」的同義詞。課本例子會提到棉花、小麥等物資、資金或設備；要沿著資料看它如何進入生產或生活。例如：棉花 → 紡紗 → 織布。不能看到一筆援助，就說所有產業都只靠它發展。</p></div>
       <div class="history-step"><b>1950 年代起｜塑膠工業的例子</b><p>政府為塑膠工業計畫申請美援，民間企業投入資金設廠；原料廠生產塑膠粉等原料，加工廠再做成水管等用品。記清楚不同角色：政府協助推動、援助提供資源、企業投資生產、加工廠製成用品。</p><div class="history-arrow">美援／設備＋民間投資 → 生產塑膠原料 → 加工成水管等用品 → 進入生活</div></div>
       <div class="history-step"><b>1970 年代｜十大建設與產業基礎</b><p>十大建設涵蓋交通、重工業和能源。交通方便人貨運輸，鋼鐵、造船、石化建立工業生產能力，電力支援工業與生活。它和早期塑膠工業有先後，也有產業發展上的關聯，不要把所有建設都說成同一項或同一年完成。</p></div>
-      <div class="history-step"><b>之後的產業與城鄉變化</b><p>加工出口區的「加工」是製造或組裝，「出口」是把商品賣到國外；科技園區則帶動研發與高科技工作。工作機會會影響通勤、遷居、交通與居住需求。城鄉不是單向依賴：城市與鄉村會交換農產品、設備、勞力和服務。</p></div>
-      <p class="note-memory-tip"><b>年代順序：</b>1950 年代美援／塑膠工業起步 → 1970 年代十大建設 → 加工出口、石化與高科技產業發展（依課本資料判讀，勿把「先後」直接當成唯一因果）。</p>
+      <div class="history-step"><b>比較不同時期的產業與城鄉變化</b><p>加工出口區的「加工」是製造或組裝，「出口」是把商品賣到國外；科技園區則帶動研發與高科技工作。工作機會會影響通勤、遷居、交通與居住需求。城鄉不是單向依賴：城市與鄉村會交換農產品、設備、勞力和服務。</p></div>
+      <p class="note-memory-tip"><b>年代順序：</b>1950 年代美援／塑膠工業起步 → 1966 年高雄加工出口區成立 → 1970 年代十大建設 → 1980 年新竹科學園區成立（依課本資料判讀，勿把「先後」直接當成唯一因果）。</p>
     </section>
     <section class="note-project-guide" aria-label="十大建設逐項記憶"><h4>🗺️ 十大建設逐項記清楚</h4>
       <h5>🚚 交通建設｜6 項：讓人、貨更容易往來</h5><ol class="project-list">
@@ -149,7 +149,7 @@ function startWorkshop(subjectId, mode='practice'){
   function begin(g,qs){group=g;set=qs;records={};index=0;question();}
   function lessons(){
     const wordGroups=subjectId==='chi'?writingLessons.map(([name,entries,chars])=>`<details><summary>${esc(name)}生字</summary><p class="lesson-words">${entries.split(' ').map((entry,i)=>{const [word,sound]=entry.split('/');return `<span><b>${chars[i]}</b> ${esc(sound)}・${esc(word)}</span>`}).join('')}</p></details>`).join(''):'';
-    screen(`<h2>${subject.name}教學</h2><p>${esc(subject.scope)}</p><div class="atlas-menu" aria-label="選擇教學主題">${Object.entries(lessonAtlas[subjectId]).map(([key,lesson],i)=>`<button type="button" data-topic-pick="${key}" aria-pressed="${i===0}">${esc(lesson[0])}</button>`).join('')}</div><div data-topic-view>${atlasMarkup(subjectId,Object.keys(lessonAtlas[subjectId])[0])}</div>${wordGroups}${examNoteMarkup(subjectId)}<details><summary>本單元其他重點</summary>${subject.teach.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join('')}</details><button class="button" data-to-practice>學完了，選分類練習</button>`);
+    screen(`<h2>${subject.name}教學</h2><p>${esc(subject.scope)}</p><div class="atlas-menu" aria-label="選擇教學主題">${Object.entries(lessonAtlas[subjectId]).map(([key,lesson],i)=>`<button type="button" data-topic-pick="${key}" aria-pressed="${i===0}">${esc(lesson[0])}</button>`).join('')}</div><div data-topic-view>${atlasMarkup(subjectId,Object.keys(lessonAtlas[subjectId])[0])}</div>${wordGroups}${unitNotes(subjectId)}${examNoteMarkup(subjectId)}<details><summary>本單元其他重點</summary>${subject.teach.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join('')}</details><button class="button" data-to-practice>學完了，選分類練習</button>`);
     dlg.querySelectorAll('[data-topic-pick]').forEach(button=>button.onclick=()=>{
       dlg.querySelectorAll('[data-topic-pick]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
       dlg.querySelector('[data-topic-view]').innerHTML=atlasMarkup(subjectId,button.dataset.topicPick);
@@ -185,9 +185,9 @@ function startWorkshop(subjectId, mode='practice'){
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
     if(q.kind==='text')controls=`<label>填入答案 <input data-text maxlength=40 autocomplete="off" placeholder="請填寫"></label>`;
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss?`　｜　${esc(q.examSection||'選擇題')}`:''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss?`　｜　${esc(q.examSection||({ink:'手寫題',number:'計算題'})[q.kind]||'選擇題')}`:''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
-    if(pad)paper=mountPaper(pad,boss?'boss-'+subjectId+'-'+(subjectId==='math'?index:q.id):q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
+    if(pad)paper=mountPaper(pad,boss?'boss-'+subjectId+'-'+(q.id):q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
     const inputs=[...dlg.querySelectorAll('[name="work-answer"]')], number=dlg.querySelector('[data-number]'), textAnswer=dlg.querySelector('[data-text]');
     function show(r,fresh=false){
@@ -274,13 +274,10 @@ function startWorkshop(subjectId, mode='practice'){
   }
   if(boss){
     const p=data.finalProgress[subjectId]||={};
-    if(['chi','science','social'].includes(subjectId)){
-      if(p.submitted||!p.round||!Array.isArray(p.round.questionIds)||p.round.questionIds.length!==20){p.round={index:0,records:{},questionIds:newSubjectExam(subjectId).map(q=>q.id)};p.submitted=false;}
-      group=subject.name+'期末考';set=p.round.questionIds.map(id=>bank.find(q=>q.id===id));
-    }else{
-      if(p.submitted||!p.round){if(p.submitted)p.answers={};p.round={index:0,records:{}};p.submitted=false;}
-      group='魔王挑戰';set=bank.filter(q=>q.group==='綜合複習・魔王題解析');
+    if(p.submitted || p.round?.edition!=='115-final-2'){
+      p.answers={};p.round={edition:'115-final-2',index:0,records:{},questionIds:newSubjectExam(subjectId).map(q=>q.id)};p.submitted=false;
     }
+    group=subject.name+'期末考';set=p.round.questionIds.map(id=>bank.find(q=>q.id===id));
     index=p.round.index;records=p.round.records;saveData();question();
   }else if(mode==='teach')lessons();else menu();
 }

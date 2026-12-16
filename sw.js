@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261206-detailed-notes-v2';
+const CACHE_NAME = 'review-island-offline-20261216-final-term';
 const ASSETS = [
-  './workshop-bank.js?v=20261206-detailed-notes-v2', './lesson-atlas.js?v=20261206-detailed-notes-v2', './workshop.js?v=20261206-detailed-notes-v2',
+  './final-term.js?v=20261216-final-term', './workshop-bank.js?v=20261216-final-term', './lesson-atlas.js?v=20261216-final-term', './workshop.js?v=20261216-final-term',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261206-detailed-notes-v2', './after-exam.css?v=20261206-detailed-notes-v2', './final-game.css?v=20261206-detailed-notes-v2', './offline.js?v=20261206-detailed-notes-v2',
-  './data.js?v=20261206-detailed-notes-v2', './bank.js?v=20261206-detailed-notes-v2',
-  './vocab-data.js?v=20261206-detailed-notes-v2', './vocab.js?v=20261206-detailed-notes-v2',
-  './english-data.js?v=20261206-detailed-notes-v2', './english.js?v=20261206-detailed-notes-v2',
-  './math-data.js?v=20261206-detailed-notes-v2', './math.js?v=20261206-detailed-notes-v2',
-  './extra-data.js?v=20261206-detailed-notes-v2', './after-papers.js?v=20261206-detailed-notes-v2', './after-exam.js?v=20261206-detailed-notes-v2', './after-exam.css?v=20261206-detailed-notes-v2', './final-review.js?v=20261206-detailed-notes-v2',
-  './note-data.js?v=20261206-detailed-notes-v2', './notebook.js?v=20261206-detailed-notes-v2',
-  './practice.js?v=20261206-detailed-notes-v2', './quiz.js?v=20261206-detailed-notes-v2',
-  './text-answer.js?v=20261206-detailed-notes-v2', './app.js?v=20261206-detailed-notes-v2', './idiom-data.js?v=20261206-detailed-notes-v2', './idioms.js?v=20261206-detailed-notes-v2'
+  './style.css?v=20261216-final-term', './after-exam.css?v=20261216-final-term', './final-game.css?v=20261216-final-term', './offline.js?v=20261216-final-term',
+  './data.js?v=20261216-final-term', './bank.js?v=20261216-final-term',
+  './vocab-data.js?v=20261216-final-term', './vocab.js?v=20261216-final-term',
+  './english-data.js?v=20261216-final-term', './english.js?v=20261216-final-term',
+  './math-data.js?v=20261216-final-term', './math.js?v=20261216-final-term',
+  './extra-data.js?v=20261216-final-term', './after-papers.js?v=20261216-final-term', './after-exam.js?v=20261216-final-term', './after-exam.css?v=20261216-final-term', './final-review.js?v=20261216-final-term',
+  './note-data.js?v=20261216-final-term', './notebook.js?v=20261216-final-term',
+  './practice.js?v=20261216-final-term', './quiz.js?v=20261216-final-term',
+  './text-answer.js?v=20261216-final-term', './app.js?v=20261216-final-term', './idiom-data.js?v=20261216-final-term', './idioms.js?v=20261216-final-term'
 ];
 
 self.addEventListener('install', event => {

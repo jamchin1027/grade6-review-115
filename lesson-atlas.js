@@ -40,9 +40,7 @@ const lessonAtlas = {
   ratio:['用方格看懂 2：3','每格代表同樣的量，先對齊順序與單位。','ratio',[
    ['看份數','橙色 2 份、藍色 3 份','橙：藍是 2：3，比值為 2 ÷ 3。題目若改問藍：橙，要調換順序。'],['算一份','總共 25 顆 ÷ 5 份','2＋3＝5 份。25 ÷ 5＝5，每一格代表 5 顆。'],['代回去','橙 10 顆、藍 15 顆','10＋15＝25，10：15 可化為 2：3，總數和比例都符合。']]],
   units:['倍數要用同一把尺','長度先換成同單位，再算比值。','steps',[
-   ['標單位','90 公分、1.2 公尺','先找題目要比較的兩個量。'],['換單位','90 公分、120 公分','兩邊都換成公分，數字才可以直接比。'],['依序相除','90 ÷ 120＝0.75','若問前者是後者的幾倍，用前者除以後者。地圖題也先標好圖上與實地各自代表的單位。']]],
-  map:['圖上的 1 公分代表多遠？','把圖上長度和實地距離排成對應的兩行。','steps',[
-   ['先配對','1 公分 ↔ 4 公里','圖上每走一個 1 公分，實地就增加 4 公里。'],['看比例','3 公分 ↔ 12 公里','把左邊的 1 公分乘 3，右邊的 4 公里也乘 3。'],['反過來','20 公里 ÷ 4 ↔ 5 公分','題目若給實地距離，就先算有幾個 4 公里。答案要寫圖上的公分。']]],
+   ['標單位','90 公分、1.2 公尺','先找題目要比較的兩個量。'],['換單位','90 公分、120 公分','兩邊都換成公分，數字才可以直接比。'],['依序相除','90 ÷ 120＝0.75','若問前者是後者的幾倍，用前者除以後者。']]],
   circle:['直徑、圓周長怎麼換？','圓周長是直徑的 π 倍。','steps',[
    ['找半徑','中心 → 圓邊','半徑 3 公分，穿過中心的直徑就是 6 公分。'],['繞一圈','6 × 3.14＝18.84','把圓邊繞完一圈，量到的是周長，單位是公分。'],['反過來算','18.84 ÷ 3.14＝6','已知周長想找直徑，可以除以 π。']]],
   sector:['手指沿著扇形走一遍','弧長看曲線，周長沿外框，面積看整塊。','sector',[
@@ -92,11 +90,12 @@ const atlasGroupMap = {
  '戰後經濟・產業轉變':'economy','城鄉發展・生活影響':'towns'
 };
 function pickScene(subject,q){
+ if(q.scene)return q.scene;
  const p=q.prompt;
  if(atlasGroupMap[q.group])return atlasGroupMap[q.group];
  switch(subject){
   case 'chi': return q.kind==='ink'||/生字/.test(p)?'glyph':/然而|雖然|摘要|筆記/.test(p)?'structure':'evidence';
-  case 'math': if(/地圖/.test(p))return 'map';if(/扇形|半圓/.test(p))return 'sector';if(/圓周長|圓直徑|圓半徑/.test(p))return 'circle';return /繩|公尺|地圖/.test(p)?'units':'ratio';
+  case 'math': if(/扇形|半圓/.test(p))return 'sector';if(/圓周長|圓直徑|圓半徑/.test(p))return 'circle';return /繩|公尺/.test(p)?'units':'ratio';
   case 'english': if(/kn-/i.test(p))return 'phonics';return /量詞|片語|bowl|glass/i.test(p)?'portion':'order';
   case 'social':if(/城鄉|工業區/.test(p))return 'towns';
    return /歷史/.test(p)?'economy':'share';

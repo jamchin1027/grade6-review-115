@@ -329,36 +329,4 @@ for(const subject of ['chi','science','social']){
 function examShuffle(items){
  const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy;
 }
-function chooseExamGroup(subject,group,count){
- return examShuffle(workshopBank[subject].filter(q=>q.group===group&&q.kind==='choice'&&q.group!=='綜合複習・魔王題解析')).slice(0,count);
-}
-function newSubjectExam(subject){
- let selection=[],filling=[];
- if(subject==='chi'){
-  for(const lesson of [7,8,9,10])selection.push(...examShuffle(workshopBank.chi.filter(q=>q.lesson===lesson&&q.skill&&q.kind==='choice')).slice(0,2));
-  const remaining=examShuffle(workshopBank.chi.filter(q=>q.lesson&&q.skill&&q.kind==='choice'&&!selection.includes(q)));
-  selection.push(...remaining.slice(0,2));
-  for(const lesson of [7,8,9,10]){
-   const group=writingLessons[lesson-7][0];
-   filling.push(...examShuffle(workshopBank.chi.filter(q=>q.kind==='ink'&&q.group===group)).slice(0,1));
-   filling.push(...examShuffle(workshopBank.chi.filter(q=>q.kind==='text'&&q.lesson===lesson)).slice(0,1));
-  }
-  filling.push(...examShuffle(workshopBank.chi.filter(q=>q.kind==='text'&&q.lesson)).filter(q=>!filling.includes(q)).slice(0,2));
- }else if(subject==='social'){
-  for(const group of ['戰後經濟・美援','戰後經濟・十大建設','戰後經濟・塑膠工業','戰後經濟・產業轉變','城鄉發展・生活影響'])selection.push(...chooseExamGroup(subject,group,2));
-  const groups=['戰後經濟・美援','戰後經濟・十大建設','戰後經濟・塑膠工業','戰後經濟・產業轉變','城鄉發展・生活影響'];
-  for(const group of groups)filling.push(...examShuffle(workshopBank.social.filter(q=>q.kind==='text'&&q.groupTag===group)).slice(0,2));
- }else if(subject==='science'){
-  for(const group of ['實驗・構造與功能','讀表・觀察與推論','辨析・呼吸構造','模型・骨骼與運動','比較・運動方式','實驗・條件與對照','讀表・兩步推理','閱讀・動物與生活'])selection.push(...chooseExamGroup(subject,group,1));
-  selection.push(...examShuffle(workshopBank.science.filter(q=>q.kind==='choice'&&q.group!=='綜合複習・魔王題解析'&&!selection.includes(q))).slice(0,2));
-  for(const [groups,count] of [[['構造與功能'],2],[['觀察與推論'],2],[['模型・骨骼與運動'],2],[['呼吸構造'],1],[['實驗・條件與對照','讀表・觀察與推論'],2],[['閱讀・動物與生活'],1]]){
-   const pool=workshopBank.science.filter(q=>q.kind==='text'&&groups.includes(q.groupTag));
-   filling.push(...examShuffle(pool).slice(0,count));
-  }
- }
- selection=examShuffle(selection).slice(0,10);
- for(const q of selection)q.examSection='選擇題';
- filling=examShuffle(filling).slice(0,10);
- for(const q of filling)q.examSection='填充題';
- return [...selection,...filling];
-}
+function newSubjectExam(subject){return termExam(subject);}
