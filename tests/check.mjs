@@ -427,14 +427,31 @@ const ids=new Set(),sources=run('PAST_SOURCES');
 for(const subject of ['chi','math','english','social','science']){
  const papers=run('PAST_PAPERS.'+subject);assert.equal(papers.length,5);
  const prompts=new Set();
- for(const p of papers){assert.equal(p.questions.length,10);for(const q of p.questions){
+ for(const p of papers){assert.equal(p.questions.length,25);for(const [i,q] of p.questions.entries()){
+  assert.equal(q.id,p.id+'-'+(i+1));
+  assert.ok(q.prompt && String(q.answer).trim() && ['number','choice','ink','text'].includes(q.kind));
+  if(q.accepted)assert.ok(q.accepted.includes(q.answer));
+  if(q.options)assert.equal(new Set(q.options).size,q.options.length);
+  if(q.table)assert.ok(q.story && q.table.every(row=>row.length===q.table[0].length));
   assert.ok(!ids.has(q.id));ids.add(q.id);assert.ok(!prompts.has(q.prompt),q.prompt);prompts.add(q.prompt);
   assert.ok(q.ref && sources[q.src]?.[1].startsWith('https://') && q.why);
   if(q.kind==='choice') assert.equal(q.options.filter(x=>x===q.answer).length,1);
   if(q.kind==='number') assert.ok(Number.isFinite(q.answer));
  }}
 }
-assert.equal(ids.size,250);
+assert.equal(ids.size,625);
+const extend=run('extendPastRun'),sample=run('PAST_PAPERS.math[0]');
+const records10=Object.fromEntries(sample.questions.slice(0,10).map((q,i)=>[q.id,{ok:i!==0,picks:[]}]));
+const resumed=extend(sample,{complete:true,best:10,score:9,index:9,records:records10});
+assert.equal(resumed.index,10);
+assert.equal(resumed.records,records10);
+assert.equal(resumed.complete,false);
+assert.equal(resumed.best,0);
+assert.equal(resumed.legacy.best,10);
+assert.equal(resumed.legacy.total,10);
+assert.equal(extend(sample,resumed),resumed);
+assert.equal(extend(sample,{index:3,records:{},best:8}).index,3);
+console.log('PASS: 25 fixed papers, 625 sourced questions, legacy progress and score migration.');
 const unitSix=run("workshopBank.math.filter(q=>q.geometry && q.group.startsWith('單元 '))");
 assert.equal(unitSix.length,20);
 for(const q of unitSix){
@@ -496,4 +513,3 @@ assert.ok(assets.some(asset=>asset.startsWith('./after-exam.js?')),'after-exam m
 assert.ok(assets.some(asset=>asset.startsWith('./after-exam.css?')),'after-exam styles are available offline');
 for(const [subject,terms] of Object.entries({social:['美援','十大建設逐項記清楚','中山高速公路','鐵路電氣化','北迴鐵路','桃園中正國際機場','臺中港','蘇澳港','大煉鋼廠','大造船廠','石油化學工業','核能發電廠','塑膠','城鄉','1950 年代起','政府為塑膠工業計畫申請美援','民間企業投入資金設廠','加工出口區','資料只說某地'],science:['肌肉收縮','鰓','肺','觀察 ≠ 推測','只改一個條件','魚類','鯨等哺乳類','考前自我檢查']})){const note=run("examNoteMarkup('"+subject+"')");assert.ok(note.includes('考前 3 分鐘'),subject);for(const term of terms)assert.ok(note.includes(term),subject+' note missing '+term);assert.ok(note.includes('note-card')&&note.includes('note-memory'),subject+' visual memory cards');}
 console.log(`PASS: ${bank.length} unique questions; 24 notes in six subjects; 32 math questions with option-specific feedback; 64 photo-verified idioms; IME, confirmation, navigation, wrong-answer recovery, stars and legacy progress.`);
-

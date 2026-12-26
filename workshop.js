@@ -131,6 +131,18 @@ function practiceReward(result,fresh){
   const bonus=result.bonus?` · 魔王戰 +${result.bonus} XP`:'';
   return `<div class="quest-reward ${leveled?'promotion':''} ${fresh?'fresh':''}" style="--start:${start}%;--end:${end}%">${celebration}<div class="reward-numbers"><b>本題 +${result.earned} XP${bonus}</b><span>Lv.${level}</span></div><div class="reward-track" role="progressbar" aria-label="本級經驗值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${end}"><i></i></div><small>距離 Lv.${level+1} 還差 ${remaining} XP</small></div>`;
 }
+// Version 1 saved ten-question runs without a total. Keep their marks and separate their best scores.
+function extendPastRun(paper, previous) {
+  const total=paper.questions.length;
+  if(!previous || previous.total===total)return previous;
+  const priorSize=previous.total??10;
+  const index=paper.questions.findIndex(q=>!previous.records[q.id]);
+  if(priorSize>=total || index<0)return previous;
+  const legacy=previous.complete||previous.best>0
+    ? {total:priorSize,best:previous.best??previous.score}
+    : previous.legacy;
+  return {...previous,total,legacy,complete:false,score:null,best:0,index:previous.complete?index:previous.index};
+}
 function startWorkshop(subjectId, mode='practice'){
   openWorkshop?.();
   const subject=FINAL_SUBJECTS.find(s=>s.id===subjectId), bank=workshopBank[subjectId];
@@ -142,14 +154,20 @@ function startWorkshop(subjectId, mode='practice'){
   function pastMenu(){
     run=null;
     const runs=data.pastRuns||{};
-    screen(`<h2>${esc(subject.name)}｜六上期末考古題</h2><p>${esc(subject.scope)}。每卷 10 題，固定順序，可分次完成。題目按原卷考點改編，不是整張原卷照抄。</p>${subjectId==='english'?'<p>點餐取自國小期末卷；月份、日期另參考臺南慈濟小六菁英盃歷屆題，屬補充考點，不是校內期末原題。</p>':''}<div class="work-groups">${papers.map((p,i)=>{
-      const r=runs[p.id],done=Object.keys(r?.records||{}).length;
+    let changed=false;
+    for(const p of papers){
+      const updated=extendPastRun(p,runs[p.id]);
+      if(updated!==runs[p.id]){runs[p.id]=updated;changed=true;}
+    }
+    if(changed)saveData();
+    screen(`<h2>${esc(subject.name)}｜六上期末考古題</h2><p>${esc(subject.scope)}。每卷 ${papers[0].questions.length} 題，固定順序，可分次完成。題目按原卷考點改編，不是整張原卷照抄。</p>${subjectId==='english'?'<p>點餐取自國小期末卷；月份、日期另參考臺南慈濟小六菁英盃歷屆題，屬補充考點，不是校內期末原題。</p>':''}<div class="work-groups">${papers.map((p,i)=>{
+      const r=runs[p.id],total=p.questions.length,done=p.questions.filter(q=>r?.records[q.id]).length;
       const sources=[...new Set(p.questions.map(q=>q.src))].map(s=>esc(PAST_SOURCES[s][0])).join('、');
-      return `<article class="practice-group"><button data-paper="${i}"><strong>第 ${i+1} 份｜${esc(p.title)}</strong><small>${r?.complete?'已完成 · 上次 '+r.score+'/10 · 最佳 '+r.best+'/10':done?'續做 · 本次已答 '+done+'/10':'未開始 · 10 題'}</small><span>${r?.complete?'重新挑戰':done?'繼續作答':'開始作答'}</span></button><details><summary>題目、來源與練習進度</summary><p>${sources}</p><ol>${p.questions.map(q=>`<li>${esc(q.prompt)} ${practiceBadge(q,book)}<br><small>${esc(PAST_SOURCES[q.src][0])} · ${esc(q.ref)}</small></li>`).join('')}</ol></details></article>`}).join('')}</div>`);
+      return `<article class="practice-group"><button data-paper="${i}"><strong>第 ${i+1} 份｜${esc(p.title)}</strong><small>${r?.complete?'已完成 · 上次 '+r.score+'/'+total+' · 最佳 '+r.best+'/'+total:done?'續做 · 本次已答 '+done+'/'+total:'未開始 · '+total+' 題'}${r?.legacy?' · 舊卷最佳 '+r.legacy.best+'/'+r.legacy.total:''}</small><span>${r?.complete?'重新挑戰':done?'繼續作答':'開始作答'}</span></button><details><summary>題目、來源與練習進度</summary><p>${sources}</p><ol>${p.questions.map(q=>`<li>${esc(q.prompt)} ${practiceBadge(q,book)}<br><small>${esc(PAST_SOURCES[q.src][0])} · ${esc(q.ref)}</small></li>`).join('')}</ol></details></article>`}).join('')}</div>`);
     dlg.querySelectorAll('[data-paper]').forEach(el=>el.onclick=()=>{
       const i=Number(el.dataset.paper),p=papers[i];data.pastRuns||={};
       let r=data.pastRuns[p.id];
-      if(!r || r.complete)r=data.pastRuns[p.id]={index:0,records:{},best:r?.best||0};
+      if(!r || r.complete)r=data.pastRuns[p.id]={index:0,records:{},total:p.questions.length,legacy:r?.legacy,best:r?.best||0};
       group=subject.name+'考古題 '+(i+1)+'｜'+p.title;set=p.questions;run=r;index=r.index;records=r.records;saveData();question();
     });
   }
@@ -314,5 +332,3 @@ document.addEventListener('click',event=>{
   else if(b.dataset.lessons)startWorkshop(b.dataset.lessons,'teach');
   else startWorkshop(b.dataset.workshop);
 });
-
-
