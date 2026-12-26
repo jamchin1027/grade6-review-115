@@ -1,16 +1,16 @@
-const CACHE_NAME = 'review-island-offline-20261216-final-term';
+const CACHE_NAME = 'review-island-offline-20261226-past-v1';
 const ASSETS = [
-  './final-term.js?v=20261216-final-term', './workshop-bank.js?v=20261216-final-term', './lesson-atlas.js?v=20261216-final-term', './workshop.js?v=20261216-final-term',
+  './final-past.js?v=20261226-past-v1', './final-term.js?v=20261226-past-v1', './workshop-bank.js?v=20261226-past-v1', './lesson-atlas.js?v=20261226-past-v1', './workshop.js?v=20261226-past-v1',
   './', './index.html', './manifest.json', './icon.svg',
-  './style.css?v=20261216-final-term', './after-exam.css?v=20261216-final-term', './final-game.css?v=20261216-final-term', './offline.js?v=20261216-final-term',
-  './data.js?v=20261216-final-term', './bank.js?v=20261216-final-term',
-  './vocab-data.js?v=20261216-final-term', './vocab.js?v=20261216-final-term',
-  './english-data.js?v=20261216-final-term', './english.js?v=20261216-final-term',
-  './math-data.js?v=20261216-final-term', './math.js?v=20261216-final-term',
-  './extra-data.js?v=20261216-final-term', './after-papers.js?v=20261216-final-term', './after-exam.js?v=20261216-final-term', './after-exam.css?v=20261216-final-term', './final-review.js?v=20261216-final-term',
-  './note-data.js?v=20261216-final-term', './notebook.js?v=20261216-final-term',
-  './practice.js?v=20261216-final-term', './quiz.js?v=20261216-final-term',
-  './text-answer.js?v=20261216-final-term', './app.js?v=20261216-final-term', './idiom-data.js?v=20261216-final-term', './idioms.js?v=20261216-final-term'
+  './style.css?v=20261226-past-v1', './after-exam.css?v=20261226-past-v1', './final-game.css?v=20261226-past-v1', './offline.js?v=20261226-past-v1',
+  './data.js?v=20261226-past-v1', './bank.js?v=20261226-past-v1',
+  './vocab-data.js?v=20261226-past-v1', './vocab.js?v=20261226-past-v1',
+  './english-data.js?v=20261226-past-v1', './english.js?v=20261226-past-v1',
+  './math-data.js?v=20261226-past-v1', './math.js?v=20261226-past-v1',
+  './extra-data.js?v=20261226-past-v1', './after-papers.js?v=20261226-past-v1', './after-exam.js?v=20261226-past-v1', './final-review.js?v=20261226-past-v1',
+  './note-data.js?v=20261226-past-v1', './notebook.js?v=20261226-past-v1',
+  './practice.js?v=20261226-past-v1', './quiz.js?v=20261226-past-v1',
+  './text-answer.js?v=20261226-past-v1', './app.js?v=20261226-past-v1', './idiom-data.js?v=20261226-past-v1', './idioms.js?v=20261226-past-v1'
 ];
 
 self.addEventListener('install', event => {

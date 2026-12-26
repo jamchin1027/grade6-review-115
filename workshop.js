@@ -136,7 +136,23 @@ function startWorkshop(subjectId, mode='practice'){
   const subject=FINAL_SUBJECTS.find(s=>s.id===subjectId), bank=workshopBank[subjectId];
   const dlg=document.createElement('dialog');dlg.className='workshop';dlg.setAttribute('aria-label',subject.name+'學習室');document.body.append(dlg);dlg.showModal();
   let paper=null,group='',set=[],index=0,records={};
-  const boss=mode==='boss';
+  const boss=mode==='boss', past=mode==='past';
+  const papers=PAST_PAPERS[subjectId];
+  let run=null;
+  function pastMenu(){
+    run=null;
+    const runs=data.pastRuns||{};
+    screen(`<h2>${esc(subject.name)}｜六上期末考古題</h2><p>${esc(subject.scope)}。每卷 10 題，固定順序，可分次完成。題目按原卷考點改編，不是整張原卷照抄。</p>${subjectId==='english'?'<p>點餐取自國小期末卷；月份、日期另參考臺南慈濟小六菁英盃歷屆題，屬補充考點，不是校內期末原題。</p>':''}<div class="work-groups">${papers.map((p,i)=>{
+      const r=runs[p.id],done=Object.keys(r?.records||{}).length;
+      const sources=[...new Set(p.questions.map(q=>q.src))].map(s=>esc(PAST_SOURCES[s][0])).join('、');
+      return `<article class="practice-group"><button data-paper="${i}"><strong>第 ${i+1} 份｜${esc(p.title)}</strong><small>${r?.complete?'已完成 · 上次 '+r.score+'/10 · 最佳 '+r.best+'/10':done?'續做 · 本次已答 '+done+'/10':'未開始 · 10 題'}</small><span>${r?.complete?'重新挑戰':done?'繼續作答':'開始作答'}</span></button><details><summary>題目、來源與練習進度</summary><p>${sources}</p><ol>${p.questions.map(q=>`<li>${esc(q.prompt)} ${practiceBadge(q,book)}<br><small>${esc(PAST_SOURCES[q.src][0])} · ${esc(q.ref)}</small></li>`).join('')}</ol></details></article>`}).join('')}</div>`);
+    dlg.querySelectorAll('[data-paper]').forEach(el=>el.onclick=()=>{
+      const i=Number(el.dataset.paper),p=papers[i];data.pastRuns||={};
+      let r=data.pastRuns[p.id];
+      if(!r || r.complete)r=data.pastRuns[p.id]={index:0,records:{},best:r?.best||0};
+      group=subject.name+'考古題 '+(i+1)+'｜'+p.title;set=p.questions;run=r;index=r.index;records=r.records;saveData();question();
+    });
+  }
   data.practiceBook||={};
   const book=data.practiceBook;
   const close=()=>dlg.close();openWorkshop=close;
@@ -146,7 +162,7 @@ function startWorkshop(subjectId, mode='practice'){
     dlg.innerHTML=`<div class="work-head"><strong>${subject.name}學習室</strong><button type="button" data-close>關閉</button></div>${html}`;
     dlg.querySelector('[data-close]').onclick=close;dlg.scrollTop=0;
   }
-  function begin(g,qs){group=g;set=qs;records={};index=0;question();}
+  function begin(g,qs){run=null;group=g;set=qs;records={};index=0;question();}
   function lessons(){
     const wordGroups=subjectId==='chi'?writingLessons.map(([name,entries,chars])=>`<details><summary>${esc(name)}生字</summary><p class="lesson-words">${entries.split(' ').map((entry,i)=>{const [word,sound]=entry.split('/');return `<span><b>${chars[i]}</b> ${esc(sound)}・${esc(word)}</span>`}).join('')}</p></details>`).join(''):'';
     screen(`<h2>${subject.name}教學</h2><p>${esc(subject.scope)}</p><div class="atlas-menu" aria-label="選擇教學主題">${Object.entries(lessonAtlas[subjectId]).map(([key,lesson],i)=>`<button type="button" data-topic-pick="${key}" aria-pressed="${i===0}">${esc(lesson[0])}</button>`).join('')}</div><div data-topic-view>${atlasMarkup(subjectId,Object.keys(lessonAtlas[subjectId])[0])}</div>${wordGroups}${unitNotes(subjectId)}${examNoteMarkup(subjectId)}<details><summary>本單元其他重點</summary>${subject.teach.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join('')}</details><button class="button" data-to-practice>學完了，選分類練習</button>`);
@@ -157,7 +173,7 @@ function startWorkshop(subjectId, mode='practice'){
     dlg.querySelector('[data-to-practice]').onclick=menu;
   }
   function menu(){
-    const groups=[...new Set(bank.map(q=>q.group))], mistakes=bank.filter(q=>book[q.id]?.review), corrected=bank.filter(q=>book[q.id]?.wrongHistory?.length && !book[q.id]?.review);
+    const groups=[...new Set(bank.map(q=>q.group))], all=bank.concat(papers.flatMap(p=>p.questions)), mistakes=all.filter(q=>book[q.id]?.review), corrected=all.filter(q=>book[q.id]?.wrongHistory?.length && !book[q.id]?.review);
     if(subjectId==='chi')groups.sort((a,b)=>Number(b.startsWith('課文與語文'))-Number(a.startsWith('課文與語文')));
     const batches=groups.map(g=>bank.filter(q=>q.group===g));
     const cards=batches.map((batch,i)=>{
@@ -185,7 +201,7 @@ function startWorkshop(subjectId, mode='practice'){
     if(q.kind==='choice'||q.kind==='multi')controls=options.map((o,i)=>`<label class="pick"><input name="work-answer" type="${q.kind==='multi'?'checkbox':'radio'}" value="${i}"> ${esc(o)}</label>`).join('');
     if(q.kind==='text')controls=`<label>填入答案 <input data-text maxlength=40 autocomplete="off" placeholder="請填寫"></label>`;
     if(q.kind==='number')controls=`<label>我的答案 <input data-number inputmode="decimal" autocomplete="off"> ${esc(q.unit)}</label>`;
-    screen(`${boss?'':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss?`　｜　${esc(q.examSection||({ink:'手寫題',number:'計算題'})[q.kind]||'選擇題')}`:''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}<details class="question-lesson"><summary>看這題的教學</summary>${q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint)}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
+    screen(`${boss?'':past?'<button data-menu>‹ 回考古題卷單</button>':'<button data-menu>‹ 回分類</button>'}<p class="work-count">${esc(group)}${boss?`　｜　${esc(q.examSection||({ink:'手寫題',number:'計算題'})[q.kind]||'選擇題')}`:''}　${index+1} / ${set.length}</p><h2 class="practice-prompt">${esc(q.prompt)} ${practiceBadge(q,book)}</h2>${table}${q.src?`<details><summary>考古題出處 · 考點改編</summary><p><a href="${esc(PAST_SOURCES[q.src][1])}" target="_blank" rel="noopener noreferrer">${esc(PAST_SOURCES[q.src][0])}</a> · ${esc(q.ref)}</p><small>原卷可能含範圍外題目，本卷只練指定內容。</small></details>`:''}<details class="question-lesson"><summary>看這題的教學</summary>${q.src ? `<p><b>解題線索</b>　${esc(q.why)}</p>` : q.skill && subjectId==='chi' ? `<p><b>本題線索</b>　${esc(q.why)}</p>` : q.geometry ? geometryLesson(q) : atlasMarkup(subjectId,pickScene(subjectId,q))}</details><div class="work-layout ${subjectId==='math'?'math-layout':''}"><section><p>${esc(q.hint||(q.kind==='ink'?'先手寫，再對照參考寫法。':q.kind==='number'?'可在計算格列式，再填數字。':'作答後按確認，查看答案與解法。'))}</p>${q.kind==='ink'?'<div data-pad></div>':''}<div class="work-controls">${controls}<button class="button" data-confirm>確認作答${q.kind==='ink'?'，對照寫法':''}</button></div><div data-feedback role="status"></div><div class="work-nav"><button data-prev ${index?'':'disabled'}>上一題</button><button data-next disabled>${index+1===set.length?(boss?'看戰績':'查看練習結果'):'下一題'}</button></div></section>${subjectId==='math'?'<aside data-pad></aside>':''}</div>`);
     const pad=dlg.querySelector('[data-pad]');
     if(pad)paper=mountPaper(pad,boss?'boss-'+subjectId+'-'+(q.id):q.id,subjectId==='math'?'grid':subjectId==='chi'?'han':'ruled');
     const feedback=dlg.querySelector('[data-feedback]'), confirm=dlg.querySelector('[data-confirm]'), next=dlg.querySelector('[data-next]');
@@ -220,6 +236,9 @@ function startWorkshop(subjectId, mode='practice'){
       const wrongHistory=prev.wrongHistory||[];
       if(!ok)wrongHistory.push({picks:[...picks],at:new Date().toISOString()});
       book[q.id]={...prev,attempts:prev.attempts+1,firstCorrect:prev.attempts?prev.firstCorrect:ok,review:!ok,wrongHistory,...(ok&&prev.review?{correctedAt:new Date().toISOString()}: {})};
+      if(run && set.every(item=>records[item.id])){
+        run.complete=true;run.score=set.filter(item=>records[item.id].ok).length;run.best=Math.max(run.best||0,run.score);
+      }
       if(boss && index===set.length-1){
         const p=data.finalProgress[subjectId];p.examRawScore=set.filter(item=>records[item.id]?.ok).length;p.examTotal=set.length;p.score=Math.floor(p.examRawScore*10/set.length);p.submitted=true;p.bestScore=Math.max(p.bestScore||0,p.score);
       }
@@ -257,10 +276,17 @@ function startWorkshop(subjectId, mode='practice'){
     };
     if(records[q.id])show(records[q.id]);
     else if(boss && Number.isInteger(data.finalProgress[subjectId].answers?.[index])){const draft=inputs[data.finalProgress[subjectId].answers[index]];if(draft)draft.checked=true;}
-    const navigate=i=>{index=i;if(boss){data.finalProgress[subjectId].round.index=i;saveData();}question();};
+    const navigate=i=>{index=i;if(run){run.index=i;saveData();}if(boss){data.finalProgress[subjectId].round.index=i;saveData();}question();};
     dlg.querySelector('[data-prev]').onclick=()=>navigate(index-1);
     next.onclick=()=>{
       if(index+1<set.length){navigate(index+1);return;}
+      if(past){
+        const retry=set.filter(item=>!records[item.id]?.ok);
+        screen(`<h2 class="practice-complete">✓ ${run?'本卷完成':'錯題練習完成'}</h2><p>${esc(group)} · 答對 ${set.length-retry.length} / ${set.length} 題</p>${retry.length?`<p>待訂正：${retry.length} 題。也可以之後到本科的「錯題練習」找回。</p><button data-again>現在訂正這 ${retry.length} 題</button>`:'<p>每一題都答對了！</p>'} <button data-return>回考古題卷單</button>`);
+        dlg.querySelector('[data-return]').onclick=pastMenu;
+        const again=dlg.querySelector('[data-again]');if(again)again.onclick=()=>begin('考古題錯題訂正',retry);
+        return;
+      }
       if(!boss){
         const retry=set.filter(q=>book[q.id]?.review);
         screen(`<h2 class="practice-complete">✓ 本組練習完成</h2><p>${esc(group)} · 這次完成 ${set.length} 題</p><p>${retry.length?'還有 '+retry.length+' 題可以再練一次。':'這次的題目都已核對完成。'}</p>${retry.length?'<button data-again>再練這次卡住的題</button>':''} <button data-return>回練習分類</button>`);
@@ -270,7 +296,7 @@ function startWorkshop(subjectId, mode='practice'){
       }
       const p=data.finalProgress[subjectId];screen(`<h2>${subject.name}魔王戰績</h2><p>本次 ${p.examRawScore} / ${p.examTotal} 題答對，歷來掌握度最佳 ${p.bestScore} / 10。</p><button data-done>回冒險地圖</button>`);dlg.querySelector('[data-done]').onclick=close;
     };
-    const back=dlg.querySelector('[data-menu]');if(back)back.onclick=menu;
+    const back=dlg.querySelector('[data-menu]');if(back)back.onclick=past?pastMenu:menu;
   }
   if(boss){
     const p=data.finalProgress[subjectId]||={};
@@ -279,11 +305,12 @@ function startWorkshop(subjectId, mode='practice'){
     }
     group=subject.name+'期末考';set=p.round.questionIds.map(id=>bank.find(q=>q.id===id));
     index=p.round.index;records=p.round.records;saveData();question();
-  }else if(mode==='teach')lessons();else menu();
+  }else if(past)pastMenu();else if(mode==='teach')lessons();else menu();
 }
 document.addEventListener('click',event=>{
-  const b=event.target.closest('[data-workshop],[data-boss],[data-lessons]');if(!b)return;
-  if(b.dataset.boss)startWorkshop(b.dataset.boss,'boss');
+  const b=event.target.closest('[data-workshop],[data-boss],[data-lessons],[data-past]');if(!b)return;
+  if(b.dataset.past)startWorkshop(b.dataset.past,'past');
+  else if(b.dataset.boss)startWorkshop(b.dataset.boss,'boss');
   else if(b.dataset.lessons)startWorkshop(b.dataset.lessons,'teach');
   else startWorkshop(b.dataset.workshop);
 });

@@ -15,7 +15,7 @@ const history={
 const context = {crypto:{getRandomValues:bytes=>bytes.fill(1)},console,Math,Date,JSON,Map,Set,setTimeout,clearTimeout,document:{querySelector:s=>s==='#main'?main:s==='#wrongCount'?wrongCount:null,addEventListener(type,fn){if(type==='click')clickHandlers.push(fn)}},localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)},location:{hash:''},history,requestAnimationFrame:fn=>fn()};
 context.window=context;context.addEventListener=()=>{};context.scrollY=0;context.scrollTo=(x,y)=>{context.scrollY=typeof x==='object'?x.top:y};
 vm.createContext(context);
-for(const file of ['data.js','idiom-data.js','bank.js','vocab-data.js','vocab.js','english-data.js','english.js','math-data.js','math.js','extra-data.js','note-data.js','practice.js','text-answer.js','quiz.js','idioms.js','notebook.js','after-papers.js','after-exam.js','final-review.js','workshop-bank.js','lesson-atlas.js','final-term.js','workshop.js','app.js']) vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),context,{filename:file});
+for(const file of ['data.js','idiom-data.js','bank.js','vocab-data.js','vocab.js','english-data.js','english.js','math-data.js','math.js','extra-data.js','note-data.js','practice.js','text-answer.js','quiz.js','idioms.js','notebook.js','after-papers.js','after-exam.js','final-review.js','workshop-bank.js','lesson-atlas.js','final-term.js','final-past.js','workshop.js','app.js']) vm.runInContext(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),context,{filename:file});
 const run=code=>vm.runInContext(code,context);
 const {QUESTION_BANK:bank,PAPERS:papers,LESSONS:lessons,DRILL:drill}=context;
 assert.equal(bank.length,1446);
@@ -399,7 +399,7 @@ assert.equal(run('islandReadBest().math'),10);
 assert.equal(run('data.finalXp'),190);
 assert.ok(!main.innerHTML.includes('grade6-tablet.apk'));
 const standalone=fs.readFileSync(new URL('../downloads/grade6-final-offline.html',import.meta.url),'utf8');
-assert.equal((standalone.match(/<script data-bundled-from=/g)||[]).length,24,'standalone bundles every app script');
+assert.equal((standalone.match(/<script data-bundled-from=/g)||[]).length,25,'standalone bundles every app script');
 assert.equal((standalone.match(/<style data-bundled-from=/g)||[]).length,3,'standalone bundles every stylesheet');
 assert.ok(!/<script src=|rel="stylesheet" href=/.test(standalone),'standalone has no external runtime assets');
 assert.ok(standalone.includes("location.hostname!=='grade6review.appassets.example'"),'standalone suppresses the app download link');
@@ -423,6 +423,18 @@ for(let i=0;i<30;i++){
  for(const lesson of [7,8,9,10])for(const skill of ['閱讀','語文'])assert.equal(paper.filter(q=>q.lesson===lesson&&q.skill===skill).length,1);
 }
 // Regression: the diagram and the worked result must match each unit 6 question.
+const ids=new Set(),sources=run('PAST_SOURCES');
+for(const subject of ['chi','math','english','social','science']){
+ const papers=run('PAST_PAPERS.'+subject);assert.equal(papers.length,5);
+ const prompts=new Set();
+ for(const p of papers){assert.equal(p.questions.length,10);for(const q of p.questions){
+  assert.ok(!ids.has(q.id));ids.add(q.id);assert.ok(!prompts.has(q.prompt),q.prompt);prompts.add(q.prompt);
+  assert.ok(q.ref && sources[q.src]?.[1].startsWith('https://') && q.why);
+  if(q.kind==='choice') assert.equal(q.options.filter(x=>x===q.answer).length,1);
+  if(q.kind==='number') assert.ok(Number.isFinite(q.answer));
+ }}
+}
+assert.equal(ids.size,250);
 const unitSix=run("workshopBank.math.filter(q=>q.geometry && q.group.startsWith('單元 '))");
 assert.equal(unitSix.length,20);
 for(const q of unitSix){
